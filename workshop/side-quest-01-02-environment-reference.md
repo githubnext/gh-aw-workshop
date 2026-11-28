@@ -8,9 +8,9 @@
 
 ## :clipboard: Before You Start
 
-This is a reference page — you can read it any time. Come back here whenever the workshop uses a term you want to clarify. No terminal required to read this page.
+This is a reference page — you can read it any time. Come back here whenever the workshop uses a term you want to clarify. No terminal is required to read this page.
 
-When you're ready to verify your tools are working, see the [Checkpoint](#white_check_mark-checkpoint) section at the bottom.
+Complete [Set Up a Codespace](02a-setup-codespace.md) or [Set Up Your Local Terminal](side-quest-02-01-local-terminal.md) before using the terminal verification commands below. The [Checkpoint](#white_check_mark-checkpoint) section includes a checklist for verifying that your environment is ready.
 
 ## Environment and tool glossary
 
@@ -41,7 +41,7 @@ Knowing which name maps to which role helps you follow workshop instructions wit
 
 ### :white_check_mark: Verify your tools are ready
 
-Open a terminal in your Codespace and run:
+After you complete [Set Up a Codespace](02a-setup-codespace.md) or [Set Up Your Local Terminal](side-quest-02-01-local-terminal.md), open a terminal in that environment and run:
 
 ```bash
 gh --version
@@ -72,13 +72,13 @@ gh extension list
 
 `gh aw --version` prints a version, and `gh extension list` includes a line starting with `github/gh-aw`.
 
-Finally, confirm you are inside a Codespace:
+Finally, if you are using Codespaces, confirm you are inside the Codespace:
 
 ```bash
 echo $CODESPACES
 ```
 
-It prints `true` in a Codespace and nothing on a local machine.
+It prints `true` in a Codespace and nothing on a local machine. If you use a local terminal, you can skip this check.
 
 ## Conceptual screenshots
 
