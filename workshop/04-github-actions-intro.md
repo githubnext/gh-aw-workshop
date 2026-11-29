@@ -52,33 +52,12 @@ jobs:
       - run: echo "Hello from GitHub Actions"   # step: a shell command on the runner
 ```
 
-<details>
-<summary>What is a runner?</summary>
-
-A **runner** is the machine GitHub provisions for each job — fresh and isolated for every run.
-
-```markdown .github/workflows/hello-workflow.md
----
-runs-on: ubuntu-latest   # also: windows-latest, macos-latest
----
-```
-
-You can also bring a **[self-hosted runner](https://github.github.com/gh-aw/reference/self-hosted-runners/)** for custom hardware or private networks. Agentic workflows use the same hosted runners.
-
-</details>
+> [!TIP]
+> Want matrix builds, secrets, artifacts, or self-hosted runners? See [Actions power-user reference](side-quest-05-01-actions-power-user.md) after the core route.
 
 ## Why This Matters for Agentic Workflows
 
-Traditional workflows execute a fixed script path. [Agentic workflows](https://github.github.com/gh-aw/introduction/overview/) still use the **same Actions foundation** — same triggers, same runner, same [permissions](https://github.github.com/gh-aw/reference/permissions/) model — but add an AI agent that reads your repository, reasons about it, and writes back through guardrailed outputs.
-
-| Concept | Classic Actions | Agentic Workflow |
-|---|---|---|
-| Trigger (`on:`) | Same — schedule, push, PR, dispatch | Same |
-| Runner (`runs-on:`) | GitHub-hosted or self-hosted | Same |
-| Steps | Shell commands you define | AI agent executes a plain-English task brief |
-| Output | Files, logs, deploy artifacts | GitHub comments, issues, PRs, or other API writes |
-
-The agentic workflow file you'll author in this workshop is a `.md` file with the same `on:` and `runs-on:` keys you see above, plus a Markdown task brief that tells the AI agent what to do.
+Agentic workflows use the **same Actions foundation** — same trigger, same runner, same [permissions](https://github.github.com/gh-aw/reference/permissions/) model. The difference: the steps become a plain-English task brief that an AI agent carries out. You'll author that `.md` file in this workshop, using the same `on:` and `runs-on:` keys you see above.
 
 ## Label a sample workflow
 
@@ -90,8 +69,8 @@ The diagram below shows how the five key parts fit together in every workflow fi
   <img alt="GitHub Actions workflow anatomy: trigger, job, runner, steps, and actions shown as nested layers" src="images/04-actions-anatomy-light.svg">
 </picture>
 
-Before reading on, label each highlighted part of the workflow below with its type:
-`trigger`, `job`, `runner`, `step`, or `action`.
+Before reading on, label each line of the workflow below with its type:
+`trigger`, `job`, `runner`, `step`, or `action`. Write your answers down first, then check them.
 
 ```yaml .github/workflows/hello-workflow.yml
 on: [push]
