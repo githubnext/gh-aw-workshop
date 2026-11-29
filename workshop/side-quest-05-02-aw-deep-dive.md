@@ -14,7 +14,7 @@ A standard Actions workflow runs the same fixed steps every time — no judgment
 
 **Key signal:** if the output could be different each run because the agent is reading context and making decisions, it's agentic.
 
-## Classify Task A
+## Classify Task A — unit tests and coverage
 
 **Task:** Run unit tests on every pull request, fail if any test exits non-zero, and upload coverage.
 
@@ -32,7 +32,7 @@ Write your classification (agentic or standard) in your notes, then reveal.
 
 </details>
 
-## Classify Task B
+## Classify Task B — morning issue triage
 
 **Task:** Review newly opened issues each morning, group them by theme, flag the urgent ones, and post a short triage summary.
 
@@ -51,7 +51,7 @@ flag any that look urgent, and post a triage digest as a new issue comment.
 
 </details>
 
-## Classify Task C
+## Classify Task C — weekly activity digest
 
 **Task:** Each Friday, scan all open issues and pull requests, summarize recent activity by contributor, and post a weekly team progress digest.
 
