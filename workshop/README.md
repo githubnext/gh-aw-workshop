@@ -48,6 +48,7 @@ You can optionally explore the [GitHub Agentic Workflows interactive presentatio
 
 ## Optional Side Quests
 
+- [Label a Sample Workflow](side-quest-04-01-label-a-workflow.md) — optional practice exercise for naming trigger, job, runner, action, and step in a workflow file; branches from [Step 4](04-github-actions-intro.md).
 - [Agentic Workflows for GitHub Actions Power Users](side-quest-05-01-actions-power-user.md) — one-page cheat sheet for what changes vs what stays the same in agentic workflows; branches from [Step 5](05-agentic-workflows-intro.md).
 - [Agentic Workflows Deep Dive](side-quest-05-02-aw-deep-dive.md) — classification exercises, example agent output, the two-file structure, and concept checks; branches from [Step 5](05-agentic-workflows-intro.md).
 - [Terminal Basics](side-quest-01-01-terminal-basics.md) — optional primer that branches from [Step 1](01-prerequisites.md).
