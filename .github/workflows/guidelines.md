@@ -342,6 +342,7 @@ This rule does not override clearly superior choices for all learners. It is a t
 - Do **not** add `## See Also`, `## :books: See Also`, or any equivalent dedicated "See Also" section to workshop files.
 - Do **not** add a `For more details, see …` sentence at the end of a step or section. These trailing footers add noise without improving comprehension.
 - When a concept or term has a matching reference page in the gh-aw docs, link it **inline** at its first bare occurrence in the prose (e.g., `[safe-outputs](https://github.github.com/gh-aw/reference/safe-outputs/)`).
+- When a lesson concept has a matching slide in the [gh-aw interactive presentation (cracktro)](https://gh.io/gh-aw-slides), you may add one short, optional sentence near that concept using the published slide URL, for example: `You can optionally explore [Anatomy of a workflow](https://github.github.com/gh-aw/cracktro/#anatomy-of-a-workflow) in the interactive presentation (cracktro).` Use at most one slide reference per lesson and never make the presentation a prerequisite.
 - If you want to surface a relevant doc URL without anchoring it to specific prose, place the bare URL on its own line in the text — do **not** wrap it in a `[title](url)` list under a "See Also" heading.
 - Any existing `## See Also` / `## :books: See Also` sections and any `For more details, see …` lines are violations of this rule and must be removed.
 
