@@ -66,21 +66,12 @@ The preview lists every populated field — title, body, labels — and ends wit
 
 ### Stage only one output type
 
-When a workflow has several outputs, preview just the risky one. Set `staged: true` on that type and leave the rest active:
-
-```markdown .github/workflows/daily-status.md
-safe-outputs:
-  create-issue:
-    title-prefix: "[status] "
-    staged: true
-  add-comment:
-```
-
-A built-in output is staged when either the global setting or its own type-level setting is `true`, so a type-level `staged: false` can't override a global `staged: true`.
+> [!TIP]
+> **Optional Side Quest:** If your workflow has several outputs and you only want to preview the risky one, take the optional [Stage One Output Type](side-quest-30-01-stage-one-output-type.md) detour. Skip it to continue with the main path.
 
 ### Promote to production
 
-Once the previews look right, remove `staged: true`, recompile, and commit both files:
+Once the previews look right, remove `staged: true` (including any per-type settings), recompile, and commit both files:
 
 ```bash
 gh aw compile
@@ -96,7 +87,7 @@ git push
 
 - [ ] Your workflow sets `staged: true` under `safe-outputs:` and the lock file was recompiled
 - [ ] A run produced a 🎭 preview in the step summary and created no real issue, comment, or pull request
-- [ ] You can explain how per-type `staged: true` differs from the global setting
+- [ ] You can explain what staged mode previews and what it does not block
 - [ ] You removed staging, recompiled, and committed both the `.md` and `.lock.yml` files
 
 <!-- journey: all -->
