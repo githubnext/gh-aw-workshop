@@ -7,6 +7,7 @@
 
 - [Workshop docs](https://githubnext.github.io/gh-aw-workshop/)
 - [Feature walkthrough demo](https://gh.io/gh-aw-demo)
+- [Interactive presentation slides (cracktro)](https://gh.io/gh-aw-slides) — go further with the [GitHub Agentic Workflows slide deck](https://github.github.com/gh-aw/cracktro/#github-agentic-workflows)
 
 ## What you will learn to build
 
