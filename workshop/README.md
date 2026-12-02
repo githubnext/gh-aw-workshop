@@ -48,13 +48,14 @@ You can optionally explore the [GitHub Agentic Workflows interactive presentatio
 
 ## Curriculum — Central Agentic Ops
 
-Use the [`gh cao`](https://github.com/githubnext/gh-cao) extension to observe agentic workflow runs, costs, and outcomes across your repositories in one local dashboard.
+Use the [`gh cao`](https://github.com/githubnext/gh-cao) extension to observe agentic workflow runs, costs, and outcomes across your repositories in one local dashboard, and keep your workflows up to date from it.
 
 | # | Step |
 |---|------|
 | CAO 1 | [Install the Central Agentic Ops Extension](cao-01-install-gh-cao.md) |
 | CAO 2 | [Start the Central Agentic Ops Dashboard](cao-02-start-dashboard.md) |
 | CAO 3 | [Observe Your Agentic Workflow Activity](cao-03-observe-activity.md) |
+| CAO 4 | [Update and Upgrade Workflows from the Dashboard](cao-04-maintain-workflows.md) |
 
 ## Optional Side Quests
 
