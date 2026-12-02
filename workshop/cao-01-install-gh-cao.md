@@ -11,7 +11,7 @@ Install the [`gh cao`](https://github.com/githubnext/gh-cao) GitHub CLI extensio
 Central Agentic Ops brings GitHub Agentic Workflow runs, costs, and outcomes into one place. You start with a read-only local dashboard: no cloud deployment, control repository, or policy file is needed.
 
 > [!NOTE]
-> CAO is a GitHub Next research prototype. Commands and dashboard views may change between releases.
+> Pronounce CAO like "cow," the animal. CAO is a GitHub Next research prototype. Commands and dashboard views may change between releases.
 
 ## :clipboard: Before You Start
 
