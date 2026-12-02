@@ -6,7 +6,7 @@
 
 ## :dart: What You'll Do
 
-Use the Central Agentic Ops dashboard to observe the agentic workflows that already run in your repository. You read the **Overview**, drill into runs and workflows, and learn to tell missing evidence apart from a healthy result. By the end, you can answer "what did my agents do this week?" without opening individual Actions logs.
+Use the Central Agentic Ops dashboard to observe the agentic workflows that already run in your repository. You read the **Overview**, drill into runs and workflows, and learn to tell missing evidence apart from a healthy result. By the end, you can investigate what your agents did this week and recognize when the evidence is incomplete.
 
 ## :clipboard: Before You Start
 
@@ -23,17 +23,17 @@ The **Overview** page answers three questions: is work moving, what evidence has
 |------|-------------------|
 | **Status header** | Whether runs are queued or in progress right now |
 | **Data ingestion** | Whether the latest refresh is current, still importing, rate limited, or failed |
-| **Weekly rhythm** | How many agentic workflow runs happened on each day this week, compared with last week |
-| **Factory health** | The share of your agentic workflows without a current failure streak |
-| **Issues & PRs** | Issues, comments, and pull requests your workflows produced through safe outputs |
+| **Weekly rhythm** | How many agentic workflow runs happened on each day this week, with previous-week context for upcoming weekdays |
+| **Factory health** | The share of registered workflows without current observed runtime failures; no observed failure is not proof of success |
+| **Issues & PRs** | Retained issue and pull request safe outputs |
 
-Find your daily status workflow in these numbers. Does the weekly rhythm match the schedule you set?
+Consider whether the weekly rhythm fits the activity you expect. The totals combine workflows, so open a run to identify your daily status workflow.
 
 ### Drill into runs
 
-Open **Runs** from the navigation. Each row is one agentic workflow run, with its status, duration, and the evidence collected from its artifacts. Select a run to see its detail, such as tool calls, firewall domains, and safe outputs, when that evidence is available.
+Open **Repositories** and select your practice repository. Open **Runs** and select a recent run to see its status, duration, and evidence from its artifacts, such as tool calls, firewall domains, and safe outputs, when available.
 
-Compare one run with what you saw in `gh aw logs` and `gh aw audit` in [Audit and Monitor Your Agentic Workflows](25-audit-and-observability.md). The dashboard reads the same artifacts, then keeps them side by side across runs and repositories.
+For a deeper audit, compare a run with `gh aw logs` and `gh aw audit` in [Audit and Monitor Your Agentic Workflows](25-audit-and-observability.md). The dashboard brings available artifacts together across runs and repositories.
 
 ### Investigate a workflow
 
@@ -50,9 +50,15 @@ The dashboard never turns missing information into a healthy zero. Read the stat
 
 Treat each number as a starting point for investigation, not a scorecard. A successful run is not the same as a verified outcome.
 
+### Browse the Marketplace
+
+Optionally, open **Updates > Marketplace** and inspect a workflow or campaign that interests you. Check what it reads, where its outputs go, and whether it has a schedule. Browsing does not install anything.
+
+If you select **Add** and confirm, CAO installs the item in the local control checkout; it does not commit, push, enable, or run it. Follow the [optional first automation guide](https://githubnext.github.io/gh-cao/onboarding-first-automation/) before publishing or running it.
+
 ### Ask your agent about the evidence
 
-You can also ask your AI agent to interpret what you see. In the Codespace terminal, start Copilot:
+You can also ask your AI agent to interpret what you see. Open another Codespace terminal so the dashboard keeps running, then start Copilot:
 
 ```bash
 gh copilot
@@ -68,7 +74,7 @@ Compare the agent's summary with the dashboard. When they disagree, check the ev
 
 ## :white_check_mark: Checkpoint
 
-- [ ] You found your own agentic workflow runs in the **Overview** weekly rhythm
+- [ ] You inspected the **Overview** weekly rhythm and its collection status
 - [ ] You opened at least one run's detail from **Runs**
 - [ ] You opened a workflow from **Workflows** and read its recent run streak
 - [ ] You can explain the difference between **Empty**, **Unavailable**, **Partial**, and **Stale**

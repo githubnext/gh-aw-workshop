@@ -46,9 +46,9 @@ You can optionally explore the [GitHub Agentic Workflows interactive presentatio
 | 30 | [Preview Your Workflow's Writes with Staged Mode](30-preview-with-staged-mode.md) |
 | 31 | [Control Network Access with the Firewall](31-control-network-access.md) |
 
-## Curriculum — Central Agentic Ops
+## Curriculum — Part 3: Central Agentic Ops
 
-Use the [`gh cao`](https://github.com/githubnext/gh-cao) extension to observe agentic workflow runs, costs, and outcomes across your repositories in one local dashboard, and keep your workflows up to date from it.
+After Part 1, use the [`gh cao`](https://github.com/githubnext/gh-cao) extension to monitor your agentic workflows in a local dashboard. You can then explore maintenance actions; Part 2 is not required.
 
 | # | Step |
 |---|------|

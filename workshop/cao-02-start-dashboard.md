@@ -6,12 +6,12 @@
 
 ## :dart: What You'll Do
 
-Start a local Central Agentic Ops dashboard for your practice repository, open it in your browser, and stop it cleanly. By the end, you have a running dashboard that refreshes itself while you explore.
+Start a local Central Agentic Ops dashboard, set up local CAO, and select your practice repository for monitoring. By the end, your dashboard is collecting evidence while you explore.
 
 ## :clipboard: Before You Start
 
 - You completed [Install the Central Agentic Ops Extension](cao-01-install-gh-cao.md).
-- Your terminal is in your practice repository checkout.
+- Your terminal is at the root of your practice repository checkout, which you will use as the control repository.
 
 ## Steps
 
@@ -23,15 +23,7 @@ From the root of your practice repository, run:
 gh cao dashboard
 ```
 
-Inside a repository checkout, `gh cao dashboard` uses the current repository. To watch a repository you are not inside, name it explicitly:
-
-```bash
-gh cao dashboard --repo OWNER/REPOSITORY
-```
-
-You can repeat `--repo` to watch up to 20 repositories in one dashboard.
-
-The first start takes a little longer while the command pulls a PostgreSQL image and prepares local storage. Keep the command running in the foreground. It is serving the dashboard and collecting evidence until you stop it.
+The first start takes a little longer while the command pulls a PostgreSQL image and prepares local storage. Keep the command running in the foreground while you use the dashboard.
 
 ### Open the dashboard URL
 
@@ -40,29 +32,44 @@ When startup finishes, the terminal prints a summary that includes a **Dashboard
 > [!TIP]
 > In a Codespace, Ctrl+click (or Cmd+click on macOS) the URL in the terminal. The Codespace forwards the local port and opens the dashboard in a new browser tab.
 
-The dashboard opens on the **Overview** page. If the data-status indicator in the header shows that collection is still running, wait a minute: the first pass discovers recent runs before the views fill in.
+On a first launch, no repositories are monitored yet. Later launches reuse your approved selections.
 
-### Understand what the dashboard is doing
+### Set up local CAO
+
+On the **Welcome to CAO!** page, select **Set up local CAO**. Review the confirmation dialog; its info icon shows the `gh cao init` command. Select **Set up local CAO** again to approve.
+
+This writes `.github/workflows/cao.json` in your local control checkout. It does not configure credentials, select repositories, commit, or push. If your checkout already has a CAO policy, continue to repository selection.
+
+### Add your practice repository
+
+Select **Add repositories**. The picker suggests your current checkout, but does not select it automatically. Select your practice repository, then select **Add repositories** to confirm. The info icon shows the `gh cao repos add` command.
+
+CAO adds it to the local policy in **review** mode and to the dashboard's monitoring list. Adding it does not install or run workflows in that repository. You can add other repositories you can access later using the **+** menu or **Repositories**.
+
+### Watch the Overview
+
+Open **Overview** and check the data-status indicator in the header. Collection starts after you approve a repository; wait for the first pass to discover runs. If the view stays empty, check the collection status, selected time range, and GitHub access.
 
 While the command runs, the dashboard:
 
-- Reads workflow runs and artifacts from GitHub with your `gh` identity. It never sees more than you can read.
+- Reads workflow runs and artifacts from approved repositories with your `gh` identity. It never sees more than you can read.
 - Includes only agentic workflows, that is, workflows compiled to `.lock.yml` files. Ordinary Actions workflows are skipped.
 - Looks back over a recent window (seven days by default) and refreshes about every five minutes.
-- Stores evidence in a private cache under `.github/cao/dashboard/`, which the command adds to `.gitignore`.
+- Stores evidence in a private cache under `.github/cao/dashboard/`, which the command adds to `.gitignore`. Protect this cache because it can contain private repository evidence.
 
-Starting the dashboard does not change your workflows, start new runs, or write to your repository.
+Monitoring does not change your workflows, start new runs, or write to GitHub. Setting up CAO and adding repositories do change local files after you confirm.
 
-### Stop the dashboard
-
-When you are done, return to the terminal and press **Ctrl+C**. The server and collection stop, and the cache stays in place so the next start is faster.
+Keep the dashboard running for the next step. When you are finished exploring, return to the terminal and press **Ctrl+C**. The server and collection stop, and the cache stays in place for the next session.
 
 ## :white_check_mark: Checkpoint
 
 - [ ] `gh cao dashboard` started and printed a **Dashboard:** URL
-- [ ] The dashboard opened in your browser on the **Overview** page
-- [ ] You know that collection is read-only and limited to what your `gh` identity can see
+- [ ] You set up local CAO and approved your practice repository for monitoring
+- [ ] You opened **Overview** and checked the collection status
+- [ ] You know that monitoring is read-only and limited to approved repositories your `gh` identity can see
 - [ ] You know how to stop the dashboard with Ctrl+C without losing the cache
+
+This exercise follows the [CAO onboarding guide](https://githubnext.github.io/gh-cao/onboarding-open-dashboard/).
 
 <!-- journey: all -->
 **Next:** [Observe Your Agentic Workflow Activity](cao-03-observe-activity.md)

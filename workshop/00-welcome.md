@@ -23,6 +23,8 @@ You'll build a **[GitHub Agentic Workflow](https://github.github.com/gh-aw/intro
 
 Along the way, you'll learn how to [compile](https://github.github.com/gh-aw/reference/compilation-process/) the workflow, trigger test runs, and iterate on the prompt until the output matches your intent.
 
+After building your workflow, you can go deeper with advanced topics or explore [Part 3: Central Agentic Ops](cao-01-install-gh-cao.md) to monitor your agentic workflows in a local dashboard.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/00-workflow-run-complete-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="images/00-workflow-run-complete-light.svg">

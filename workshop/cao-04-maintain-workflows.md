@@ -6,14 +6,14 @@
 
 ## :dart: What You'll Do
 
-Use the **Updates** pages in your local Central Agentic Ops dashboard to find repositories and workflows that are behind, then run an upgrade or update that opens a pull request for you to review. By the end, you have a maintenance pull request in your practice repository and you know how to follow the command that created it.
+Use the **Updates** pages in your local Central Agentic Ops dashboard to inspect maintenance status and optionally run an upgrade. If there are changes, you review the resulting pull request; otherwise, the command reports that nothing needed to change.
 
 The dashboard runs the same `gh aw upgrade` and `gh aw update` commands you could type yourself. It adds evidence about what is out of date, an exact target for each command, and a confirmation step before anything runs.
 
 ## :clipboard: Before You Start
 
 - You completed [Observe Your Agentic Workflow Activity](cao-03-observe-activity.md).
-- The dashboard is running with `gh cao dashboard` from the root of your practice repository, as in [Start the Central Agentic Ops Dashboard](cao-02-start-dashboard.md).
+- The dashboard is running and your practice repository is approved for monitoring, as in [Start the Central Agentic Ops Dashboard](cao-02-start-dashboard.md).
 - You have write access to the practice repository. Upgrades and updates publish pull requests with your `gh` identity.
 
 ## Steps
@@ -52,24 +52,24 @@ The dashboard shows the recommended **Upgrade** action only when known evidence 
 
 ### Upgrade your repository
 
-Select **Update** on your practice repository's card. The command runs `gh aw upgrade` with `--create-pull-request`, so it works even when version evidence is unavailable.
+If you want to try maintenance, select **Update** on your practice repository's card. The command runs `gh aw upgrade` with `--create-pull-request`, even when version evidence is unavailable.
 
-Read the confirmation dialog. It shows the exact command and the exact repository it will run against. Confirm only when both match what you expect.
+If you choose **Update**, read the confirmation dialog. It shows the exact command and the exact repository it will run against. Confirm only when both match what you expect.
 
 > [!NOTE]
 > On Windows, maintenance actions are copy-only: the dashboard shows the command for you to paste into your terminal.
 
 ### Follow the command
 
-Open **Commands** from the **Maintenance** section at the bottom of the navigation. Each command card shows its status and output, and you can reconnect to it without running it again. Closing the output only detaches from the command. Canceling stops it.
+If you ran an update, open **Commands** from the **Maintenance** section at the bottom of the navigation. Each command card shows its status and output, and you can reconnect to it without running it again. Closing the output only detaches from the command. Canceling stops it.
 
 When the command finishes, open the pull request link from the output. If your repository was already current, the command reports that there was nothing to change and no pull request is created.
 
 ### Review and merge the pull request
 
-On GitHub, review the pull request like any other change. Check that:
+If a pull request was created, review it on GitHub like any other change. Check that:
 
-- The diff updates `.lock.yml` files and gh-aw tooling, not the Markdown instructions you wrote.
+- The changes to workflow sources, `.lock.yml` files, and gh-aw tooling are expected.
 - The workflow checks on the pull request pass.
 
 Merge it when you are satisfied. On the next refresh, the **Repositories** page reflects the new compiler version once new runs use it.
@@ -90,9 +90,8 @@ Maintenance from the local dashboard is narrow by design:
 
 - [ ] You can explain when to use **Upgrade** and when to use **Update**
 - [ ] You found your practice repository on the **Repositories** page and read its upgrade status
-- [ ] You ran **Update** on your repository and confirmed the exact command
-- [ ] You followed the command on the **Commands** page
-- [ ] You reviewed the resulting pull request, or confirmed that nothing needed to change
+- [ ] If you ran **Update**, you confirmed the exact command and followed it on the **Commands** page
+- [ ] If you ran an update, you reviewed the pull request or confirmed that nothing needed to change
 - [ ] You stopped the dashboard with Ctrl+C when you were done
 
 When you are ready to go further, the [CAO command reference](https://github.com/githubnext/gh-cao/blob/main/docs/cao-cli.md) describes every maintenance command and its safeguards, and the [CAO setup guide](https://github.com/githubnext/gh-cao/blob/main/docs/setup-quickstarts.md) shows how to prepare a control repository for shared monitoring and policy-governed execution.
