@@ -128,6 +128,7 @@ function buildWorkshopContent() {
     ['core', 'Main workshop'],
     ['setup', 'Setup paths'],
     ['advanced', 'Advanced topics'],
+    ['cao', 'Central Agentic Ops'],
     ['side-quest', 'Side quests'],
     ['other', 'Other pages'],
   ];
