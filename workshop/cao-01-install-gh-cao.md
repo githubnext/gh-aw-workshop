@@ -6,9 +6,9 @@
 
 ## :dart: What You'll Do
 
-Install the [`gh cao`](https://github.com/githubnext/gh-cao) GitHub CLI extension and confirm that your terminal has everything it needs to open a local Central Agentic Ops (CAO) dashboard. By the end, `gh cao --help` runs in your Codespace and your container engine is ready.
+Install the [`gh cao`](https://github.com/githubnext/gh-cao) GitHub CLI extension and confirm that your terminal is ready to open a local Central Agentic Ops (CAO) dashboard. By the end, `gh cao --help` runs in your Codespace and your container engine is ready.
 
-Central Agentic Ops brings GitHub Agentic Workflow runs, costs, and outcomes into one place. You start with a read-only local dashboard: no cloud deployment, control repository, or policy file is needed.
+Central Agentic Ops brings GitHub Agentic Workflow runs, costs, and outcomes into one place. You start by monitoring from a local dashboard; you do not need a cloud deployment or new credentials.
 
 > [!NOTE]
 > Pronounce CAO like "cow," the animal. CAO is a GitHub Next research prototype. Commands and dashboard views may change between releases.
@@ -16,7 +16,8 @@ Central Agentic Ops brings GitHub Agentic Workflow runs, costs, and outcomes int
 ## :clipboard: Before You Start
 
 - You completed [Install the gh-aw CLI Extension](06-install-gh-aw.md), so `gh` is installed and authenticated.
-- At least one agentic workflow in your practice repository has run (see [Run and Watch Your Workflow](08-run-your-workflow.md)). The dashboard is empty until runs exist.
+- Your practice repository is checked out in your Codespace and you can write to it. You will use it as the **control repository**, the checkout where CAO keeps its local policy.
+- At least one agentic workflow in your practice repository has run (see [Run and Watch Your Workflow](08-run-your-workflow.md)). This gives you evidence to inspect.
 
 ## Steps
 
@@ -38,7 +39,7 @@ The dashboard stores collected evidence in a local PostgreSQL database that `gh 
 docker info
 ```
 
-If the command prints server details, you are ready. Most Codespaces images include Docker. If yours does not, install Docker or Podman using the [container engine table in the CAO command reference](https://github.com/githubnext/gh-cao/blob/main/docs/cao-cli.md#on-demand-local-dashboard).
+If the command prints server details, you are ready. If Docker is unavailable, follow the [container engine guidance](https://github.com/githubnext/gh-cao/blob/main/docs/cao-cli.md#on-demand-local-dashboard) to install or start Docker or Podman, then check it again.
 
 ### Install the extension
 
@@ -57,7 +58,7 @@ gh cao --help
 You should see a list of commands, including `dashboard`. You do not need a separate Node.js install: the extension bundles the dashboard server and web UI. If `gh aw` is older than the version the dashboard needs for streaming logs, the dashboard installs a compatible version the first time it runs.
 
 > [!TIP]
-> If installation fails with a SAML or token error, use the [curl installer](https://github.com/githubnext/gh-cao/blob/main/docs/cao-cli.md#control-plane-installer) from a Bash shell instead.
+> If installation fails with a SAML authorization error, use the [installer alternative](https://github.com/githubnext/gh-cao/blob/main/docs/setup-reference.md#step-1---install-cao) from a Bash shell instead.
 
 ## :white_check_mark: Checkpoint
 
