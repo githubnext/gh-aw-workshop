@@ -57,8 +57,13 @@ gh cao --help
 
 You should see a list of commands, including `dashboard`. You do not need a separate Node.js install: the extension bundles the dashboard server and web UI. If `gh aw` is older than the version the dashboard needs for streaming logs, the dashboard installs a compatible version the first time it runs.
 
-> [!TIP]
-> If installation fails with a SAML authorization error, use the [installer alternative](https://github.com/githubnext/gh-cao/blob/main/docs/setup-reference.md#step-1---install-cao) from a Bash shell instead.
+If `gh extension install` fails with `HTTP 403: Resource protected by organization SAML enforcement`, which can happen with the default Codespace token, run the installer script from a Bash shell at the root of your practice repository instead:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/githubnext/gh-cao/main/install-gh-cao.sh | bash
+```
+
+The script downloads the public release anonymously, verifies its checksum, and registers `gh cao` with the GitHub CLI. Run `gh cao --help` again to confirm. To update an extension installed this way, rerun the script; `gh extension upgrade` does not manage it. See the [installer details](https://github.com/githubnext/gh-cao/blob/main/docs/cao-cli.md#control-plane-installer) for more.
 
 ## :white_check_mark: Checkpoint
 
