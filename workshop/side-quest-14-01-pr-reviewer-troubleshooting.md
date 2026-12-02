@@ -32,7 +32,7 @@ If the run completes but the review does not mention the `pr-review-standards` s
 /agentic-workflows Update .github/workflows/pr-reviewer.md so the pr-reviewer agent explicitly searches for and applies the pr-review-standards skill before returning findings.
 ```
 
-3. Compile, commit, and push the change:
+Compile, commit, and push the change:
 
 ```bash
 gh aw compile
@@ -41,7 +41,7 @@ git commit -m "fix: make pr-reviewer apply its skill"
 git push
 ```
 
-4. Comment `/review` on the pull request and confirm the new review cites changed files and lines.
+Then comment `/review` on the pull request and confirm the new review cites changed files and lines.
 
 ## :white_check_mark: Checkpoint
 
