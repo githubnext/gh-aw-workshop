@@ -20,6 +20,8 @@ You'll add an [MCP (Model Context Protocol)](https://github.github.com/gh-aw/gui
 
 MCP (Model Context Protocol) connects external tool servers to the agent so it can call structured operations — like listing issues or fetching commits — and weave the live results into its output. Without MCP, the agent only knows what you wrote in the brief; with MCP, it can go out and look things up itself.
 
+You can optionally explore [CLI vs MCP](https://github.github.com/gh-aw/cracktro/#cli-vs-mcp) in the interactive presentation (cracktro).
+
 <picture>
    <source media="(prefers-color-scheme: dark)" srcset="images/17-mcp-agent-loop-dark.svg">
    <source media="(prefers-color-scheme: light)" srcset="images/17-mcp-agent-loop-light.svg">
@@ -85,7 +87,7 @@ Open your daily-status workflow file (`.github/workflows/daily-status.md`) and f
 </details>
 
 > [!NOTE]
-> The `github` tool entry tells gh-aw to start the [GitHub MCP server](https://github.github.com/gh-aw/guides/mcps/) in proxy mode. The agent can then call GitHub tools — listing issues, fetching commits, reading file contents — scoped to the permissions you've declared above.
+> The `github` tool entry tells gh-aw to start the [GitHub MCP server](https://github.github.com/gh-aw/guides/mcps/) in proxy mode. The agent can then call [GitHub tools](https://github.github.com/gh-aw/reference/github-tools/) — listing issues, fetching commits, reading file contents — scoped to the permissions you've declared above.
 
 <!-- -->
 
@@ -97,7 +99,7 @@ Open your daily-status workflow file (`.github/workflows/daily-status.md`) and f
 >
 > On GHES, the GitHub MCP server is supported from GHES 3.16+. If your instance is older, the `tools:` block will [compile](https://github.github.com/gh-aw/reference/compilation-process/) without errors but the agent's tool calls will fail at runtime. Verify your GHES version and confirm with your admin that the Copilot MCP proxy feature is enabled for your organization.
 >
-> If MCP is unavailable in your environment, the [Connect a Live Data Source](16-connect-data-source.md) step covers an alternative approach using deterministic shell steps that only require `GITHUB_TOKEN` and the `gh` CLI — no MCP server needed.
+> If MCP is unavailable in your environment, the [Connect a Live Data Source](16-connect-data-source.md) step covers an alternative approach using [deterministic](https://github.github.com/gh-aw/patterns/deterministic-ops/) shell steps that only require `GITHUB_TOKEN` and the `gh` CLI — no MCP server needed.
 >
 > </details>
 

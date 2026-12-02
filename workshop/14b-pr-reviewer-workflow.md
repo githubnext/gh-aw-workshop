@@ -14,6 +14,8 @@ You'll use your AI agent and the `/agentic-workflows` skill to create an event-d
 
 By the end, you'll have a reviewer that runs when a draft becomes ready, can be rerun with `/review`, and keeps its review method separate from its orchestration.
 
+You can optionally explore [Pull Request Review²](https://github.github.com/gh-aw/cracktro/#pull-request-review-squared) in the interactive presentation (cracktro).
+
 ## :clipboard: Before You Start
 
 - You have a working workflow from [Refine, Test, and Improve Your Workflow](09-agentic-editing.md).
@@ -56,7 +58,7 @@ Review the agent's diff before accepting it. The source should contain one paren
 
 ## Inspect the Generated Structure
 
-The workflow frontmatter should follow this shape:
+The workflow [frontmatter](https://github.github.com/gh-aw/reference/frontmatter/) should follow this shape:
 
 ```markdown .github/workflows/pr-reviewer.md
 ---
@@ -82,7 +84,7 @@ safe-outputs:
 ---
 ```
 
-Notice that the agent job has no repository or pull request write permission. `copilot-requests: write` only authenticates Copilot. The `submit-pull-request-review` [safe output](https://github.github.com/gh-aw/reference/safe-outputs/) performs the controlled repository write after the agent finishes. `APPROVE` is intentionally absent because the default GitHub Actions token cannot approve pull requests.
+Notice that the agent job has no repository or pull request write permission. `copilot-requests: write` only authenticates Copilot. The `submit-pull-request-review` [safe output](https://github.github.com/gh-aw/reference/safe-outputs/) performs the controlled repository write after the agent finishes. `APPROVE` is intentionally absent because the default [GitHub Actions](https://github.github.com/gh-aw/guides/github-actions-primer/) token cannot approve pull requests.
 
 Near the bottom, look for the two reusable blocks:
 

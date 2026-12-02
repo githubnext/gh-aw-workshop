@@ -24,7 +24,7 @@ That means **your workflow is already a template** — you just need to point pe
 You can optionally explore the complementary [Imports & reuse](https://github.github.com/gh-aw/cracktro/#imports-and-reuse) pattern in the interactive presentation (cracktro), where shared Markdown components are reviewed once and merged by the compiler.
 
 > [!NOTE]
-> One frontmatter field blocks reuse on purpose: a workflow with `private: true` in its frontmatter cannot be added to another repository with `gh aw add`, even if the source repository itself is readable. Use `private: true` on workflows that contain repository-specific logic you don't want teammates copying elsewhere. Leave it unset (the default) on anything you intend to share as a template.
+> One [frontmatter](https://github.github.com/gh-aw/reference/frontmatter/) field blocks reuse on purpose: a workflow with `private: true` in its frontmatter cannot be added to another repository with `gh aw add`, even if the source repository itself is readable. Use `private: true` on workflows that contain repository-specific logic you don't want teammates copying elsewhere. Leave it unset (the default) on anything you intend to share as a template.
 
 ### Choose a sharing destination
 
@@ -95,7 +95,7 @@ Add a short comment at the top of your workflow's Markdown task brief so users k
 This hint saves teammates guesswork when they first open the file.
 
 > [!NOTE]
-> The recipient still needs to compile the workflow (`gh aw compile`) and push it before GitHub Actions will run it. Remind your team of that step.
+> The recipient still needs to compile the workflow (`gh aw compile`) and push it before [GitHub Actions](https://github.github.com/gh-aw/guides/github-actions-primer/) will run it. Remind your team of that step.
 
 ## :white_check_mark: Checkpoint
 

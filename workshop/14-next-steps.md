@@ -8,6 +8,8 @@
 
 Take stock of everything you've learned, then choose a direction for what to build or explore next. This node is a hub: it links to deeper dives, community resources, and ideas for your own projects.
 
+You can optionally explore [Choose your own workflow](https://github.github.com/gh-aw/cracktro/#choose-your-own-workflow) in the interactive presentation (cracktro).
+
 ## :clipboard: Before You Start
 
 - You have a scheduled daily-status workflow running in GitHub Actions from [Refine, Test, and Improve Your Workflow](09-agentic-editing.md).
@@ -47,7 +49,7 @@ Here's a quick recap of the concepts you've touched. The diagram below shows how
 | [GitHub Actions triggers](https://github.github.com/gh-aw/reference/triggers/) | `on: schedule` and `workflow_dispatch` |
 | [gh-aw workflow syntax](https://github.github.com/gh-aw/introduction/overview/) | Every `.md` workflow file you wrote |
 | AI model calls | The Markdown body (agent instructions) of your daily-status workflow |
-| Natural-language schedules | `schedule: daily on weekdays` |
+| [Natural-language schedules](https://github.github.com/gh-aw/reference/schedule-syntax/) | `schedule: daily on weekdays` |
 | Iterative debugging | Running, reading output, tweaking, repeating |
 
 ---
@@ -59,7 +61,7 @@ Here's a quick recap of the concepts you've touched. The diagram below shows how
 
 - :arrow_right: [Make Your Workflow Smarter with Conditional Logic](15-conditional-logic.md) — add conditions so your workflow only runs when there is meaningful activity to report.
 - :arrow_right: [Connect a Live Data Source to Your Workflow](16-connect-data-source.md) — fetch live repository data and pass it into your AI prompt as workflow context.
-- :arrow_right: [Give Your Agent More Tools with MCP](17-add-mcp-tools.md) — connect the GitHub MCP server so your agent can read live repository data as it runs.
+- :arrow_right: [Give Your Agent More Tools with MCP](17-add-mcp-tools.md) — connect the [GitHub MCP server](https://github.github.com/gh-aw/guides/mcps/#github-mcp-server) so your agent can read live repository data as it runs.
 - :arrow_right: [Share and Reuse Your Agentic Workflows](18-share-and-reuse.md) — publish your workflow to a catalog so others can install it with one command.
 - :arrow_right: [Make Your Workflow Remember Across Runs](20-persistent-memory.md) — add [cache-backed memory](https://github.github.com/gh-aw/reference/cache-memory/) so your workflow skips items it has already reported on.
 - :arrow_right: [Split Complex Workflows with Inline Sub-Agents](21-inline-sub-agents.md) — use the planner-worker pattern to keep your main prompt lean and reduce token cost.
@@ -67,7 +69,7 @@ Here's a quick recap of the concepts you've touched. The diagram below shows how
 - :arrow_right: [Test Your Prompt Ideas with A/B Experiments](23-ab-experiments.md) — compare prompt variants across runs and let data decide which one to keep.
 - :arrow_right: [Run Your Agentic Workflow on a Self-Hosted Runner](24-self-hosted-runners.md) — target your organisation's runner fleet instead of GitHub-hosted machines (enterprise teams).
 - :arrow_right: [Audit and Monitor Your Agentic Workflows](25-audit-and-observability.md) — read run [artifacts](https://github.github.com/gh-aw/reference/artifacts/), understand token usage, and build an audit trail for enterprise compliance.
-- :arrow_right: [Manage Costs and AI Credit Budgets](26-manage-costs-and-budgets.md) — measure AIC consumption, set spending limits, and keep your workflows within budget (enterprise teams).
+- :arrow_right: [Manage Costs and AI Credit Budgets](26-manage-costs-and-budgets.md) — measure [AIC](https://github.github.com/gh-aw/reference/cost-management/#ai-credits-aic) consumption, set spending limits, and keep your workflows within budget (enterprise teams).
 - :arrow_right: [Install the Central Agentic Ops Extension](cao-01-install-gh-cao.md) — open a local Central Agentic Ops dashboard to observe runs, costs, and outcomes across your agentic workflows.
 
 <!-- journey: all -->

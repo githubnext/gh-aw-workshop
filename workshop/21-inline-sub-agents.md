@@ -32,6 +32,8 @@ You'll add a sub-agent to your daily-status workflow so the parent agent can sta
 
 When your workflow repeats the same small job for many items, keep the parent agent focused on the overall plan and final output. Move the repeated item-by-item work into a sub-agent.
 
+You can optionally explore [Inlined Skills & Agents](https://github.github.com/gh-aw/cracktro/#inlined-skills-and-agents) in the interactive presentation (cracktro).
+
 <picture>
    <source media="(prefers-color-scheme: dark)" srcset="images/21-inline-sub-agents-dark.svg">
    <source media="(prefers-color-scheme: light)" srcset="images/21-inline-sub-agents-light.svg">

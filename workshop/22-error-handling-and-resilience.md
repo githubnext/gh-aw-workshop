@@ -10,7 +10,7 @@ Learn the most common ways agentic workflows fail in production and apply three 
 
 ## :clipboard: Before You Start
 
-- You have a working scheduled workflow (see [Refine, Test, and Improve Your Workflow](09-agentic-editing.md)).
+- You have a working [scheduled](https://github.github.com/gh-aw/reference/triggers/#scheduled-triggers-schedule) workflow (see [Refine, Test, and Improve Your Workflow](09-agentic-editing.md)).
 - You're comfortable editing workflow [frontmatter](https://github.github.com/gh-aw/reference/frontmatter/) and task briefs.
 
 ## Steps
@@ -90,6 +90,8 @@ If no meaningful changes were found, call noop with the message:
 ```
 
 This makes it easy to distinguish a healthy "quiet" run from a silent failure in the Actions run log.
+
+You can optionally explore [It’s ok to say no(op)](https://github.github.com/gh-aw/cracktro/#its-ok-to-noop) in the interactive presentation (cracktro).
 
 ### Commit and push your changes
 

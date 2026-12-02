@@ -6,7 +6,7 @@
 
 ## :dart: What You'll Do
 
-Add a conditional check to your daily-status workflow so it only posts a summary when there have been recent commits. You'll learn how to use shell commands to gather context, expose that context as step outputs, and wire it into an `if:` condition that short-circuits the agent job entirely on quiet days.
+Add a [conditional](https://github.github.com/gh-aw/reference/frontmatter/#conditional-execution-if) check to your daily-status workflow so it only posts a summary when there have been recent commits. You'll learn how to use shell commands to gather context, expose that context as step outputs, and wire it into an `if:` condition that short-circuits the agent job entirely on quiet days.
 
 ## :clipboard: Before You Start
 
@@ -18,6 +18,8 @@ Add a conditional check to your daily-status workflow so it only posts a summary
 ### Understand the problem
 
 Your daily-status workflow currently runs every weekday regardless of repository activity, which means it can produce empty or near-empty summaries like "No activity to report" on quiet days. Over time these hollow reports erode confidence in the tool because readers learn to ignore them. Conditional logic solves this by inspecting repository state in a [deterministic](https://github.github.com/gh-aw/patterns/deterministic-ops/) shell step before any AI processing begins, then skipping the agent job entirely when the precondition is not met.
+
+You can optionally explore [Don’t Run the Agent](https://github.github.com/gh-aw/cracktro/#dont-run-the-agent) in the interactive presentation (cracktro).
 
 The approach breaks into three parts:
 1. Run a shell command to count commits from the last 24 hours and write the result to `$GITHUB_OUTPUT`.
@@ -75,7 +77,7 @@ steps:
 ---
 ```
 
-This shell command uses `git log` with a `--since` time filter to list only commits from the last 24 hours, pipes the output through `wc -l` to count the lines, strips surrounding whitespace with `tr -d ' '`, and writes the final integer to `$GITHUB_OUTPUT` — a special GitHub Actions file that shares values between steps using `key=value` notation. The `id: recent` field is essential: it creates a named slot in the `steps` context so the value can be referenced as `steps.recent.outputs.commit_count` in later steps or in the top-level `if:` condition.
+This shell command uses `git log` with a `--since` time filter to list only commits from the last 24 hours, pipes the output through `wc -l` to count the lines, strips surrounding whitespace with `tr -d ' '`, and writes the final integer to `$GITHUB_OUTPUT` — a special [GitHub Actions](https://github.github.com/gh-aw/guides/github-actions-primer/) file that shares values between steps using `key=value` notation. The `id: recent` field is essential: it creates a named slot in the `steps` context so the value can be referenced as `steps.recent.outputs.commit_count` in later steps or in the top-level `if:` condition.
 
 > [!NOTE]
 > `$GITHUB_OUTPUT` makes step outputs available to later steps as `steps.<id>.outputs.key`. For a deeper explanation of how the `steps` context works alongside other context objects (`github`, `env`, `runner`), how to use built-in expression functions like `contains()` and `toJSON()`, and how to chain conditions with `&&` and `||`, see [Side Quest: GitHub Actions Expressions and Contexts](side-quest-15-01-expressions-and-contexts.md).

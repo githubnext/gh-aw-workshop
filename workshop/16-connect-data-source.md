@@ -18,9 +18,11 @@ You'll extend your daily-status workflow to fetch open issues from your reposito
 
 ### Understand the data-flow pattern
 
-[gh-aw workflows](https://github.github.com/gh-aw/introduction/overview/) run inside GitHub Actions, so your workflow can fetch live repository data before the AI writes anything. In this step, use shell steps to collect data and a later prompt section to turn that data into a summary.
+[gh-aw workflows](https://github.github.com/gh-aw/introduction/overview/) run inside [GitHub Actions](https://github.github.com/gh-aw/guides/github-actions-primer/), so your workflow can fetch live repository data before the AI writes anything. In this step, use shell steps to collect data and a later prompt section to turn that data into a summary.
 
 Think of it as a handoff. First, the workflow gathers facts in a predictable way. Then, the prompt reads those saved results and asks the AI to explain what matters.
+
+You can optionally explore [DeterministicOps](https://github.github.com/gh-aw/cracktro/#deterministic-ops) in the interactive presentation (cracktro).
 
 <picture>
    <source media="(prefers-color-scheme: dark)" srcset="images/16-step-agent-flow-dark.svg">
@@ -99,7 +101,7 @@ Next, add a step to fetch open issues:
 
 ### Inject data into your AI prompt
 
-The AI prompt lives in the Markdown body after the frontmatter. Update that section so it uses the step outputs:
+The AI prompt lives in the [Markdown](https://github.github.com/gh-aw/reference/markdown/) body after the frontmatter. Update that section so it uses the step outputs:
 
 ```markdown .github/workflows/daily-status.md
 ---
@@ -118,7 +120,7 @@ Write a concise, friendly update — two short paragraphs.
 Highlight anything that looks urgent in the issue list.
 ```
 
-GitHub resolves the step-output expressions before the AI sees the prompt, so the model receives plain text instead of workflow syntax.
+GitHub resolves the step-output [expressions](https://github.github.com/gh-aw/reference/templating/#github-actions-expressions) before the AI sees the prompt, so the model receives plain text instead of workflow syntax.
 
 :thinking: Pause and predict: If the `commit_log` output is empty, does the prompt still make sense to the AI? What one-line change would make the instruction more robust?
 
