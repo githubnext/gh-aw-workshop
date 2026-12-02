@@ -17,6 +17,9 @@ You'll launch a GitHub Codespace for this workshop, open the built-in terminal, 
 
 Codespaces is the recommended environment for this workshop and the path used throughout the core steps.
 
+> [!TIP]
+> Install the [GitHub Copilot app](https://github.com/features/ai/github-app) and sign in with the same GitHub account you use for your Codespace, so you can start agent sessions and review pull requests on your practice repository.
+
 ## Steps
 
 These steps take about 5 minutes. If you get stuck on any command, [Side Quest: Terminal Basics](side-quest-01-01-terminal-basics.md) is a 2-minute read.
