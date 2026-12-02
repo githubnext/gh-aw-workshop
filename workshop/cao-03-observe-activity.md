@@ -72,10 +72,7 @@ Compare the agent's summary with the dashboard. When they disagree, check the ev
 - [ ] You opened at least one run's detail from **Runs**
 - [ ] You opened a workflow from **Workflows** and read its recent run streak
 - [ ] You can explain the difference between **Empty**, **Unavailable**, **Partial**, and **Stale**
-- [ ] You stopped the dashboard with Ctrl+C when you were done
-
-When you are ready to go further, the [CAO setup guide](https://github.com/githubnext/gh-cao/blob/main/docs/setup-quickstarts.md) shows how to prepare a control repository for shared monitoring and policy-governed execution.
 
 <!-- journey: all -->
-Want to choose another branch from the workshop hub? Return to [What's Next? Keep Exploring](14-next-steps.md).
+**Next:** [Update and Upgrade Workflows from the Dashboard](cao-04-maintain-workflows.md)
 <!-- /journey -->
