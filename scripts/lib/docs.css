@@ -14,6 +14,10 @@
   --workshop-type-title: clamp(2.25rem, 1.977rem + 1.364vw, 3rem);
   --workshop-type-section: clamp(1.75rem, 1.477rem + 1.364vw, 2.5rem);
   --workshop-type-subheading: clamp(1.375rem, 1.239rem + 0.682vw, 1.75rem);
+  /* Code ~0.9x body; UI labels never below 12px. */
+  --workshop-type-code: clamp(0.875rem, 0.83rem + 0.227vw, 1rem);
+  --workshop-type-ui: clamp(0.875rem, 0.83rem + 0.227vw, 1rem);
+  --workshop-type-label: 0.75rem;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -75,7 +79,7 @@ html {
   margin: 0;
   flex: 1 1 auto;
   min-width: 0;
-  font-size: 14px;
+  font-size: var(--workshop-type-ui);
   font-weight: 600;
 }
 .site-title a {
@@ -362,6 +366,12 @@ html[data-color-mode="dark"] .menu-toggle-progress {
 .markdown-body h3 {
   margin-top: 32px;
 }
+.markdown-body details > summary {
+  font-size: var(--workshop-type-body);
+}
+.markdown-body table {
+  font-size: var(--workshop-type-ui);
+}
 .markdown-body h4,
 .markdown-body h5,
 .markdown-body h6 {
@@ -613,7 +623,7 @@ body > footer a {
   box-sizing: border-box;
   min-height: 44px;
   padding: 8px 16px;
-  font-size: 14px;
+  font-size: var(--workshop-type-ui);
   font-weight: 600;
   line-height: 1.4;
   border-radius: 6px;
@@ -733,6 +743,10 @@ body > footer a {
 
 /* Code block copy button */
 .markdown-body pre {
+  font-size: var(--workshop-type-code);
+  line-height: 1.5;
+}
+.markdown-body pre {
   position: relative;
   overflow-x: auto;
   max-width: 100%;
@@ -830,7 +844,7 @@ html[data-color-mode="dark"] .code-copy-btn:hover {
 
 .terminal-label {
   margin-left: 8px;
-  font-size: 11px;
+  font-size: var(--workshop-type-label);
   color: #8b949e;
   font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 }
@@ -839,7 +853,7 @@ html[data-color-mode="dark"] .code-copy-btn:hover {
   min-width: 0;
   margin-left: auto;
   overflow: hidden;
-  font-size: 11px;
+  font-size: var(--workshop-type-label);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
