@@ -117,21 +117,10 @@ gh aw compile repo-orchestrator
 
 ### Review the `dispatch-workflow` safe-output
 
-After the skill or your manual edit creates the file, confirm the frontmatter contains:
+After the skill or your manual edit creates the file, confirm the frontmatter has a `safe-outputs: dispatch-workflow:` block with a `workflows` allowlist naming `daily-status` and `pr-reviewer`, and `max: 1`. The allowlist limits which specialists can be dispatched, and `max: 1` limits each run to one dispatch.
 
-```markdown .github/workflows/repo-orchestrator.md
-safe-outputs:
-  dispatch-workflow:
-    workflows:
-      - daily-status
-      - pr-reviewer
-    max: 1
-```
-
-The `workflows` list is an allowlist — your orchestrator can only dispatch workflows named here. The `max: 1` cap prevents one run from triggering many specialists at once.
-
-> [!NOTE]
-> `dispatch-workflow` triggers the named workflow with a `workflow_dispatch` event. The specialist runs asynchronously in its own Actions job. Your orchestrator does not wait for it to complete.
+> [!TIP]
+> **Optional Side Quest:** Want to see exactly what each field does? Take the optional detour [Side Quest: Understand the `dispatch-workflow` Safe Output](side-quest-28-01-dispatch-workflow-safeoutput.md), then come back here.
 
 ### Compile and push
 

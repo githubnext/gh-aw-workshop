@@ -125,6 +125,7 @@ After Part 1, use the [`gh cao`](https://github.com/githubnext/gh-cao) extension
 - [Skill Injection Strategies — Hint, Fusion, and Inline](side-quest-29-01-skill-injection-strategies.md) — decision table, code examples, and a practice exercise for the hint, fusion, and inline strategies for wiring a `SKILL.md` into a workflow prompt; branches from [Step 29](29-skills-and-domain-knowledge.md).
 - [Recognizing Common Agentic Workflow Failure Modes](side-quest-22-01-failure-modes.md) — worked examples of empty data, tool error, timeout, and prompt drift failures with a match-the-fix practice exercise; branches from [Step 22](22-error-handling-and-resilience.md).
 - [How the `agentic-workflows` Skill Dispatcher Works](side-quest-10-03-skill-dispatcher.md) — full task-type table with trigger phrases, plus practice scenarios for matching a request to the Edit, Debug, or Optimize path; branches from [Step 9](09-agentic-editing.md).
+- [Understand the `dispatch-workflow` Safe Output](side-quest-28-01-dispatch-workflow-safeoutput.md) — what the `workflows` allowlist and `max` cap control, and how to check them against your routing; branches from [Step 28](28-orchestrate-workflows.md).
 
 ## Getting Started
 
