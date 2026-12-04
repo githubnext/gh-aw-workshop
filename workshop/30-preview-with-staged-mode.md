@@ -58,7 +58,7 @@ gh aw compile
 
 ### Run it and read the preview
 
-1. Trigger the workflow from the **Actions** tab (or run `gh aw run daily-status`).
+1. [Trigger](https://github.github.com/gh-aw/reference/triggers/#dispatch-triggers-workflowdispatch) the workflow from the **Actions** tab (or run `gh aw run daily-status`).
 2. Open the finished run and scroll to the **step summary**.
 3. Find the headings marked with 🎭, such as **Staged Mode: Issue Creation Preview**.
 
@@ -90,7 +90,7 @@ git push
 ```
 
 > [!NOTE]
-> Staged mode isn't a sandbox. Custom jobs, external MCP servers, custom credentials, and memory persistence aren't blocked. [Custom safe output jobs](https://github.github.com/gh-aw/reference/custom-safe-outputs/) receive `GH_AW_SAFE_OUTPUTS_STAGED=true` and must honor it themselves.
+> Staged mode isn't a [sandbox](https://github.github.com/gh-aw/reference/sandbox/). Custom jobs, external MCP servers, custom credentials, and memory persistence aren't blocked. [Custom safe output jobs](https://github.github.com/gh-aw/reference/custom-safe-outputs/) receive `GH_AW_SAFE_OUTPUTS_STAGED=true` and must honor it themselves.
 
 ## :white_check_mark: Checkpoint
 

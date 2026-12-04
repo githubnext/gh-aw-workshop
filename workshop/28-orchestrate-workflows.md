@@ -14,7 +14,7 @@
 
 # Orchestrate Multiple Agentic Workflows
 
-> _Chain your specialist workflows together — one orchestrator reads the situation, the right specialist takes action._
+> _Chain your specialist workflows together — one [orchestrator](https://github.github.com/gh-aw/patterns/orchestrator-ops/#the-orchestratorworker-pattern) reads the situation, the right specialist takes action._
 
 ## :dart: What You'll Do
 
@@ -56,7 +56,7 @@ A simple decision table helps:
 
 | Signal | Action |
 |--------|--------|
-| Stale open PRs exist | Dispatch the PR reviewer |
+| Stale open PRs exist | [Dispatch](https://github.github.com/gh-aw/patterns/orchestrator-ops/#dispatch-workers-with-dispatch-workflow) the PR reviewer |
 | No status issue created today | Dispatch the daily-status reporter |
 | Neither condition | Log a summary and exit |
 

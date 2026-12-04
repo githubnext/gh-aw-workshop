@@ -17,7 +17,7 @@
 
 ## :dart: What You'll Do
 
-You'll add a `network:` section to one of your workflows so the agent can reach only the domains you name. Then you'll run it and confirm that a request to an unlisted domain is blocked. When you finish, you'll be able to hand your security team a precise allowlist.
+You'll add a `network:` section to one of your workflows so the agent can reach only the domains you name. Then you'll run it and confirm that a request to an unlisted domain is blocked. When you finish, you'll be able to hand your security team a precise [allowlist](https://github.github.com/gh-aw/reference/network/).
 
 ## :clipboard: Before You Start
 
@@ -28,7 +28,9 @@ You'll add a `network:` section to one of your workflows so the agent can reach 
 
 ### Understand the default
 
-Agentic workflows run behind a [firewall](https://github.github.com/gh-aw/reference/network/). By default the agent can reach a small set of trusted infrastructure domains, such as the ones needed for its AI engine and GitHub. Everything else is blocked. The `network:` key in your frontmatter widens or narrows that list.
+Agentic workflows run behind a [firewall](https://github.github.com/gh-aw/reference/network/). By default the agent can reach a small set of trusted infrastructure domains, such as the ones needed for its [AI engine](https://github.github.com/gh-aw/reference/engines/#built-in-ai-engines) and GitHub. Everything else is blocked. The `network:` key in your frontmatter widens or narrows that list.
+
+You can optionally explore [Safety and control](https://github.github.com/gh-aw/cracktro/#safety-and-control) in the interactive presentation (cracktro) to see how the agent runs sandboxed behind a firewall and gateway.
 
 ### Ask your agent to add an allowlist
 
@@ -46,7 +48,7 @@ Then pass it this prompt:
 
 ### Review the frontmatter
 
-The agent should produce a section like this one. Ecosystem names such as `defaults` expand to a curated domain list, and plain domains are matched exactly.
+The agent should produce a section like this one. [Ecosystem names](https://github.github.com/gh-aw/reference/network/#ecosystem-identifiers) such as `defaults` expand to a curated domain list, and plain domains are matched exactly.
 
 ```yaml
 ---
@@ -81,7 +83,7 @@ Dispatch the workflow from the **Actions** tab on GitHub.com, as you did in [Ste
 
 ### Find the blocked request
 
-Open the finished run and read the firewall section of the summary. The request to `example.org` should appear as blocked. If you want the full report, follow the audit walkthrough in [Step 25](25-audit-and-observability.md).
+Open the finished run and read the firewall section of the summary. The request to `example.org` should appear as blocked. If you want the full report, follow the [audit](https://github.github.com/gh-aw/reference/audit/) walkthrough in [Step 25](25-audit-and-observability.md).
 
 > [!TIP]
 > When a legitimate request is blocked, copy that domain from the report into `network.allowed`, recompile, and run again. Add one domain at a time so the list stays reviewable.

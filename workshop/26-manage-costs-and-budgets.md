@@ -6,7 +6,7 @@
 
 ## :dart: What You'll Do
 
-You'll review your workflow's AI Credit consumption in the GitHub billing dashboard, estimate monthly costs for a scheduled workflow, and apply at least one technique to keep spending within budget.
+You'll review your workflow's AI Credit consumption in the GitHub [billing](https://github.github.com/gh-aw/reference/billing/) dashboard, estimate monthly costs for a scheduled workflow, and apply at least one technique to keep spending within budget.
 
 ## :clipboard: Before You Start
 
@@ -75,7 +75,7 @@ A few techniques keep spend in check:
 
 - **Shorten the task brief** — fewer input tokens per run.
 - **Filter data before passing it to the agent** — smaller context lowers cost.
-- **Cache results with persistent memory** — skip re-processing unchanged data. See [Make Your Workflow Remember Across Runs](20-persistent-memory.md).
+- **Cache results with [persistent memory](https://github.github.com/gh-aw/reference/cache-memory/)** — skip re-processing unchanged data. See [Make Your Workflow Remember Across Runs](20-persistent-memory.md).
 - **Reduce run frequency** — fewer runs means fewer AIC.
 
 > [!TIP]
@@ -87,7 +87,7 @@ Three [frontmatter](https://github.github.com/gh-aw/reference/frontmatter/) fiel
 
 - **[`timeout-minutes`](https://github.github.com/gh-aw/reference/rate-limiting-controls/#timeouts)** cancels the entire Actions job if it exceeds the limit. The run fails and you are billed only for tokens consumed before cancellation.
 - **[`max-ai-credits`](https://github.github.com/gh-aw/reference/cost-management/#cap-ai-credits-per-run)** caps the AIC a single run may consume, enforced by the AWF firewall. The default when omitted is 1000 AIC. Set to a negative value (e.g. `-1`) to disable enforcement and token steering.
-- **[`max-daily-ai-credits`](https://github.github.com/gh-aw/reference/cost-management/#cap-daily-ai-credits-per-workflow)** caps the total AIC consumed by this workflow across the last 24 hours for the triggering user. Runs that would exceed the cap are blocked before they start. A system default threshold applies when this field is omitted; set to `-1` to disable the guardrail, or provide an explicit integer value to override the default.
+- **[`max-daily-ai-credits`](https://github.github.com/gh-aw/reference/cost-management/#cap-daily-ai-credits-per-workflow)** caps the total AIC consumed by this workflow across the last 24 hours for the triggering user. Runs that would exceed the cap are blocked before they start. A system default threshold applies when this field is omitted; set to `-1` to disable the [guardrail](https://github.github.com/gh-aw/reference/rate-limiting-controls/#daily-ai-credits-guardrail), or provide an explicit integer value to override the default.
 
 ```markdown .github/workflows/daily-status.md
 ---

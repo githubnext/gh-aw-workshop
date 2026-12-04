@@ -12,7 +12,7 @@ You can optionally explore [Experiments, graders & evals](https://github.github.
 
 ## :clipboard: Before You Start
 
-- You have a working agentic workflow from the build steps ([Step 7](07-your-first-workflow.md) or equivalent).
+- You have a working [agentic workflow](https://github.github.com/gh-aw/introduction/overview/) from the build steps ([Step 7](07-your-first-workflow.md) or equivalent).
 - You are comfortable editing YAML [frontmatter](https://github.github.com/gh-aw/reference/frontmatter/) and task briefs.
 - You know how to compile a workflow from [Side Quest: Using `gh aw compile` to Catch Errors Early](side-quest-07-01-compile-workflow.md).
 
@@ -122,7 +122,7 @@ On each run, gh-aw picks the variant with the lowest invocation count so far (ti
 
 ## Analyse the results
 
-After enough runs (10+ per variant reduces variation), compare usefulness and token cost. When one variant wins, keep it as baseline. Remove the `experiments:` frontmatter field and recompile.
+After enough runs (10+ per variant reduces variation), compare usefulness and [token cost](https://github.github.com/gh-aw/reference/cost-management/). When one variant wins, keep it as baseline. Remove the `experiments:` frontmatter field and recompile.
 
 > [!TIP]
 > Keep the experiment running until your target sample size. Removing `experiments:` early resets counts.

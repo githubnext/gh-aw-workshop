@@ -6,9 +6,11 @@
 
 ## :dart: What You'll Do
 
-Update your workflow's [frontmatter](https://github.github.com/gh-aw/reference/frontmatter/) to target a [self-hosted runner](https://github.github.com/gh-aw/reference/self-hosted-runners/) using a runner label.
+Update your workflow's [frontmatter](https://github.github.com/gh-aw/reference/frontmatter/) to target a [self-hosted runner](https://github.github.com/gh-aw/reference/self-hosted-runners/) using a [runner label](https://github.github.com/gh-aw/reference/self-hosted-runners/#labels-and-runner-groups).
 By the end of this step, your agentic workflow queues on a runner your organisation manages
 rather than a GitHub-hosted machine.
+
+You can optionally explore [Operator-owned infrastructure](https://github.github.com/gh-aw/cracktro/#operator-owned-infrastructure) in the interactive presentation (cracktro) to see how operators run agentic jobs on their own Linux runners.
 
 ## :clipboard: Before You Start
 
@@ -86,7 +88,7 @@ registration settings (Settings → Actions → Runners).
 > [!TIP]
 > Labels act as filters. A workflow job is dispatched to the first idle runner that satisfies all labels in the list. Adding `linux` alongside `self-hosted` ensures the job only lands on Linux runners when your fleet is mixed.
 
-Running in an enterprise environment? See [Side Quest: Self-Hosted Runner Infrastructure Deep Dive](side-quest-24-01-runner-infrastructure.md) for guidance on [ephemeral](https://github.github.com/gh-aw/reference/ephemerals/) and JIT runners, proxy configuration, and [network](https://github.github.com/gh-aw/reference/network/) isolation for air-gapped environments.
+Running in an enterprise environment? See [Side Quest: Self-Hosted Runner Infrastructure Deep Dive](side-quest-24-01-runner-infrastructure.md) for guidance on [ephemeral](https://github.github.com/gh-aw/reference/ephemerals/) and JIT runners, [proxy configuration](https://github.github.com/gh-aw/reference/self-hosted-runners/#runner-http-proxy-settings), and [network](https://github.github.com/gh-aw/reference/network/) isolation for air-gapped environments.
 
 ## :pencil2: Exercise: Compile and commit
 

@@ -6,7 +6,7 @@
 
 ## :dart: What You'll Do
 
-Use `gh aw logs` and `gh aw audit` to review the built-in [artifacts](https://github.github.com/gh-aw/reference/artifacts/) that every agentic workflow run produces, understand [token usage](https://github.github.com/gh-aw/reference/cost-management/#monitoring-costs-with-gh-aw-logs), and debug unexpected behavior. By the end you know where to look when a run behaves unexpectedly or when a compliance review asks what the agent did.
+Use `gh aw logs` and `gh aw audit` to review the built-in [artifacts](https://github.github.com/gh-aw/reference/artifacts/) that every agentic workflow run produces, understand [token usage](https://github.github.com/gh-aw/reference/cost-management/#monitoring-costs-with-gh-aw-logs), and [debug](https://github.github.com/gh-aw/troubleshooting/debugging/) unexpected behavior. By the end you know where to look when a run behaves unexpectedly or when a [compliance review](https://github.github.com/gh-aw/reference/compliance-patterns/) asks what the agent did.
 
 You can optionally explore [Audit & Optimize](https://github.github.com/gh-aw/cracktro/#audit-and-optimize) in the interactive presentation (cracktro) to follow an illustrative health agent auditing and tuning a failing or costly workflow.
 
@@ -63,7 +63,7 @@ gh aw audit <run-id>
 
 This downloads all artifacts for that run and generates a concise Markdown report covering run metadata, AIC, and any flagged issues.
 
-To also parse the raw agent and firewall logs into readable Markdown, add `--parse`:
+To also parse the raw agent and [firewall](https://github.github.com/gh-aw/reference/sandbox/#awf-agent-workflow-firewall) logs into readable Markdown, add `--parse`:
 
 ```bash
 gh aw audit <run-id> --parse
@@ -73,7 +73,7 @@ For a full breakdown of report contents and artifact files, see [Side Quest: Aud
 
 ### Debug with an agent
 
-Once you have an audit report, bring it to your AI agent with the **`/agentic-workflows` skill** and describe what puzzled you:
+Once you have an audit report, bring it to your AI agent with the **`/agentic-workflows` [skill](https://github.github.com/gh-aw/reference/custom-agent-for-aw/#using-the-skill-files-for-agentic-workflows)** and describe what puzzled you:
 
 ```prompt
 /agentic-workflows Here is my audit report. The agent called github.list_issues

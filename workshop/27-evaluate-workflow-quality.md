@@ -20,6 +20,8 @@
 
 You'll add an `evals:` block to your workflow, define binary quality questions, run the workflow, and verify that results are recorded in the [`evals` artifact](https://github.github.com/gh-aw/reference/artifacts/#evals) and persisted for historical comparison.
 
+You can optionally explore [Experiments, graders & evals](https://github.github.com/gh-aw/cracktro/#experiments-graders-and-evals) in the interactive presentation (cracktro) to see how evals fit alongside graders and A/B experiments.
+
 ## :clipboard: Before You Start
 
 - You completed [Test Your Prompt Ideas with A/B Experiments](23-ab-experiments.md).
@@ -36,7 +38,7 @@ In your Copilot CLI session in the terminal, paste:
 /agentic-workflows add three binary eval questions to daily-status.md: one checking that a status issue was created, one checking the output includes a summary of repository activity, and one checking that no writes happened outside declared safe outputs.
 ```
 
-The skill adds the `evals:` block to your frontmatter, compiles the [lock file](https://github.github.com/gh-aw/reference/compilation-process/), and shows you the diff.
+The [skill](https://github.github.com/gh-aw/reference/custom-agent-for-aw/#using-the-skill-files-for-agentic-workflows) adds the `evals:` block to your [frontmatter](https://github.github.com/gh-aw/reference/frontmatter/), compiles the [lock file](https://github.github.com/gh-aw/reference/compilation-process/), and shows you the diff.
 
 <details>
 <summary>:desktop_computer: Terminal path — add the evals block directly</summary>
