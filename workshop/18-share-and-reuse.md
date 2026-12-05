@@ -23,8 +23,7 @@ That means **your workflow is already a template** — you just need to point pe
 
 You can optionally explore the complementary [Imports & reuse](https://github.github.com/gh-aw/cracktro/#imports-and-reuse) pattern in the interactive presentation (cracktro), where shared Markdown components are reviewed once and merged by the compiler.
 
-> [!NOTE]
-> One frontmatter field blocks reuse on purpose: a workflow with `private: true` in its frontmatter cannot be added to another repository with `gh aw add`, even if the source repository itself is readable. Use `private: true` on workflows that contain repository-specific logic you don't want teammates copying elsewhere. Leave it unset (the default) on anything you intend to share as a template.
+> **Optional Side Quest:** Want to control who can reuse your workflow and which version they get? See [Side Quest: Control Access and Versions When Sharing Workflows](side-quest-18-01-sharing-access-and-versions.md) for `private: true`, enterprise access checks, and version pinning.
 
 ### Choose a sharing destination
 
@@ -37,13 +36,8 @@ You have two options:
 
 For this step, you'll use your own practice repository. If you later want to move the template to a dedicated repo, the process is identical.
 
-> [!TIP]
-> <details>
-> <summary><b>Enterprise users (GHES, GHEC, EMU): confirm cross-repository and cross-org access before sharing.</b></summary>
->
-> `gh aw add` only works if the account running it has read access to the source repository. On GHES or within an EMU organization, that often means the source and destination repositories must be in the same enterprise instance, and any org-level repository visibility restrictions (private, internal, or outside-collaborator policies) still apply. If your admin restricts cross-org forking or outside collaborators, confirm with them which organizations can read your shared "workflows" repo before advertising the `gh aw add` command to a wider team.
->
-> </details>
+> [!NOTE]
+> `gh aw add` only works for people who can read the source repository. On GHES or EMU, check access first using the [side quest](side-quest-18-01-sharing-access-and-versions.md).
 
 ### Verify your workflow file is committed
 
@@ -80,8 +74,7 @@ gh aw add jsmith/my-workshop/daily-status
 
 Your teammate runs this inside their repository. `gh aw add` copies the Markdown file into their `.github/workflows/` folder and they can then edit and [compile](https://github.github.com/gh-aw/reference/compilation-process/) it for their own context.
 
-> [!TIP]
-> You can also pin to a specific version using a tag or commit SHA: `gh aw add jsmith/my-workshop/daily-status@v1.0`. This is useful when you want to guarantee stability for a team-wide rollout.
+To lock teammates to a specific release, add `@<tag-or-sha>` to the command; the [side quest](side-quest-18-01-sharing-access-and-versions.md) shows how.
 
 ### Document your template
 
@@ -103,7 +96,7 @@ This hint saves teammates guesswork when they first open the file.
 - [ ] You can construct the `gh aw add` command for your workflow
 - [ ] You've added a brief template comment explaining what to customise
 - [ ] A teammate (or you in a second repo) has successfully imported the template with `gh aw add`
-- [ ] You know what `private: true` does to a shared workflow and when to use it
+- [ ] You know where to find out what `private: true` does to a shared workflow and how to pin a version
 
 <!-- journey: all -->
 **Next:** [Build a Research-Driven Next Training Node](19-research-driven-training-node.md)
