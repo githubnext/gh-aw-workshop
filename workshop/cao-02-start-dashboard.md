@@ -2,11 +2,13 @@
 <!-- page-adventure: cao -->
 # Start the Central Agentic Ops Dashboard
 
-> _Start CAO on your own machine and let it collect recent agentic workflow evidence from GitHub._
+> _Start CAO on your own machine and let it collect recent [agentic workflow](https://github.github.com/gh-aw/introduction/overview/#what-is-an-agentic-workflow) evidence from GitHub._
 
 ## :dart: What You'll Do
 
 Start a local Central Agentic Ops dashboard, set up local CAO, and select your practice repository for monitoring. By the end, your dashboard is collecting evidence while you explore.
+
+You can optionally explore [Central Agentic Ops](https://github.github.com/gh-aw/cracktro/#central-agentic-ops) in the interactive presentation (cracktro).
 
 ## :clipboard: Before You Start
 

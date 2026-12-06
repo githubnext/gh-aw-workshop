@@ -62,7 +62,7 @@ You use `gh` for GitHub-specific terminal tasks like authentication checks, repo
    <img alt="Conceptual screenshot of the gh-aw CLI extension showing compile commands for an agentic workflow" src="images/side-quest-01-02-gh-aw-light.svg">
 </picture>
 
-You use `gh aw` to compile agentic workflow files.
+You use `gh aw` to [compile](https://github.github.com/gh-aw/setup/cli/#compile) [agentic workflow](https://github.github.com/gh-aw/introduction/overview/#what-is-an-agentic-workflow) files.
 
 ### GitHub Copilot CLI
 
@@ -92,7 +92,7 @@ You use the GitHub Copilot app when you want to start and steer repository sessi
   <img alt="Conceptual screenshot of a Claude-style workspace showing a prompt, reasoning path, and structured response" src="images/side-quest-01-02-claude-light.svg">
 </picture>
 
-You may see Claude as one of the AI model options that can read a brief, reason through a task, and produce an output.
+You may see [Claude](https://github.github.com/gh-aw/engines/claude/) as one of the AI model options that can read a brief, reason through a task, and produce an output.
 
 ### OpenAI Codex
 
@@ -102,7 +102,9 @@ You may see Claude as one of the AI model options that can read a brief, reason 
   <img alt="Conceptual screenshot of an OpenAI Codex-style coding workspace showing repository files and a suggested patch" src="images/side-quest-01-02-openai-codex-light.svg">
 </picture>
 
-You may see OpenAI Codex as a coding-focused model option that reads files and suggests edits.
+You may see [OpenAI Codex](https://github.github.com/gh-aw/engines/codex/) as a coding-focused model option that reads files and suggests edits.
+
+You can optionally explore [Any agent, any provider](https://github.github.com/gh-aw/cracktro/#any-agent-any-provider) in the interactive presentation (cracktro).
 
 <!-- journey: all -->
 ## :white_check_mark: Checkpoint
