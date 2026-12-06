@@ -2,11 +2,13 @@
 <!-- page-adventure: cao -->
 # Update and Upgrade Workflows from the Dashboard
 
-> _Keep the gh-aw compiler and your workflow sources current, one reviewed pull request at a time._
+> _Keep the gh-aw [compiler](https://github.github.com/gh-aw/reference/compilation-process/) and your workflow sources current, one reviewed pull request at a time._
 
 ## :dart: What You'll Do
 
-Use the **Updates** pages in your local Central Agentic Ops dashboard to inspect maintenance status and optionally run an upgrade. If there are changes, you review the resulting pull request; otherwise, the command reports that nothing needed to change.
+Use the **Updates** pages in your local Central Agentic Ops dashboard to inspect maintenance status and optionally run an [upgrade](https://github.github.com/gh-aw/reference/releases/#upgrade-vs-update). If there are changes, you review the resulting pull request; otherwise, the command reports that nothing needed to change.
+
+You can optionally explore [Workflow Maintenance](https://github.github.com/gh-aw/cracktro/#workflow-maintenance) in the interactive presentation (cracktro).
 
 The dashboard runs the same `gh aw upgrade` and `gh aw update` commands you could type yourself. It adds evidence about what is out of date, an exact target for each command, and a confirmation step before anything runs.
 

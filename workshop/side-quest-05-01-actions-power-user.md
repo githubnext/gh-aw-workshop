@@ -2,7 +2,7 @@
 <!-- page-adventure: side-quest -->
 # Side Quest: Agentic Workflows for GitHub Actions Power Users
 
-> _Optional: read this quick-reference guide if you already know GitHub Actions and want a fast comparison before continuing with [Step 5](05-agentic-workflows-intro.md)._
+> _Optional: read this quick-reference guide if you already know [GitHub Actions](https://github.github.com/gh-aw/guides/github-actions-primer/) and want a fast comparison before continuing with [Step 5](05-agentic-workflows-intro.md)._
 
 ## :clipboard: Before You Start
 
@@ -14,7 +14,7 @@ To get the most out of this fast-track guide, you should have already:
 
 ## :dart: What You'll Do
 
-Review the key shift from classic Actions to agentic workflows, compare concrete code examples, and keep a short list of what stays unchanged. By the end, you'll have a practical adoption lens for platform and DevOps use cases.
+Review the key shift from classic Actions to [agentic workflows](https://github.github.com/gh-aw/introduction/how-they-work/#github-agentic-workflows-and-standard-github-actions), compare concrete code examples, and keep a short list of what stays unchanged. By the end, you'll have a practical adoption lens for platform and DevOps use cases.
 
 ## The core mental model shift
 
@@ -59,7 +59,7 @@ Key differences at a glance:
 | **Inputs** | Fixed; fails on unexpected values | Flexible; reasons through ambiguity at runtime |
 | **Output** | Command stdout | Prose summaries, decisions, action recommendations |
 | **Maintenance** | Update the workflow for each new case | Define guardrails once; agent handles variations |
-| **Best for** | Deterministic, reproducible tasks | Triage, summarization, planning, interpretation |
+| **Best for** | [Deterministic](https://github.github.com/gh-aw/patterns/deterministic-ops/), reproducible tasks | Triage, summarization, planning, interpretation |
 
 ## Superset, not replacement
 
@@ -68,6 +68,8 @@ Think of agentic workflows as a superset of Actions:
 - Frontmatter remains compatible with the Actions model you already know.
 - The Markdown body becomes the runtime prompt and can include [templating](https://github.github.com/gh-aw/reference/templating/) and inline agent features.
 - You can still keep deterministic logic when that is the right tool for the job.
+
+You can optionally explore [Reuse your CI](https://github.github.com/gh-aw/cracktro/#reuse-your-ci) in the interactive presentation (cracktro).
 
 ## Hybrid pattern for real teams
 

@@ -14,6 +14,8 @@ A standard Actions workflow runs the same fixed steps every time — no judgment
 
 **Key signal:** if the output could be different each run because the agent is reading context and making decisions, it's agentic.
 
+You can optionally explore [Agentic Workflows](https://github.github.com/gh-aw/cracktro/#agentic-workflows) in the interactive presentation (cracktro).
+
 ## Classify Task A
 
 **Task:** Run unit tests on every pull request, fail if any test exits non-zero, and upload coverage.
@@ -73,7 +75,7 @@ Write your classification, then reveal.
 <details>
 <summary>Check Task D answer</summary>
 
-**Agentic (hybrid) workflow.** ESLint is deterministic — same pass/fail result every run. The AI summary requires judgment: reading the diff and deciding how to describe the change.
+**Agentic (hybrid) workflow.** ESLint is [deterministic](https://github.github.com/gh-aw/patterns/deterministic-ops/) — same pass/fail result every run. The AI summary requires judgment: reading the diff and deciding how to describe the change.
 
 - The ESLint step: deterministic, same result for the same code
 - The AI summary step: different output each run, based on what changed
