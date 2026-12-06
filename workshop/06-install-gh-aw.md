@@ -84,6 +84,13 @@ Which one sub-command do you expect to use in Step 7 when you create and run you
 Want to understand how Copilot authenticates with your workflow?
 :arrow_right: **[Side Quest: Configure GitHub Copilot for Agentic Workflows](side-quest-06-03-copilot-token.md)**
 
+## :white_check_mark: Checkpoint
+
+- [ ] `gh auth status` shows you are logged in
+- [ ] `gh aw --version` prints a version number
+- [ ] `gh aw doctor` reports that GitHub CLI authentication succeeded
+- [ ] `gh aw init` files are committed and pushed to your repository
+
 <!-- journey: all -->
 **Next:** [Write Your First Agentic Workflow](07-your-first-workflow.md)
 <!-- /journey -->
