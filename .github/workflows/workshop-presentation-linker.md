@@ -38,7 +38,7 @@ safe-outputs:
 timeout-minutes: 30
 steps:
   - name: Index the published presentation
-    uses: actions/github-script@v9
+    uses: actions/github-script@v9.0.0
     with:
       script: |
         const fs = require("node:fs");

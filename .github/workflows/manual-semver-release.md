@@ -46,7 +46,7 @@ steps:
           bump: $bump
         }' > "$RELEASE_TRIGGER_PATH"
   - name: Download release description
-    uses: actions/github-script@v9
+    uses: actions/github-script@v9.0.0
     env:
       NEXT_TAG: ${{ needs.create-release.outputs.next_tag }}
       CREATE_RELEASE_HAS_CHANGES: ${{ needs.create-release.outputs.has_changes }}
@@ -126,7 +126,7 @@ jobs:
           fetch-depth: 0
       - name: Plan GitHub release
         id: plan-release
-        uses: actions/github-script@v9
+        uses: actions/github-script@v9.0.0
         env:
           BUMP: ${{ github.event.inputs.bump }}
           TARGET_SHA: ${{ github.sha }}
