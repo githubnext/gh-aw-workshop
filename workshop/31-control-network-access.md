@@ -93,6 +93,8 @@ Open the finished run and read the firewall section of the summary. The request 
 - [ ] A run showed the request to an unlisted domain as blocked
 - [ ] You can explain why `defaults` plus a short list is easier to review than a long one
 
+**Next:** [Stop Runaway Runs with Rate Limits and Guardrails](32-rate-limits-and-guardrails.md)
+
 <!-- journey: all -->
 Want to choose another branch from the workshop hub? Return to [What's Next? Keep Exploring](14-next-steps.md).
 <!-- /journey -->
