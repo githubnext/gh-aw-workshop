@@ -17,14 +17,12 @@ You'll copy your finished workflow file into a shared location so that teammates
 
 ### Understand how gh-aw templates work
 
-When you run `gh aw add`, the extension fetches a workflow Markdown file directly from a GitHub repository. Any `.md` file in a `.github/workflows/` folder of a repository you have read access to can act as a template — public, private, or internal all work the same way, as long as the person running `gh aw add` can read that repository (including on GHES or within an internal-visibility organization).
+When you run `gh aw add`, the extension fetches a workflow Markdown file directly from a GitHub repository that the person running the command can read. That means **your workflow is already a template** — you just need to point people at it. A frontmatter field, `private: true`, blocks `gh aw add` from other repositories. Leave it unset on anything you intend to share.
 
-That means **your workflow is already a template** — you just need to point people at it.
+> [!TIP]
+> **Optional Side Quest:** Want to know exactly who can install your workflow, and when to block reuse with `private: true`? Work through [Side Quest: How `gh aw add` Shares Workflows](side-quest-18-01-template-visibility.md), then come back here.
 
 You can optionally explore the complementary [Imports & reuse](https://github.github.com/gh-aw/cracktro/#imports-and-reuse) pattern in the interactive presentation (cracktro), where shared Markdown components are reviewed once and merged by the compiler.
-
-> [!NOTE]
-> One frontmatter field blocks reuse on purpose: a workflow with `private: true` in its frontmatter cannot be added to another repository with `gh aw add`, even if the source repository itself is readable. Use `private: true` on workflows that contain repository-specific logic you don't want teammates copying elsewhere. Leave it unset (the default) on anything you intend to share as a template.
 
 ### Choose a sharing destination
 
