@@ -2,13 +2,13 @@
 <!-- page-adventure: side-quest -->
 # Side Quest: Configure an Anthropic API Key
 
-> _Optional: work through this guide when you want to use [Claude](side-quest-01-04-conceptual-screenshots.md#claude) (Anthropic's model family) as the [AI engine](https://github.github.com/gh-aw/reference/engines/#built-in-ai-engines) for your [agentic workflow](https://github.github.com/gh-aw/introduction/overview/), then return to your main path._
+> _Optional: follow this guide to use Claude (Anthropic's model family) as the AI engine for your agentic workflow, then return to your main path._
 
-By default, [agentic workflows](https://github.github.com/gh-aw/introduction/overview/) run on the [GitHub Copilot engine](https://github.github.com/gh-aw/reference/engines/). If you prefer to use **[Claude](https://github.github.com/gh-aw/reference/auth/#claude)**, you'll need an Anthropic API key stored as a repository secret and a one-line change to your [workflow frontmatter](https://github.github.com/gh-aw/reference/frontmatter/).
+By default, [agentic workflows](https://github.github.com/gh-aw/introduction/overview/) run on the [GitHub Copilot engine](https://github.github.com/gh-aw/reference/engines/). To use **[Claude](https://github.github.com/gh-aw/reference/auth/#claude)** instead, store an Anthropic API key as a repository secret and set `engine: claude` in your [workflow frontmatter](https://github.github.com/gh-aw/reference/frontmatter/).
 
 ## :clipboard: Before You Start
 
-- You have an Anthropic account at [console.anthropic.com](https://console.anthropic.com/).
+- You have an Anthropic account.
 - You have a practice repository with at least one agentic workflow `.md` file.
 
 ---
@@ -25,9 +25,11 @@ By default, [agentic workflows](https://github.github.com/gh-aw/introduction/ove
 
 ## Get an Anthropic API key
 
-1. Go to [console.anthropic.com](https://console.anthropic.com/) and sign in (or create an account).
-2. Click **Create Key**, give it a name (for example `gh-aw-workshop`), and click **Create Key**.
-3. Copy the key value — it starts with `sk-ant-`.
+1. Go to [console.anthropic.com](https://console.anthropic.com/) and sign in or create an account.
+2. Click **Create Key**, name it (for example `gh-aw-workshop`), and click **Create Key** again.
+3. Copy the key value.
+
+**Expected output:** a key that starts with `sk-ant-`.
 
 > [!IMPORTANT]
 > <details><summary>Key is shown only once — save it before closing this tab</summary>
@@ -41,7 +43,7 @@ By default, [agentic workflows](https://github.github.com/gh-aw/introduction/ove
 <!-- -->
 
 > [!NOTE]
-> Anthropic API usage is billed per token. Review the [Anthropic pricing page](https://www.anthropic.com/pricing) and set a usage limit before running workflows to avoid surprise charges.
+> Anthropic bills API usage per token. Set a usage limit in the Anthropic console before you run workflows.
 
 ---
 
@@ -54,7 +56,9 @@ Open your repository in a **new tab** so you keep the Anthropic console tab open
 3. Click **New repository secret**.
 4. Set the name to `ANTHROPIC_API_KEY` and paste the key value. Check there is no extra whitespace at the start or end.
 5. Click **Add secret**.
-6. Confirm the secret appears in the list as `ANTHROPIC_API_KEY`.
+6. Check the list of repository secrets.
+
+**Expected output:** `ANTHROPIC_API_KEY` appears in the list with a recent update time.
 
 > [!TIP]
 > Secret names must use only uppercase letters, digits, and underscores. `ANTHROPIC_API_KEY` is the exact name the `claude` engine looks for — do not rename it or add hyphens.
@@ -64,7 +68,7 @@ Open your repository in a **new tab** so you keep the Anthropic console tab open
 
 - **Wrong name**: any variation (`anthropic_api_key`, `ANTHROPIC-API-KEY`, `CLAUDE_API_KEY`) will cause a silent auth failure. The name must be exactly `ANTHROPIC_API_KEY`.
 - **Copied with extra whitespace**: pasting from some tools adds a leading space. Delete and re-create the secret if you are unsure.
-- **Closed the Anthropic tab before saving**: you cannot retrieve the key again. Delete the key at [console.anthropic.com](https://console.anthropic.com/) and generate a new one.
+- **Closed the Anthropic tab before saving**: you cannot retrieve the key again. Delete the key in the Anthropic console and generate a new one.
 - **Network allow-list missing**: the `claude` engine needs outbound access to `api.anthropic.com`. Make sure it is in your [network.allowed](https://github.github.com/gh-aw/reference/network/) list (shown in the frontmatter example below).
 
 </details>
@@ -73,9 +77,10 @@ Open your repository in a **new tab** so you keep the Anthropic console tab open
 
 ## Update your workflow frontmatter
 
-Open your workflow `.md` file and update the frontmatter:
+1. Open your workflow `.md` file in the Codespace editor.
+2. Update the frontmatter to match the example below.
 
-```markdown
+```markdown .github/workflows/my-workflow.md
 ---
 name: My Workflow
 on:
@@ -90,29 +95,31 @@ network:
 ---
 ```
 
-If you previously added `copilot-requests: write` for the Copilot engine, you can remove it when switching to `claude`.
+If you added `copilot-requests: write` for the Copilot engine, you can remove it.
+
+**Expected output:** your frontmatter has `engine: claude`, and `api.anthropic.com` appears under `network.allowed`.
 
 ---
 
 ## Compile your workflow
 
-After updating your frontmatter, compile the workflow to regenerate the lock file:
+1. In the Codespace terminal, run:
 
 ```bash
 gh aw compile
 ```
 
-You should see output confirming the file compiled without errors.
+**Expected output:** the command finishes without errors, and the `.lock.yml` file beside your workflow updates.
 
 ---
 
 ## :white_check_mark: Checkpoint
 
-- [ ] You have an Anthropic account and have generated an API key
-- [ ] `ANTHROPIC_API_KEY` is stored as a repository secret
+- [ ] You generated an Anthropic API key that starts with `sk-ant-`
+- [ ] `ANTHROPIC_API_KEY` appears in **Settings** → **Secrets and variables** → **Actions**
 - [ ] Your workflow frontmatter has `engine: claude`
-- [ ] `gh aw compile` completes without errors
-- [ ] (If using network isolation) `api.anthropic.com` is in the `network.allowed` list
+- [ ] (If using network isolation) `api.anthropic.com` is listed under `network.allowed`
+- [ ] `gh aw compile` finishes without errors and updates the `.lock.yml` file
 
 <!-- journey: all -->
 **Return to:** [Write Your First Agentic Workflow](07-your-first-workflow.md)
