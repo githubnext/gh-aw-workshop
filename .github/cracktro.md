@@ -35,8 +35,9 @@ in a standalone top-level `cracktro/` folder and the build copies it to `dist/cr
 ## Deployment
 
 `.github/workflows/deploy-pages.yml` runs on every push to `main` (and `workflow_dispatch`): it installs the
-reader dependencies, runs `node scripts/build-docs.js`, fetches the cracktro skill at the pinned commit into
-`$RUNNER_TEMP`, refreshes deck metadata with its `skills/cracktro/build/cli.mjs --root . --out-dir dist`, then uploads `dist/` with
+reader dependencies, runs `node scripts/build-docs.js`, installs the cracktro skill at the pinned commit with
+`gh skill install … --pin "$CRACKTRO_SHA"`, refreshes deck metadata with
+`node .agents/skills/cracktro/build/cli.mjs --root . --out-dir dist`, then uploads `dist/` with
 `actions/upload-pages-artifact`. Pages uses the workflow build type at
 `https://githubnext.github.io/gh-aw-workshop/` (no custom domain), so the deck publishes at
 `https://githubnext.github.io/gh-aw-workshop/cracktro/`.

@@ -34,16 +34,14 @@ jobs:
       - name: Build HTML
         run: node scripts/build-docs.js
 
-      - name: Fetch cracktro skill
+      - name: Install cracktro skill
         env:
+          GH_TOKEN: ${{ github.token }}
           CRACKTRO_SHA: 6f0d77b35ff95608bc25e9cbdce102a7bff77b2f # v0.1.0
-        run: |
-          git init -q "$RUNNER_TEMP/cracktro"
-          git -C "$RUNNER_TEMP/cracktro" fetch -q --depth 1 https://github.com/githubnext/cracktro.git "$CRACKTRO_SHA"
-          git -C "$RUNNER_TEMP/cracktro" checkout -q FETCH_HEAD
+        run: gh skill install githubnext/cracktro cracktro --pin "$CRACKTRO_SHA" --agent github-copilot --scope project
 
       - name: Build cracktro deck metadata
-        run: node "$RUNNER_TEMP/cracktro/skills/cracktro/build/cli.mjs" --root . --out-dir dist
+        run: node .agents/skills/cracktro/build/cli.mjs --root . --out-dir dist
 
       - name: Configure Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
