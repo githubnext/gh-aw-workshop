@@ -3,3 +3,13 @@ node_modules/
 dist/
 test-results/
 playwright-report/
+.cracktro-work/
+.agents/skills/cracktro/
+# cracktro engine and generated captions, installed by .agents/skills/cracktro/scaffold.mjs
+cracktro/runtime.js
+cracktro/runtime.d.ts
+cracktro/pdf.js
+cracktro/fonts/
+cracktro/assets/avatars/mona.jpg
+cracktro/assets/avatars/ducky.jpg
+cracktro/captions.js

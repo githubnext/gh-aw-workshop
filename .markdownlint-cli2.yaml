@@ -13,3 +13,9 @@ config:
 
 customRules:
   - "./.markdownlint/rules/no-list-nested-fenced-code.cjs"
+
+# The locally installed cracktro skill (gitignored) and the generated deck outline follow their own format.
+ignores:
+  - ".agents/skills/cracktro/**"
+  - "cracktro/slides.md"
+  - ".cracktro-work/**"
