@@ -70,7 +70,7 @@ For a browser-only walkthrough, see [Method 2 (UI-only): COPILOT_GITHUB_TOKEN](s
 
 ## Confirm [engine](https://github.github.com/gh-aw/reference/engines/)
 
-Open `daily-report-status.md` and verify there is no `engine:` line. The workflow defaults to GitHub Copilot — no Anthropic or OpenAI key is needed for this first run.
+Open `daily-report-status.md` and verify there is no `engine:` line. The workflow defaults to [GitHub Copilot](https://github.github.com/gh-aw/reference/engines/copilot/) — no Anthropic or OpenAI key is needed for this first run.
 
 To switch engines later, see:
 - [Side Quest: Configure an Anthropic API Key](side-quest-11-06-anthropic-key.md)

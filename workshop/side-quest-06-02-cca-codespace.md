@@ -6,7 +6,7 @@ Use this side quest if you're working in the **[GitHub Copilot Cloud Agent](http
 
 ## What you'll do
 
-You'll open a GitHub Codespace from your browser, verify `gh` access, install `gh-aw`, and return to the main workshop flow.
+You'll open a GitHub Codespace from your browser, verify `gh` access, [install](https://github.github.com/gh-aw/setup/cli/#installation) `gh-aw`, and return to the main workshop flow.
 
 ## Open a Codespace
 

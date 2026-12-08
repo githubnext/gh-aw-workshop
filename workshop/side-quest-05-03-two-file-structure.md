@@ -15,9 +15,11 @@ An [agentic workflow](https://github.github.com/gh-aw/introduction/overview/#wha
 | File | What it is | Who writes it |
 |---|---|---|
 | `.md` source | Your task brief plus [frontmatter](https://github.github.com/gh-aw/reference/frontmatter/) | You |
-| `.lock.yml` | Compiled YAML that GitHub Actions runs | `gh aw compile` |
+| `.lock.yml` | Compiled YAML that [GitHub Actions](https://github.github.com/gh-aw/guides/github-actions-primer/) runs | `gh aw compile` |
 
 **Never edit `.lock.yml` by hand** — regenerate it with `gh aw compile` after every `.md` change.
+
+You can optionally explore [Your Markdown is rewritten into a hardened workflow](https://github.github.com/gh-aw/cracktro/#supply-chain-hardening) in the interactive presentation (cracktro).
 
 The diagram below shows how they relate:
 
@@ -55,7 +57,7 @@ The frontmatter is Actions YAML. The body below it is your agent prompt.
 </details>
 
 > [!NOTE]
-> `schedule: daily` is fuzzy shorthand. `gh aw compile` converts it into a standard Actions cron expression — you never write raw cron syntax in an agentic workflow `.md` file.
+> `schedule: daily` is [fuzzy shorthand](https://github.github.com/gh-aw/reference/schedule-syntax/#fuzzy-schedules). `gh aw compile` converts it into a standard Actions cron expression — you never write raw cron syntax in an agentic workflow `.md` file.
 
 ## What `gh aw compile` generates
 

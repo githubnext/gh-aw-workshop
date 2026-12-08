@@ -2,7 +2,7 @@
 <!-- page-adventure: side-quest -->
 # Side Quest: Install `gh-aw` Troubleshooting
 
-> _Optional: use this guide if Step 6 install fails, then return to the main path._
+> _Optional: use this guide if Step 6 [install](https://github.github.com/gh-aw/troubleshooting/common-issues/#installation-issues) fails, then return to the main path._
 
 If [`gh extension install github/gh-aw`](https://github.github.com/gh-aw/troubleshooting/common-issues/#extension-installation-fails) fails, use the matching fix below and retry.
 

@@ -74,7 +74,7 @@ Expected result: a success message confirming GitHub CLI authentication. If it f
 
 ## Initialize [agentic workflow](https://github.github.com/gh-aw/introduction/overview/) skills
 
-Before you author your first workflow, initialize and push the generated skill files:
+Before you author your first workflow, initialize and push the generated [skill files](https://github.github.com/gh-aw/reference/custom-agent-for-aw/#installing-the-skill-files-for-agentic-workflows):
 
 ```bash
 gh aw init
@@ -96,7 +96,7 @@ If any workflow uses `expires`, `gh aw init` also generates
 
 ## :running_man: Try It
 
-Run `gh aw --help` and scan the list of sub-commands.
+Run `gh aw --help` and scan the list of [sub-commands](https://github.github.com/gh-aw/setup/cli/#commands).
 
 Which one sub-command do you expect to use in Step 7 when you create and run your first workflow?
 
