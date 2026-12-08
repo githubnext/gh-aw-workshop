@@ -34,6 +34,9 @@ jobs:
       - name: Build HTML
         run: node scripts/build-docs.js
 
+      - name: Build cracktro deck metadata
+        run: node .agents/skills/cracktro/build/cli.mjs --root . --out-dir dist
+
       - name: Configure Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
 

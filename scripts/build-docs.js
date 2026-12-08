@@ -27,6 +27,14 @@ if (fs.existsSync(workshopImagesDir)) {
   fs.cpSync(workshopImagesDir, distImagesDir, { recursive: true });
 }
 
+// Copy the cracktro deck; slides.md and refresh/ are authoring sources only.
+const cracktroDir = path.join(__dirname, '..', 'cracktro');
+fs.rmSync(path.join(distDir, 'cracktro'), { recursive: true, force: true });
+fs.cpSync(cracktroDir, path.join(distDir, 'cracktro'), {
+  recursive: true,
+  filter: src => !['slides.md', 'refresh', 'runtime.d.ts'].includes(path.relative(cracktroDir, src)),
+});
+
 // Copy favicon
 const faviconSrc = path.join(__dirname, 'static', 'favicon.svg');
 fs.copyFileSync(faviconSrc, path.join(distDir, 'favicon.svg'));

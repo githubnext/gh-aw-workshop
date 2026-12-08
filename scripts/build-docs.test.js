@@ -42,6 +42,17 @@ function renderSnippet(markdown) {
   );
 }
 
+test("build copies the cracktro deck without its authoring sources", () => {
+  buildDocs();
+  const deckDir = path.join(repoDir, "dist", "cracktro");
+
+  for (const file of ["index.html", "runtime.js", "deck.js", "fleet-data.js", "captions.js"]) {
+    assert.ok(fs.existsSync(path.join(deckDir, file)), `missing dist/cracktro/${file}`);
+  }
+  assert.ok(!fs.existsSync(path.join(deckDir, "slides.md")));
+  assert.ok(!fs.existsSync(path.join(deckDir, "refresh")));
+});
+
 test("workshop SPA renders a single document h1", () => {
   const { html } = buildDocs();
 

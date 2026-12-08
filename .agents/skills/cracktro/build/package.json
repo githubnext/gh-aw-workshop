@@ -1,0 +1,31 @@
+{
+  "name": "cracktro-build",
+  "version": "0.0.0",
+  "description": "Dependency-free Cracktro deck build API, Vite plugin and Node CLI",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "index.js",
+    "vite.js",
+    "cli.mjs",
+    "integration.js",
+    "layout.js",
+    "slides.js",
+    "visualization.js",
+    "rank.js",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./vite": "./vite.js",
+    "./astro": "./integration.js",
+    "./slides": "./slides.js",
+    "./layout": "./layout.js"
+  },
+  "bin": {
+    "cracktro-build": "./cli.mjs"
+  }
+}
