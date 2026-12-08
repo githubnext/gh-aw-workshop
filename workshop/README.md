@@ -23,6 +23,7 @@ You can optionally explore the [GitHub Agentic Workflows interactive presentatio
 | 9 | [Refine, Test, and Improve Your Workflow](09-agentic-editing.md) |
 | 14 | [What's Next? Keep Exploring](14-next-steps.md) |
 | 14b | [Build Your First Event-Driven Workflow: PR Auto-Reviewer](14b-pr-reviewer-workflow.md) |
+| 14c | [Control Overlapping Runs with Concurrency and Queues](14c-concurrency-and-queueing.md) |
 
 ## Curriculum — Part 2: Go Deeper
 
