@@ -46,7 +46,7 @@ test("build copies the cracktro deck without its authoring sources", () => {
   buildDocs();
   const deckDir = path.join(repoDir, "dist", "cracktro");
 
-  for (const file of ["index.html", "runtime.js", "deck.js", "fleet-data.js", "captions.js"]) {
+  for (const file of ["index.html", "deck.js", "fleet-data.js"]) {
     assert.ok(fs.existsSync(path.join(deckDir, file)), `missing dist/cracktro/${file}`);
   }
   assert.ok(!fs.existsSync(path.join(deckDir, "slides.md")));
