@@ -17,11 +17,13 @@ When a log shows `permission denied`, the agent tried an operation outside the w
 
 Do not treat `permissions:` as a write switch. In this framework, write intent is controlled by `safe-outputs:`. Keep both controls minimal: only scopes and outputs your workflow truly needs.
 
+You can optionally explore [Untrusted in, sandboxed run, only declared writes out](https://github.github.com/gh-aw/cracktro/#safety-and-control) in the interactive presentation (cracktro).
+
 A quick check:
 
 - If the failing call changes GitHub state, inspect `safe-outputs:` first.
 - If the call only retrieves data, inspect `permissions:` first.
-- If you want a second set of eyes, ask the `agentic-workflows` skill to validate your [frontmatter](https://github.github.com/gh-aw/reference/frontmatter/).
+- If you want a second set of eyes, ask the `agentic-workflows` [skill](https://github.github.com/gh-aw/reference/custom-agent-for-aw/#using-the-skill-files-for-agentic-workflows) to validate your [frontmatter](https://github.github.com/gh-aw/reference/frontmatter/).
 
 ## Hands-On Exercise
 

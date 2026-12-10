@@ -20,6 +20,8 @@ GitHub Actions stores schedules as **[cron expressions](https://github.github.co
 
 You do **not** need to write cron by hand for common cases. In `gh-aw`, you can write a [fuzzy expression](https://github.github.com/gh-aw/reference/triggers/) like `daily on weekdays`, then let `gh aw compile` convert it for you.
 
+You can optionally explore [Fuzzy schedules](https://github.github.com/gh-aw/cracktro/#fuzzy-schedules) in the interactive presentation (cracktro).
+
 ## Fuzzy schedule reference
 
 | Fuzzy expression | Example compiled cron | Best used when… |

@@ -12,6 +12,8 @@ You will diagnose successful runs that produce no write output and tighten instr
 
 A run can finish with `:white_check_mark: [done]` and still create no comment or issue. That outcome is often correct: your condition may not have been met. The challenge is determining whether the skip was intentional or caused by ambiguous logic.
 
+You can optionally explore [It’s ok to say no(op)](https://github.github.com/gh-aw/cracktro/#its-ok-to-noop) in the interactive presentation (cracktro).
+
 Start with three checks:
 
 1. Confirm whether your condition was actually true at runtime.
@@ -20,7 +22,7 @@ Start with three checks:
 
 To avoid silent no-write outcomes, include explicit fallback behavior such as: "If no incidents are found, post one status comment saying no action is required." This still gives users a visible status indicator and proves the workflow ran.
 
-If you are unsure how to phrase conditions, ask the `agentic-workflows` skill to rewrite the conditional language, or iterate with `gh aw compile --watch`.
+If you are unsure how to phrase conditions, ask the `agentic-workflows` [skill](https://github.github.com/gh-aw/reference/custom-agent-for-aw/#using-the-skill-files-for-agentic-workflows) to rewrite the conditional language, or iterate with `gh aw compile --watch`.
 
 ## Hands-On Exercise
 
