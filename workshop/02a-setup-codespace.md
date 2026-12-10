@@ -67,7 +67,7 @@ Codespaces auto-save your work. If you close the tab, open [github.com/codespace
 3. Keep this terminal open. It is already inside your practice repository.
 
 > [!TIP]
-> If the terminal in your Codespace shows a `$` prompt, the container is ready. If you see a permission error when running `gh auth status`, try `gh auth login` to authenticate.
+> If the terminal in your Codespace shows a `$` prompt, the container is ready. If the prompt does not appear after a minute, refresh the browser tab.
 
 <details>
 <summary>First time in a terminal?</summary>
@@ -89,19 +89,18 @@ The diagram below shows your Codespace connection to GitHub.
 1. Run these commands in the Codespace terminal:
 
 ```bash
-gh --version
-gh auth status
+pwd
+ls
 ```
-1. Confirm `gh --version` shows `gh version 2.40.0` or newer.
-2. Confirm `gh auth status` shows you are logged in to `github.com`.
+
+- Confirm `pwd` prints a path that ends in `my-agentic-workflows`.
+- Confirm `ls` lists `README.md`.
 
 _What success looks like:_
 
 ```text
-gh version 2.40.0 (2024-01-01)
-...
-github.com
-  ✓ Logged in to github.com as <your-username>
+/workspaces/my-agentic-workflows
+README.md
 ```
 
 ## :white_check_mark: Checkpoint
@@ -109,8 +108,7 @@ github.com
 - [ ] You confirmed your GitHub plan includes Codespaces access (free tier includes 60 hours/month)
 - [ ] The Codespace editor is open in your browser
 - [ ] The built-in terminal is open in your Codespace
-- [ ] `gh --version` returns version 2.40.0 or newer
-- [ ] `gh auth status` confirms you are logged in to `github.com`
+- [ ] `ls` lists `README.md` in the terminal's current directory
 - [ ] The Codespace is attached to your `my-agentic-workflows` practice repository
 
 <!-- journey: codespace -->
