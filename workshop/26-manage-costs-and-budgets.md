@@ -68,6 +68,8 @@ Use the **P90** figure as a conservative upper bound when requesting a spending 
 
 > [!TIP]
 > Try [Side Quest: Project Future AI Credit Costs with `gh aw forecast`](side-quest-26-01-forecast-costs.md) for weekly projections, limited-history forecasting with `--days`, multi-workflow forecasting, and deriving a `max-daily-ai-credits` value from P90.
+>
+> Try [Side Quest: Set Organization-Wide Cost Defaults with `gh aw env`](side-quest-26-02-governance-defaults.md) to set AI Credit guardrails once for a repository, organization, or enterprise.
 
 ### Reduce token consumption and set guardrails
 
