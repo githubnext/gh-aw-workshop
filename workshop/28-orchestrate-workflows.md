@@ -25,6 +25,7 @@ You'll build an orchestrator workflow that reads repository state, decides which
 - You completed [Verify Your Workflow Quality with Evals](27-evaluate-workflow-quality.md).
 - You have at least two working agentic workflows (for example, your `daily-status` workflow and a PR reviewer from [Build Your First Event-Driven Workflow](14b-pr-reviewer-workflow.md)).
 - You can compile workflows with `gh aw compile` from [Using `gh aw compile` to Catch Errors Early](side-quest-07-01-compile-workflow.md).
+- Your specialist workflows declare a `workflow_dispatch` trigger. The `pr-reviewer` from step 14b declares only `pull_request` and `slash_command`, so add `workflow_dispatch: {}` to its `on:` block before you use it here.
 
 ## Understand workflow orchestration
 
@@ -128,10 +129,10 @@ safe-outputs:
     max: 1
 ```
 
-The `workflows` list is an allowlist — your orchestrator can only dispatch workflows named here. The `max: 1` cap prevents one run from triggering many specialists at once.
+The `workflows` list is an allowlist: your orchestrator can dispatch only the workflows named here. The `max: 1` cap limits one run to one dispatch. Each specialist you list must declare a `workflow_dispatch` trigger, or compile fails.
 
-> [!NOTE]
-> `dispatch-workflow` triggers the named workflow with a `workflow_dispatch` event. The specialist runs asynchronously in its own Actions job. Your orchestrator does not wait for it to complete.
+> [!TIP]
+> **Optional Side Quest:** Want to know how `dispatch-workflow` differs from `call-workflow`, how inputs reach the specialist, and how to trace a dispatch in the Actions tab? Work through [Side Quest: The `dispatch-workflow` Safe Output](side-quest-28-01-dispatch-workflow.md), then come back here.
 
 ### Compile and push
 
