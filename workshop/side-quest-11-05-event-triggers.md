@@ -17,6 +17,8 @@ You'll compare scheduled and event-driven [triggers](https://github.github.com/g
 
 A **scheduled** workflow runs because the clock says it is time. An **event-driven** workflow runs because something happened in the repository, like a [pull request](https://github.github.com/gh-aw/reference/triggers/#pull-request-triggers-pullrequest) opening or an issue being reopened.
 
+You can optionally explore [Event-driven Hand-offs](https://github.github.com/gh-aw/cracktro/#event-driven-hand-offs) in the interactive presentation (cracktro).
+
 | Trigger style | What starts it | Good fit |
 |---------------|----------------|----------|
 | Scheduled | Time passes | Daily summaries, reminders, audits |

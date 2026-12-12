@@ -6,6 +6,8 @@
 
 YAML is unforgiving. Here are the five errors learners hit most often when building [agentic workflow](https://github.github.com/gh-aw/introduction/overview/) [frontmatter](https://github.github.com/gh-aw/reference/frontmatter/), each with a broken :x: and correct :white_check_mark: example.
 
+You can optionally explore [The compiler corrects the agent.](https://github.github.com/gh-aw/cracktro/#authoring-loop) in the interactive presentation (cracktro).
+
 ---
 
 ## Tabs instead of spaces
@@ -101,7 +103,7 @@ You are an AI assistant...
 
 ## `copilot-requests: write` not listed under `permissions`
 
-This is the single most common reason a workflow compiles but produces no output. The agent can't make AI calls without this permission.
+This is the single most common reason a workflow compiles but produces no output. The agent can't make AI calls without this [permission](https://github.github.com/gh-aw/reference/permissions/#special-permission-copilot-requests-write).
 
 ```markdown
 ---

@@ -42,6 +42,8 @@ gh-aw can combine five [defence layers](https://github.github.com/gh-aw/introduc
 - **Minimal `permissions:` + `safe-outputs`** — The `GITHUB_TOKEN` enforces declared permission boundaries; `safe-outputs` removes write tool paths that were never declared, so a jailbreak instruction to push a commit has no execution path.
 - **`network.allowed` + optional [agentic threat detection](https://github.github.com/gh-aw/reference/threat-detection/)** — The [network layer](https://github.github.com/gh-aw/reference/network/#configuration) blocks data exfiltration to unlisted endpoints; if you enable `threat-detection` under `safe-outputs:`, a separate detection job reviews agent output in an isolated [sandbox](https://github.github.com/gh-aw/reference/sandbox/) before any declared write lands.
 
+You can optionally explore [Every attack has to beat more than one wall](https://github.github.com/gh-aw/cracktro/#agentic-attacks) in the interactive presentation (cracktro).
+
 <details>
 <summary>Detailed breakdown of each layer</summary>
 

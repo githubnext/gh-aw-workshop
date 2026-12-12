@@ -22,7 +22,9 @@ Understand the four design decisions that make `daily-status.md` safe and predic
 | Narrow `permissions` | Only the scopes the workflow actually needs — limits blast radius |
 | `gh-proxy` in `tools` | Enforces [permissions](https://github.github.com/gh-aw/reference/permissions/) at the [network](https://github.github.com/gh-aw/reference/network/) level |
 | `max: 1` in `safe-outputs` | Caps writes to exactly one comment per run |
-| Fixed output template | Same format every run — easy to scan and [audit](https://github.github.com/gh-aw/reference/audit/) |
+| Fixed [output template](https://github.github.com/gh-aw/reference/markdown/#output-format) | Same format every run — easy to scan and [audit](https://github.github.com/gh-aw/reference/audit/) |
+
+You can optionally explore [Safe outputs](https://github.github.com/gh-aw/cracktro/#safe-outputs) in the interactive presentation (cracktro).
 
 ---
 
