@@ -47,7 +47,7 @@ Framing the _purpose_ helps the AI decide what to include and what to skip.
 
 ## Give the Output a Shape
 
-Tell the AI exactly what format you want. Include section headings, list styles, or even a skeleton example.
+Tell the AI exactly what [format](https://github.github.com/gh-aw/reference/markdown/#output-format) you want. Include section headings, list styles, or even a skeleton example.
 
 ```
 Format your summary as follows:

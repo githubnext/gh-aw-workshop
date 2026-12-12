@@ -19,6 +19,8 @@ Learn how the `agentic-workflows` Copilot skill routes your plain-English reques
 
 The `agentic-workflows` skill acts as a dispatcher: when you describe a workflow task in plain English and mention the skill by name, it routes your request to the right editing, debugging, or optimizing prompt and makes changes directly in your repository.
 
+You can optionally explore [Ask once. The agent picks the guide.](https://github.github.com/gh-aw/cracktro/#agentic-workflows-router) in the interactive presentation (cracktro).
+
 You invoke it in Copilot CLI in your Codespace terminal:
 
 ```bash
@@ -52,7 +54,7 @@ For each scenario below, decide which task type (Edit, Debug, or Optimize) fits 
 <details>
 <summary>Reveal answer</summary>
 
-**Edit.** You're improving the task brief's content, not fixing a failure or reducing cost.
+**Edit.** You're improving the [task brief](https://github.github.com/gh-aw/reference/markdown/#writing-effective-instructions)'s content, not fixing a failure or reducing cost.
 
 </details>
 

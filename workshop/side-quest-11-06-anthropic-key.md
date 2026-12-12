@@ -4,7 +4,9 @@
 
 > _Optional: work through this guide when you want to use [Claude](side-quest-01-04-conceptual-screenshots.md#claude) (Anthropic's model family) as the [AI engine](https://github.github.com/gh-aw/reference/engines/#built-in-ai-engines) for your [agentic workflow](https://github.github.com/gh-aw/introduction/overview/), then return to your main path._
 
-By default, [agentic workflows](https://github.github.com/gh-aw/introduction/overview/) run on the [GitHub Copilot engine](https://github.github.com/gh-aw/reference/engines/). If you prefer to use **[Claude](https://github.github.com/gh-aw/reference/auth/#claude)**, you'll need an Anthropic API key stored as a repository secret and a one-line change to your [workflow frontmatter](https://github.github.com/gh-aw/reference/frontmatter/).
+By default, [agentic workflows](https://github.github.com/gh-aw/introduction/overview/) run on the [GitHub Copilot engine](https://github.github.com/gh-aw/reference/engines/). If you prefer to use **[Claude](https://github.github.com/gh-aw/reference/auth/#claude)**, you'll need an [Anthropic API key](https://github.github.com/gh-aw/reference/auth/#anthropicapikey) stored as a [repository secret](https://github.github.com/gh-aw/reference/auth/#adding-secrets-using-the-github-ui) and a one-line change to your [workflow frontmatter](https://github.github.com/gh-aw/reference/frontmatter/).
+
+You can optionally explore [Nothing to steal](https://github.github.com/gh-aw/cracktro/#zero-secret-agents) in the interactive presentation (cracktro).
 
 ## :clipboard: Before You Start
 

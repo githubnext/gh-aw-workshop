@@ -4,7 +4,9 @@
 
 > _Optional: work through this guide when you want to use the `codex` engine (OpenAI-powered) for your agentic workflow, then return to your main path._
 
-By default, [agentic workflows](https://github.github.com/gh-aw/introduction/overview/) use the [GitHub Copilot engine](https://github.github.com/gh-aw/reference/engines/). To use **OpenAI models**, store an OpenAI API key as a repository secret and add one [frontmatter](https://github.github.com/gh-aw/reference/frontmatter/) line.
+By default, [agentic workflows](https://github.github.com/gh-aw/introduction/overview/) use the [GitHub Copilot engine](https://github.github.com/gh-aw/reference/engines/). To use **OpenAI models**, store an [OpenAI API key](https://github.github.com/gh-aw/reference/auth/#openaiapikey) as a [repository secret](https://github.github.com/gh-aw/reference/auth/#adding-secrets-using-the-github-ui) and add one [frontmatter](https://github.github.com/gh-aw/reference/frontmatter/) line.
+
+You can optionally explore [Nothing to steal](https://github.github.com/gh-aw/cracktro/#zero-secret-agents) in the interactive presentation (cracktro).
 
 ## :clipboard: Before You Start
 
