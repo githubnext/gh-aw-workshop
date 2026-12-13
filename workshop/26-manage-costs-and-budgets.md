@@ -116,5 +116,7 @@ gh aw compile
 - [ ] You identified at least one technique to reduce token consumption
 
 <!-- journey: all -->
+**Next:** [Set Shared Budget Defaults for Your Organization](32-governance-defaults.md)
+
 Want to choose another branch from the workshop hub? Return to [What's Next? Keep Exploring](14-next-steps.md).
 <!-- /journey -->
