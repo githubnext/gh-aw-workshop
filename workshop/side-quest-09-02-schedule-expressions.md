@@ -33,6 +33,8 @@ You do **not** need to write cron by hand for common cases. In `gh-aw`, you can 
 > [!TIP]
 > `gh-aw` **scatters** schedules across different minutes or hours so not every workflow runs at the same time. Your compiled cron value may differ from the examples above — treat your own [lock file](https://github.github.com/gh-aw/reference/workflow-structure/#lock-file-header) as the source of truth.
 
+You can optionally explore [Fuzzy schedules](https://github.github.com/gh-aw/cracktro/#fuzzy-schedules) in the interactive presentation (cracktro) to see how each workflow gets a stable, off-peak time.
+
 ## Verify the compiled cron after `gh aw compile`
 
 Run:
