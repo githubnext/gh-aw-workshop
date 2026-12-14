@@ -30,7 +30,7 @@ tools:
 | `tools:` | Declares every tool server the agent is allowed to call. At least one entry is required for an agent that reads GitHub data. |
 | `github:` | Connects the agent to the [GitHub MCP server](https://github.github.com/gh-aw/reference/tools/) so it can query issues, pull requests, commits, and workflow runs. |
 | `mode: gh-proxy` | Routes every GitHub API call through a proxy that enforces the `permissions:` you declared, blocking any call you have not pre-approved. |
-| `toolsets: [default]` | Activates the standard GitHub toolset covering issues, pull requests, commits, and Actions runs. |
+| `toolsets: [default]` | Activates the standard GitHub [toolset](https://github.github.com/gh-aw/reference/github-tools/#github-toolsets) covering issues, pull requests, commits, and Actions runs. |
 
 **:pencil2: Try it:** Add the `tools:` block to your draft file. Double-check that `mode` and `toolsets` are indented under `github:`.
 
@@ -102,6 +102,8 @@ Collect and summarize:
 ```
 
 **What this section does:** This is the plain-English brief the AI agent reads at runtime — a job description telling it what to collect and how to respond.
+
+You can optionally explore [Anatomy of a workflow](https://github.github.com/gh-aw/cracktro/#anatomy-of-a-workflow) in the interactive presentation (cracktro).
 
 Three conventions keep a task brief reliable:
 

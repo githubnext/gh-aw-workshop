@@ -4,7 +4,7 @@
 
 ## :dart: What You'll Do
 
-Build a PR summary workflow that posts a structured, human-readable [summary comment](https://github.github.com/gh-aw/reference/safe-outputs/#comment-creation-add-comment) when a pull request is opened. The summary is written in a format that can be copied directly into a changelog or release note.
+Build a PR summary workflow that posts a structured, human-readable [summary comment](https://github.github.com/gh-aw/reference/safe-outputs/#comment-creation-add-comment) when a [pull request](https://github.github.com/gh-aw/reference/triggers/#pull-request-triggers-pullrequest) is opened. The summary is written in a format that can be copied directly into a changelog or release note.
 
 ## :clipboard: Before You Start
 
@@ -52,7 +52,7 @@ You are a changelog assistant. When a pull request is opened:
 4. Do not add any text outside the template structure.
 ```
 
-Compile and push:
+[Compile](https://github.github.com/gh-aw/setup/cli/#compile) and push:
 
 ```bash
 gh aw compile

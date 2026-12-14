@@ -8,7 +8,7 @@
 
 - You completed [Build Your First Event-Driven Workflow: PR Auto-Reviewer](14b-pr-reviewer-workflow.md).
 - You have a working PR reviewer workflow or another workflow with at least 5 completed runs so you can compare before-and-after usage.
-- If you want extra background on [AIC](https://github.github.com/gh-aw/reference/cost-management/#ai-credits-aic), audit artifacts, or budget guardrails, continue later to [Audit and Monitor Your Agentic Workflows](25-audit-and-observability.md) and [Manage Costs and AI Credit Budgets](26-manage-costs-and-budgets.md).
+- If you want extra background on [AIC](https://github.github.com/gh-aw/reference/cost-management/#ai-credits-aic), audit [artifacts](https://github.github.com/gh-aw/reference/artifacts/), or budget guardrails, continue later to [Audit and Monitor Your Agentic Workflows](25-audit-and-observability.md) and [Manage Costs and AI Credit Budgets](26-manage-costs-and-budgets.md).
 
 ## Build a cost baseline
 
@@ -47,7 +47,7 @@ Use your baseline to decide what to change first:
 
 | If you observe this | Check for this cause | First fix to try |
 |---|---|---|
-| AIC grows after you add more repository data | Too much raw context in the brief | Pre-filter the data in a deterministic step before passing it to the agent |
+| AIC grows after you add more repository data | Too much raw context in the brief | Pre-filter the data in a [deterministic](https://github.github.com/gh-aw/patterns/deterministic-ops/) step before passing it to the agent |
 | One run is much higher than the others | The agent explored too broadly or retried tool calls | Tighten the brief and remove tools the task does not need |
 | Every run costs about the same and feels high | The brief is longer than it needs to be | Shorten instructions, examples, and repeated boilerplate |
 | Costs spike after adding a new schedule | The workflow runs more often than the value it creates | Reduce the schedule frequency or add conditions so no-op runs skip the agent |
@@ -56,6 +56,8 @@ Use your baseline to decide what to change first:
 ## Use the highest-leverage reduction techniques
 
 Apply one change at a time so you can see which technique helped.
+
+You can optionally explore [Cost management](https://github.github.com/gh-aw/cracktro/#cost-management) in the interactive presentation (cracktro).
 
 ### Pass less context to the model
 
@@ -122,7 +124,7 @@ After you reduce cost, keep it reduced:
 1. Pick your PR reviewer workflow (or another workflow) and copy the average AIC from your last five runs.
 2. Choose one technique from this page.
 3. Make exactly one change to your workflow.
-4. Compile your workflow:
+4. [Compile](https://github.github.com/gh-aw/setup/cli/#compile) your workflow:
 
 ```bash
 gh aw compile

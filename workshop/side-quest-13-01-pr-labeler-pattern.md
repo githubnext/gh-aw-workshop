@@ -17,6 +17,8 @@ Labels help teams filter and prioritise pull requests at a glance. Applying them
 
 The [LabelOps pattern](https://github.github.com/gh-aw/patterns/label-ops/) keeps the approach simple: map file path patterns to label names in your workflow brief, then instruct the agent to pick and apply the matching labels.
 
+You can optionally explore [Event-driven Hand-offs](https://github.github.com/gh-aw/cracktro/#event-driven-hand-offs) in the interactive presentation (cracktro).
+
 ## The Labeller Workflow
 
 Create `.github/workflows/pr-labeler.md`:
@@ -46,7 +48,7 @@ You are a pull request labeller. When a pull request is opened or updated:
 4. If no rule matches, do not apply any label and do not post a comment.
 ```
 
-Compile and push:
+[Compile](https://github.github.com/gh-aw/setup/cli/#compile) and push:
 
 ```bash
 gh aw compile

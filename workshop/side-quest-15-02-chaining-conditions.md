@@ -17,7 +17,9 @@ Add a security scanning step to your workflow that counts open Dependabot vulner
 
 ### Understand why this pattern matters
 
-Running an agent every time a schedule fires is expensive, even when there is nothing to report. This side quest solves that by front-loading a fast, [deterministic](https://github.github.com/gh-aw/patterns/deterministic-ops/) check: a shell step calls the GitHub API to count open Dependabot alerts, then the `if:` expression evaluates the count before the agent job starts. If no alerts are open, the job is skipped entirely — zero AI credits spent.
+Running an agent every time a [schedule](https://github.github.com/gh-aw/reference/triggers/#scheduled-triggers-schedule) fires is expensive, even when there is nothing to report. This side quest solves that by front-loading a fast, [deterministic](https://github.github.com/gh-aw/patterns/deterministic-ops/) check: a shell step calls the GitHub API to count open Dependabot alerts, then the `if:` [expression](https://github.github.com/gh-aw/reference/templating/#github-actions-expressions) evaluates the count before the agent job starts. If no alerts are open, the job is skipped entirely — zero [AI credits](https://github.github.com/gh-aw/reference/cost-management/#ai-credits-aic) spent.
+
+You can optionally explore [Don’t Run the Agent](https://github.github.com/gh-aw/cracktro/#dont-run-the-agent) in the interactive presentation (cracktro).
 
 The same skeleton applies to any tool that can write a count or boolean to `$GITHUB_OUTPUT`: code scanning alerts, secret scan findings, lint error totals, or failing test counts.
 
@@ -95,7 +97,7 @@ After compiling and pushing, trigger a manual `workflow_dispatch` run from the A
 - **With no open alerts, or on a non-default branch**: the job appears as **skipped** with a grey icon.
 
 > [!NOTE]
-> The `if:` condition takes effect only after you compile and push both the `.md` source and the updated `.lock.yml` file. The `/agentic-workflows` skill handles compilation automatically.
+> The `if:` condition takes effect only after you [compile](https://github.github.com/gh-aw/setup/cli/#compile) and push both the `.md` source and the updated `.lock.yml` file. The `/agentic-workflows` skill handles compilation automatically.
 
 ### Commit and push your changes
 

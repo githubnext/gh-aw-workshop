@@ -17,7 +17,7 @@ Run your workflow once, score the output with a short rubric, change one sentenc
 
 Use the **Actions** tab to trigger your workflow one more time so you have a fresh example to score.
 
-If you prefer to collect the latest run files from a terminal, these example `gh` commands pull the newest run ID and download any artifacts it uploaded:
+If you prefer to collect the latest run files from a terminal, these example `gh` commands pull the newest run ID and download any [artifacts](https://github.github.com/gh-aw/reference/artifacts/) it uploaded:
 
 ```bash
 RUN_ID=$(gh run list --workflow "Daily Repo Status" --limit 1 --json databaseId --jq '.[0].databaseId')
@@ -62,7 +62,7 @@ by changing one sentence in the Markdown body to improve Tone.
 
 If you are working in a browser-based environment without terminal access, use that agent path instead of the terminal path below.
 
-If you have a terminal open, open `.github/workflows/daily-status.md` and edit the Markdown body directly — no recompilation needed for body-only changes.
+If you have a terminal open, open `.github/workflows/daily-status.md` and edit the [Markdown](https://github.github.com/gh-aw/reference/markdown/) body directly — no recompilation needed for body-only changes.
 
 > [!NOTE]
 > `gh aw compile` is only required when you change the **frontmatter** ([triggers](https://github.github.com/gh-aw/reference/triggers/), [permissions](https://github.github.com/gh-aw/reference/permissions/), or other YAML fields). Editing the Markdown task brief takes effect on the next run without recompiling.
@@ -70,6 +70,8 @@ If you have a terminal open, open `.github/workflows/daily-status.md` and edit t
 ## Before and after comparison
 
 Trigger the workflow again from **Actions** and score the new output with the same rubric.
+
+You can optionally explore [Workflows evolve. Runs select.](https://github.github.com/gh-aw/cracktro/#workflows-evolve) in the interactive presentation (cracktro).
 
 Write your result in a short before/after comparison:
 

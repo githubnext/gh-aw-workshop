@@ -14,6 +14,8 @@ Build a workflow that evaluates every new pull request against a short review ch
 
 Review checklists enforce team standards consistently. Instead of relying on every reviewer to remember to check the same things, you automate the inspection and surface the results as a [comment](https://github.github.com/gh-aw/reference/safe-outputs/#comment-creation-add-comment). Reviewers can then focus their time on the things that require human judgment.
 
+You can optionally explore [If every PR needs deep human review, you don’t trust your process.](https://github.github.com/gh-aw/cracktro/#if-every-pr-needs-deep-human-review-you-dont-trust-your-process) in the interactive presentation (cracktro).
+
 The pattern is a structured evaluation loop: for each item on the checklist, the agent decides whether the PR satisfies the criterion, explains its reasoning in one sentence, and marks it with :white_check_mark: (pass) or :warning: (needs attention).
 
 > [!TIP]
@@ -64,7 +66,7 @@ Post the results as a comment on the pull request using this format:
 Do not add any text outside the table and heading.
 ```
 
-Compile and push:
+[Compile](https://github.github.com/gh-aw/setup/cli/#compile) and push:
 
 ```bash
 gh aw compile
