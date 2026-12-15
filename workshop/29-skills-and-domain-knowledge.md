@@ -46,18 +46,15 @@ Notice the shape: YAML frontmatter with `name` and `description`, followed by pl
 
 ### Install external skills with the [frontmatter](https://github.github.com/gh-aw/reference/frontmatter/#frontmatter-skills-skills) `skills:` key
 
-To pull in a skill maintained elsewhere, add the top-level `skills:` array to your workflow frontmatter. The compiler installs it in the activation job before the agent runs — no manual `gh skill install` step needed:
+Add the top-level `skills:` array to your workflow frontmatter to tell the workflow which skills to use. The compiler installs them in the activation job before the agent runs, so you don't need a manual install step. For a skill you wrote in this repository, use its local path:
 
 ```yaml
 skills:
-  # Local development path, installed with --from-local
-  - .github/skills/my-skill
-
-  # External skill pinned to a commit SHA
-  - owner/repo/skills/some-skill@801dca688564c529fa84f247f64472520d9ebe28
+  - .github/skills/issue-triage
 ```
 
-External references must be pinned to a full 40-character commit SHA (or an unpinned `owner/repo@` ref, which the compiler warns about). Local paths like `.github/skills/my-skill` are for skills you author and maintain in this repository.
+> [!TIP]
+> **Optional Side Quest:** Want to install a skill maintained in another repository, and learn how commit-SHA pinning works? See [Side Quest: Install External Skills with `skills:`](side-quest-external-skills.md), then come back here.
 
 ### Write a local [SKILL.md](https://github.github.com/gh-aw/reference/custom-agent-for-aw/)
 
