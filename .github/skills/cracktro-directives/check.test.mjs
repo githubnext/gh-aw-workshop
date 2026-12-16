@@ -63,6 +63,12 @@ test("text renders meaningful :emoji: shortcodes, drops the rest, and leaves cod
   assert.deepEqual([d.title, d.config.beats[0].say], ["Watch the run", "Wait for a \u2705. Then check :x: at 10:30:00."]);
 });
 
+test("emphasis that wraps a code span unwraps; code keeps its own asterisks and underscores", () => {
+  const body = "Use the **`/agentic-workflows` skill** or _`gh aw` itself_, not `**bold**` or `my_var_name`.";
+  const d = checkMarkdown(page({ v: 1, id: "b", use: "kinetic.diagram", title: { $para: true }, args: { nodes: [{ id: "a" }], steps: [{ node: "a" }] } }, body)).directives[0];
+  assert.equal(d.title, "Use the /agentic-workflows skill or gh aw itself, not **bold** or my_var_name.");
+});
+
 test("$list and $checkpoint pick one item; inputToOutput takes a say for its typing beat", () => {
   const body = ["1. Run it.", "", "- [ ] `gh` works", "- [ ] You are logged in", "", "## Checkpoint", "", "- [ ] Done"].join("\n");
   const said = (sel, ref = "$list") => checkMarkdown(page({ ...io, args: { ...io.args, steps: [], say: { [ref]: sel } } }, `${SECTION}\n\n${body}`), { kinetic: K });

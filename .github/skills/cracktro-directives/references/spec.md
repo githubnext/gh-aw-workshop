@@ -35,7 +35,7 @@ Unknown keys are errors, so typos fail early.
 
 ## References
 
-A reference is an object whose only key starts with `$`. References resolve in `title`, `kicker`, `notes` and anywhere in `args`. Named `sources` resolve first, so `$src` and `$lines` can use them. Text comes back plain: links keep their text, and code-span backticks, emphasis and inline HTML are removed. Headings drop `:emoji:` shortcodes. Other text turns the shortcodes that carry meaning in prose (`:white_check_mark:`, `:heavy_check_mark:`, `:x:`, `:warning:`, `:arrow_right:`) into the emoji GitHub renders and drops the rest; code spans keep theirs.
+A reference is an object whose only key starts with `$`. References resolve in `title`, `kicker`, `notes` and anywhere in `args`. Named `sources` resolve first, so `$src` and `$lines` can use them. Text comes back plain: links keep their text, code-span backticks, emphasis (including emphasis that wraps a code span) and inline HTML are removed, and code keeps its own `*` and `_`. Headings drop `:emoji:` shortcodes. Other text turns the shortcodes that carry meaning in prose (`:white_check_mark:`, `:heavy_check_mark:`, `:x:`, `:warning:`, `:arrow_right:`) into the emoji GitHub renders and drops the rest; code spans keep theirs.
 
 | Reference | Returns |
 |---|---|

@@ -39,16 +39,17 @@
 
   // Inline Markdown to plain text: links, code spans, emphasis and inline HTML removed. Headings drop :emoji:;
   // other text turns the EMOJI shortcodes into the characters GitHub renders and drops the rest. Code spans keep theirs.
+  // Code spans become \0N\0 placeholders first, so emphasis that wraps one (**`/skill` name**) still unwraps.
   function plain(s, heading = false) {
+    const codes = [];
     const x = String(s ?? "")
       .replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1")
-      .split(/(`[^`]*`)/)
-      .map((part, i) => (i % 2 ? part.slice(1, -1) : part
-        .replace(/<[^>]+>/g, "")
-        .replace(/(?<![\w:]):([a-z0-9_+-]+):(?![\w:])\s?/g, (m, k) => (heading || !EMOJI[k] ? "" : EMOJI[k] + m.slice(k.length + 2)))
-        .replace(/\*\*([^*]+)\*\*/g, "$1").replace(/__([^_]+)__/g, "$1")
-        .replace(/(^|[^\w*])\*([^*\s][^*]*)\*(?!\w)/g, "$1$2").replace(/(^|\W)_([^_\s][^_]*)_(?!\w)/g, "$1$2")))
-      .join("");
+      .replace(/`([^`]*)`/g, (m, c) => `\0${codes.push(c) - 1}\0`)
+      .replace(/<[^>]+>/g, "")
+      .replace(/(?<![\w:]):([a-z0-9_+-]+):(?![\w:])\s?/g, (m, k) => (heading || !EMOJI[k] ? "" : EMOJI[k] + m.slice(k.length + 2)))
+      .replace(/\*\*([^*]+)\*\*/g, "$1").replace(/__([^_]+)__/g, "$1")
+      .replace(/(^|[^\w*])\*([^*\s][^*]*)\*(?!\w)/g, "$1$2").replace(/(^|\W)_([^_\s][^_]*)_(?!\w)/g, "$1$2")
+      .replace(/\0(\d+)\0/g, (m, n) => codes[n]);
     return x.replace(/\s+/g, " ").trim();
   }
 
