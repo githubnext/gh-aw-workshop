@@ -34,17 +34,22 @@
   const REGISTRY = ["kinetic.scene", "kinetic.diagram", ...Object.keys(PRESETS).map(p => `kinetic.${p}`)];
 
   // ---------- Markdown ----------
-  // Inline Markdown to plain text: links, code spans, emphasis and inline HTML removed; headings also drop :emoji:.
+  // Shortcodes that carry meaning in prose ("turn green with a :white_check_mark:"); other shortcodes are decoration.
+  const EMOJI = { white_check_mark: "\u2705", heavy_check_mark: "\u2714\ufe0f", x: "\u274c", warning: "\u26a0\ufe0f", arrow_right: "\u27a1\ufe0f" };
+
+  // Inline Markdown to plain text: links, code spans, emphasis and inline HTML removed. Headings drop :emoji:;
+  // other text turns the EMOJI shortcodes into the characters GitHub renders and drops the rest. Code spans keep theirs.
   function plain(s, heading = false) {
     const x = String(s ?? "")
       .replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1")
       .split(/(`[^`]*`)/)
       .map((part, i) => (i % 2 ? part.slice(1, -1) : part
         .replace(/<[^>]+>/g, "")
+        .replace(/(?<![\w:]):([a-z0-9_+-]+):(?![\w:])\s?/g, (m, k) => (heading || !EMOJI[k] ? "" : EMOJI[k] + m.slice(k.length + 2)))
         .replace(/\*\*([^*]+)\*\*/g, "$1").replace(/__([^_]+)__/g, "$1")
         .replace(/(^|[^\w*])\*([^*\s][^*]*)\*(?!\w)/g, "$1$2").replace(/(^|\W)_([^_\s][^_]*)_(?!\w)/g, "$1$2")))
       .join("");
-    return (heading ? x.replace(/:[a-z0-9_+-]+:\s*/g, "") : x).replace(/\s+/g, " ").trim();
+    return x.replace(/\s+/g, " ").trim();
   }
 
   function scanFences(lines) {

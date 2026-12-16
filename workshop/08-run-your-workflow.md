@@ -40,6 +40,78 @@ git commit -m "chore: sync lock file" && git push
 
 Any mismatch means returning to [Confirm Model Access](07d-confirm-model-access.md) to fix the configuration and recompile.
 
+<!-- cracktro:scene {
+  "v": 1,
+  "id": "first-run-live",
+  "use": "kinetic.scene",
+  "kicker": "One run, live",
+  "title": {"$heading": true},
+  "notes": {
+    "summary": {"$para": {"nth": 6}},
+    "say": "One click starts the run; the live log shows the agent at work; a green check and an updated issue confirm it worked.",
+    "cue": "Follow the run through each state while the log fills in."
+  },
+  "args": {
+    "layout": {"cols": [{"stack": ["flow", "log"], "sizes": [1, 1]}]},
+    "panels": {
+      "flow": {
+        "kind": "diagram",
+        "title": "Run lifecycle",
+        "nodes": [
+          {"id": "trigger", "label": "Run workflow", "sub": "Actions tab", "at": [0, 0.5]},
+          {"id": "queued", "label": "Queued", "sub": "waits for a runner", "at": [1, 0.5]},
+          {"id": "running", "label": "Running", "sub": "live log", "at": [2, 0.5]},
+          {"id": "success", "label": "Success", "sub": "green check", "at": [3, 0]},
+          {"id": "failure", "label": "Failure", "sub": "back to 7d", "at": [3, 1]},
+          {"id": "issue", "label": "Issue", "sub": "agent output", "at": [4, 0]}
+        ],
+        "edges": [["trigger", "queued"], ["queued", "running"], ["running", "success"], ["running", "failure"], ["success", "issue"]],
+        "show": []
+      },
+      "log": {
+        "kind": "trace",
+        "title": "Live log",
+        "items": [
+          {"t": "", "kind": "info", "text": "Run queued on main"},
+          {"t": "", "kind": "agent", "text": "Agent reads the brief and plans"},
+          {"t": "", "kind": "tool", "text": "Agent calls tools to gather data"},
+          {"t": "", "kind": "err", "text": "Model-access error: check billing in Step 7d"},
+          {"t": "", "kind": "ok", "text": "Run finished with a green check"},
+          {"t": "", "kind": "ok", "text": "Safe output updates an issue"}
+        ],
+        "show": "none"
+      }
+    },
+    "beats": [
+      {
+        "flow": {"show": ["trigger"], "lit": ["trigger"]},
+        "say": {"$para": {"nth": 3}}
+      },
+      {
+        "flow": {"show": ["trigger", "queued"], "lit": ["queued"]},
+        "log": {"show": "1", "focus": "1"},
+        "transfer": [{"from": "flow:trigger", "to": "flow:queued", "text": "dispatch"}],
+        "say": "The run joins the queue on the default branch until a runner picks it up."
+      },
+      {
+        "flow": {"show": ["trigger", "queued", "running"], "lit": ["running"]},
+        "log": {"show": "1-3", "focus": "2-3"},
+        "say": {"$para": {"nth": 8}}
+      },
+      {
+        "flow": {"show": ["trigger", "queued", "running", "failure"], "lit": ["failure"]},
+        "log": {"show": "2-4", "focus": "4"},
+        "say": {"$para": {"nth": 5}}
+      },
+      {
+        "flow": {"show": ["trigger", "queued", "running", "failure", "success", "issue"], "lit": ["success", "issue"]},
+        "log": {"show": "3,5-6", "focus": "5-6"},
+        "transfer": [{"from": "flow:success", "to": "flow:issue", "text": "issue"}],
+        "say": {"$para": {"nth": 9}}
+      }
+    ]
+  }
+} -->
 ## Run the workflow
 
 Start from the Actions tab because it works for every learner, even if your terminal token does not have permission to trigger workflows.
@@ -96,6 +168,7 @@ You do not need to decode every line yet. For now, just confirm that the workflo
 
 Wait for the run to turn green with a :white_check_mark:. Then open the **Issues** tab in your repository and confirm that the agent updated an issue or created a new one.
 
+<!-- /cracktro:scene -->
 ## :white_check_mark: Checkpoint
 
 - [ ] The **Daily Report Status** workflow appears in the **Actions** tab

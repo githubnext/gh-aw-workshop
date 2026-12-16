@@ -57,6 +57,12 @@ test("$quote reads blockquotes by alert type; $para skips image-only paragraphs"
   assert.match(errors(checkMarkdown(page(say({ alert: "TIP" }), body))).join(), /\$quote matches nothing/);
 });
 
+test("text renders meaningful :emoji: shortcodes, drops the rest, and leaves code and times alone", () => {
+  const body = ["## :dart: Watch the run", "", "Wait for a :white_check_mark:. :rocket: Then check `:x:` at 10:30:00."].join("\n");
+  const d = checkMarkdown(page({ v: 1, id: "e", use: "kinetic.diagram", title: { $heading: true }, args: { nodes: [{ id: "a" }], steps: [{ node: "a", say: { $para: true } }] } }, body)).directives[0];
+  assert.deepEqual([d.title, d.config.beats[0].say], ["Watch the run", "Wait for a \u2705. Then check :x: at 10:30:00."]);
+});
+
 test("$list and $checkpoint pick one item; inputToOutput takes a say for its typing beat", () => {
   const body = ["1. Run it.", "", "- [ ] `gh` works", "- [ ] You are logged in", "", "## Checkpoint", "", "- [ ] Done"].join("\n");
   const said = (sel, ref = "$list") => checkMarkdown(page({ ...io, args: { ...io.args, steps: [], say: { [ref]: sel } } }, `${SECTION}\n\n${body}`), { kinetic: K });
