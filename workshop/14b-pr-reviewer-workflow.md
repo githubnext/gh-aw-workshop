@@ -4,6 +4,74 @@
 
 _Turn pull request review into a small team: an orchestrator, a focused reviewer, and reusable review guidance._
 
+<!-- cracktro:scene {
+  "v": 1,
+  "id": "pr-reviewer-layers",
+  "use": "kinetic.scene",
+  "kicker": "Three layers, one write",
+  "title": {"$heading": {"level": 1}},
+  "notes": {
+    "summary": {"$para": {"nth": 1}},
+    "say": "One file, three layers: the parent coordinates, the agent investigates, and the skill defines review quality.",
+    "cue": "Before the skill beat, ask the room where \"cite a changed file and line\" belongs."
+  },
+  "sources": {
+    "trigger": {"$fence": {"file": ".github/workflows/pr-reviewer.md", "nth": 1, "slice": {"from": "^  pull_request:", "through": "^    name: review"}}},
+    "agent": {"$fence": {"file": ".github/workflows/pr-reviewer.md", "nth": 2, "slice": {"from": "^Inspect the pull", "through": "^with evidence"}}},
+    "agentHead": {"$fence": {"file": ".github/workflows/pr-reviewer.md", "nth": 2, "slice": {"from": "^## agent:", "through": "^## agent:"}}},
+    "skill": {"$fence": {"file": ".github/workflows/pr-reviewer.md", "nth": 2, "slice": {"from": "^Report only", "through": "^specific next step"}}},
+    "skillHead": {"$fence": {"file": ".github/workflows/pr-reviewer.md", "nth": 2, "slice": {"from": "^## skill:", "through": "^## skill:"}}},
+    "write": {"$fence": {"file": ".github/workflows/pr-reviewer.md", "nth": 1, "slice": {"from": "^safe-outputs:", "through": "allowed-events:"}}},
+    "improve": {"$fence": {"lang": "prompt", "nth": 2}}
+  },
+  "args": {
+    "layout": {"cols": [{"stack": ["code", "flow"], "sizes": [1, 1]}]},
+    "panels": {
+      "code": {"kind": "code", "title": "pr-reviewer.md", "src": {"$src": "trigger"}},
+      "flow": {
+        "kind": "diagram",
+        "title": "One review run",
+        "nodes": [
+          {"id": "trigger", "label": "Trigger", "sub": "ready or /review", "at": [0, 0.5]},
+          {"id": "parent", "label": "Parent brief", "sub": "coordinates", "at": [1, 0.5]},
+          {"id": "agent", "label": "pr-reviewer", "sub": "agent", "at": [2, 0]},
+          {"id": "skill", "label": "pr-review-standards", "sub": "skill", "at": [3, 0]},
+          {"id": "safe", "label": "Safe output", "sub": "one review", "at": [2, 1]}
+        ],
+        "edges": [["trigger", "parent"], ["parent", "agent"], ["agent", "skill"], ["parent", "safe"]],
+        "show": []
+      }
+    },
+    "beats": [
+      {
+        "flow": {"show": ["trigger", "parent"], "lit": ["trigger", "parent"]},
+        "say": "Marking a draft ready, or commenting /review, starts the parent brief. It coordinates the run; it doesn't review."
+      },
+      {
+        "code": {"src": {"$src": "agent"}, "title": {"$src": "agentHead"}},
+        "flow": {"show": ["trigger", "parent", "agent"], "lit": ["agent"]},
+        "say": "The parent hands the diff to the pr-reviewer agent, which investigates and returns findings with evidence."
+      },
+      {
+        "code": {"src": {"$src": "skill"}, "title": {"$src": "skillHead"}},
+        "flow": {"show": ["trigger", "parent", "agent", "skill"], "lit": ["skill"]},
+        "say": "The agent applies the pr-review-standards skill: what counts as a useful finding, and how to cite it."
+      },
+      {
+        "code": {"src": {"$src": "write"}, "title": "pr-reviewer.md"},
+        "flow": {"show": ["trigger", "parent", "agent", "skill", "safe"], "lit": ["parent", "safe"]},
+        "transfer": [{"from": "flow:agent", "to": "flow:parent", "text": "findings"}, {"from": "flow:parent", "to": "flow:safe", "text": "review"}],
+        "say": "The agent job only reads. After it finishes, the safe output submits one review: a comment or a change request, never an approval."
+      },
+      {
+        "code": {"src": {"$src": "improve"}, "title": {"$heading": {"level": 2, "nth": 8}}},
+        "flow": {"lit": ["skill"]},
+        "say": {"$list": {"nth": 4, "item": 1}}
+      }
+    ]
+  }
+} -->
+
 ## :dart: What You'll Do
 
 You'll use your AI agent and the `/agentic-workflows` skill to create an event-driven PR reviewer. The workflow will define:

@@ -89,6 +89,44 @@ git commit -m "feat: add output_style A/B experiment to daily-status"
 3. Repeat for your second run and compare the two files.
 4. Confirm both variants now have one assignment each.
 
+<!-- cracktro:scene {
+  "v": 1,
+  "id": "variant-round-robin",
+  "use": "kinetic.codeToTrace",
+  "kicker": "Predict the next variant",
+  "title": {"$heading": true},
+  "notes": {
+    "summary": "Each run gets the variant with the lowest invocation count so far, and ties go to the variant listed first, so you can predict every assignment before you run the workflow.",
+    "say": "The assignment isn't random: lowest count wins, and the array order breaks ties.",
+    "cue": "Pause before run 4 and ask the room which variant it gets."
+  },
+  "sources": {
+    "brief": {"$fence": {"file": ".github/workflows/daily-status.md", "nth": 2}}
+  },
+  "args": {
+    "code": {"title": "Task brief", "src": {"$src": "brief"}},
+    "title": "Assignments",
+    "sizes": [3, 2],
+    "say": {"$para": true},
+    "trace": [
+      {"lines": {"$lines": {"in": "brief", "match": "^- concise:"}},
+       "t": "", "kind": "info", "text": "Run 1: concise, first in array",
+       "say": "Both counts start at zero, so the tie goes to concise, the first variant listed."},
+      {"lines": {"$lines": {"in": "brief", "match": "^- detailed:", "through": "^  and CI status"}},
+       "t": "", "kind": "info", "text": "Run 2: detailed, lowest count",
+       "say": "Concise now has one run, so detailed has the lowest count."},
+      {"lines": {"$lines": {"in": "brief", "match": "^- executive:"}},
+       "t": "", "kind": "ok", "text": "Run 3: executive, count 0",
+       "say": "You add executive with a count of zero, so it goes next."},
+      {"lines": {"$lines": {"in": "brief", "match": "^- concise:"}},
+       "t": "", "kind": "ok", "text": "Run 4: concise, three-way tie",
+       "say": "All three variants sit at one run, so the tie goes back to concise."},
+      {"lines": {"$lines": {"in": "brief", "match": "^- detailed:", "through": "^  and CI status"}},
+       "t": "", "kind": "ok", "text": "Run 5: detailed, ties executive",
+       "say": "Detailed and executive tie at one run, and detailed is listed first."}
+    ]
+  }
+} -->
 ## Add a third variant and predict the order
 
 1. Update the frontmatter variants to include a third option:
@@ -120,6 +158,7 @@ On each run, gh-aw picks the variant with the lowest invocation count so far (ti
 > [!TIP]
 > Need the full five-step mechanism and worked prediction tables? Jump to [Side Quest: How A/B Experiment Round-Robin Assignment Works](side-quest-23-01-ab-roundrobin.md).
 
+<!-- /cracktro:scene -->
 ## Analyse the results
 
 After enough runs (10+ per variant reduces variation), compare usefulness and token cost. When one variant wins, keep it as baseline. Remove the `experiments:` frontmatter field and recompile.

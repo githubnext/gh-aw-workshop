@@ -9,6 +9,33 @@
 > [!NOTE]
 > **Microsoft and GitHub employees:** Use the [Golden Ticket](https://aka.ms/golden-ticket) to set up your workshop environment.
 
+<!-- cracktro:scene {
+  "v": 1,
+  "id": "welcome-what-you-build",
+  "use": "kinetic.diagram",
+  "kicker": "What you'll build",
+  "title": "A daily status report, written by an agent",
+  "notes": {
+    "summary": {"$quote": true},
+    "say": "Four moving parts: a schedule, an agent, your repository and the issue it writes.",
+    "cue": "Step through the four parts, left to right."
+  },
+  "args": {
+    "nodes": [
+      {"id": "schedule", "label": "Schedule", "sub": "once a day"},
+      {"id": "agent", "label": "AI agent", "sub": "in GitHub Actions"},
+      {"id": "repo", "label": "Your repository", "sub": "the last 24h"},
+      {"id": "issue", "label": "Status issue", "sub": "the daily report"}
+    ],
+    "edges": [["schedule", "agent"], ["agent", "repo"], ["repo", "issue"]],
+    "steps": [
+      {"node": "schedule", "say": "A schedule starts the workflow every day. Nobody runs it by hand."},
+      {"node": "agent", "say": "An AI agent runs inside GitHub Actions, guided by a Markdown brief you write."},
+      {"node": "repo", "say": "It inspects the latest activity in your repository and decides what matters."},
+      {"node": "issue", "say": {"$para": true}}
+    ]
+  }
+} -->
 
 By the end of this workshop, a real AI agent will create an issue with a summary of the activity in your repository over the latest 24h, every day, without you writing shell-script workflow code.
 
@@ -20,6 +47,8 @@ By the end of this workshop, a real AI agent will create an issue with a summary
 
 You'll build a **[GitHub Agentic Workflow](https://github.github.com/gh-aw/introduction/overview/)**:
 > A GitHub Action that uses AI to inspect your repository, decide what matters, and publish a useful status report on a [schedule](https://github.github.com/gh-aw/reference/triggers/#scheduled-triggers-schedule) — practical enough to adapt for real teams.
+
+<!-- /cracktro:scene -->
 
 Along the way, you'll learn how to [compile](https://github.github.com/gh-aw/reference/compilation-process/) the workflow, trigger test runs, and iterate on the prompt until the output matches your intent.
 

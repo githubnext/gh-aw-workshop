@@ -80,6 +80,42 @@ Traditional workflows execute a fixed script path. [Agentic workflows](https://g
 
 The agentic workflow file you'll author in this workshop is a `.md` file with the same `on:` and `runs-on:` keys you see above, plus a Markdown task brief that tells the AI agent what to do.
 
+<!-- cracktro:scene {
+  "v": 1,
+  "id": "actions-anatomy-labels",
+  "use": "kinetic.codeToExplanation",
+  "kicker": "Five parts, seven lines",
+  "title": {"$heading": true},
+  "notes": {
+    "summary": "A seven-line workflow holds all five parts: trigger, job, runner, action and step.",
+    "say": "Agentic workflows keep the trigger and the runner; the agent takes over the steps.",
+    "cue": "Ask the room to name each line before you reveal it."
+  },
+  "sources": {
+    "wf": {"$fence": {"file": ".github/workflows/hello-workflow.yml"}}
+  },
+  "args": {
+    "code": {"title": ".github/workflows/hello-workflow.yml", "src": {"$src": "wf"}},
+    "title": "Labels",
+    "points": [
+      {"lines": {"$lines": {"in": "wf", "match": "^on:"}},
+       "text": {"$list": {"nth": 2, "item": 1}},
+       "say": "The trigger decides when the workflow runs."},
+      {"lines": {"$lines": {"in": "wf", "match": "^  test:"}},
+       "text": {"$list": {"nth": 2, "item": 2}},
+       "say": "Each job is a named group of steps."},
+      {"lines": {"$lines": {"in": "wf", "match": "runs-on:"}},
+       "text": {"$list": {"nth": 2, "item": 3}},
+       "say": "The runner is the machine the job runs on."},
+      {"lines": {"$lines": {"in": "wf", "match": "uses:"}},
+       "text": {"$list": {"nth": 2, "item": 4}},
+       "say": "An action is a step someone else packaged for reuse."},
+      {"lines": {"$lines": {"in": "wf", "match": "run:"}},
+       "text": {"$list": {"nth": 2, "item": 5}},
+       "say": "A plain step runs a shell command."}
+    ]
+  }
+} -->
 ## Label a sample workflow
 
 The diagram below shows how the five key parts fit together in every workflow file.
@@ -121,6 +157,8 @@ Write a label beside each line:
 - `run: echo "All checks passed"` → **step** (a shell command run directly on the runner)
 
 </details>
+
+<!-- /cracktro:scene -->
 
 ## Try it: Explore a real workflow
 

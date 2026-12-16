@@ -4,6 +4,72 @@
 
 > _One dashboard for every agentic workflow run, cost, and outcome across your repositories._
 
+<!-- cracktro:scene {
+  "v": 1,
+  "id": "cao-local-stack-checks",
+  "use": "kinetic.scene",
+  "kicker": "Central Agentic Ops",
+  "title": {"$heading": {"level": 1}},
+  "notes": {
+    "summary": {"$para": {"nth": 1}},
+    "say": "Each check readies one part of the local dashboard before you start it.",
+    "cue": {"$quote": {"alert": "NOTE"}}
+  },
+  "sources": {
+    "auth": {"$fence": {"lang": "bash", "nth": 1}},
+    "docker": {"$fence": {"lang": "bash", "nth": 2}},
+    "install": {"$fence": {"lang": "bash", "nth": 3}},
+    "help": {"$fence": {"lang": "bash", "nth": 4}}
+  },
+  "args": {
+    "layout": {"cols": ["code", "flow"], "sizes": [2, 3]},
+    "panels": {
+      "code": {"kind": "code", "title": {"$heading": {"level": 3, "nth": 1}}, "src": {"$src": "auth"}},
+      "flow": {
+        "kind": "diagram",
+        "title": "On your machine",
+        "nodes": [
+          {"id": "gh", "label": "gh CLI", "sub": "your identity", "at": [0, 0.5]},
+          {"id": "cao", "label": "gh cao", "sub": "local server", "at": [1, 0.5]},
+          {"id": "db", "label": "PostgreSQL", "sub": "in Docker", "at": [2, 0]},
+          {"id": "ui", "label": "Web UI", "sub": "dashboard", "at": [2, 1]}
+        ],
+        "edges": [["gh", "cao"], ["cao", "db"], ["cao", "ui"]],
+        "show": []
+      }
+    },
+    "beats": [
+      {
+        "flow": {"show": ["gh"], "lit": ["gh"]},
+        "say": "The dashboard reads workflow evidence with your own gh sign-in, so it only shows repositories you can already read."
+      },
+      {
+        "code": {"title": {"$heading": {"level": 3, "nth": 2}}, "src": {"$src": "docker"}},
+        "flow": {"show": ["gh", "db"], "lit": ["db"]},
+        "say": "gh cao starts PostgreSQL for you in a Docker or Podman container, so you don't install a database yourself."
+      },
+      {
+        "code": {"title": {"$heading": {"level": 3, "nth": 3}}, "src": {"$src": "install"}},
+        "flow": {"show": ["gh", "db", "cao"], "lit": ["cao"]},
+        "say": "One install brings the dashboard server and its web UI, with no separate Node.js setup."
+      },
+      {
+        "code": {"src": {"$src": "help"}},
+        "flow": {"show": ["gh", "db", "cao", "ui"], "lit": ["ui"]},
+        "say": {"$checkpoint": {"item": 3}}
+      },
+      {
+        "flow": {"lit": ["gh", "cao", "db", "ui"]},
+        "transfer": [
+          {"from": "flow:gh", "to": "flow:cao", "text": "runs"},
+          {"from": "flow:cao", "to": "flow:db", "text": "evidence"}
+        ],
+        "say": {"$para": {"nth": 2}}
+      }
+    ]
+  }
+} -->
+
 ## :dart: What You'll Do
 
 Install the [`gh cao`](https://github.com/githubnext/gh-cao) GitHub CLI extension and confirm that your terminal is ready to open a local Central Agentic Ops (CAO) dashboard. By the end, `gh cao --help` runs in your Codespace and your container engine is ready.

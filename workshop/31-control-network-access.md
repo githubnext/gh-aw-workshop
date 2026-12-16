@@ -15,6 +15,71 @@
 
 > _Decide exactly which websites your agent can talk to, so a surprise request never leaves your workflow._
 
+<!-- cracktro:scene {
+  "v": 1,
+  "id": "firewall-allowlist-gate",
+  "use": "kinetic.scene",
+  "kicker": "Network firewall",
+  "title": {"$heading": {"level": 1}},
+  "notes": {
+    "summary": {"$para": {"nth": 1}},
+    "say": "Every request leaves through the firewall, and only the domains you list get through.",
+    "cue": {"$quote": {"alert": "TIP"}}
+  },
+  "sources": {
+    "fm": {"$fence": {"lang": "yaml", "slice": {"from": "^on:"}, "blanks": false}}
+  },
+  "args": {
+    "layout": {"cols": ["code", "flow"], "sizes": [2, 3]},
+    "panels": {
+      "code": {"kind": "code", "title": "daily-status.md", "src": {"$src": "fm"}},
+      "flow": {
+        "kind": "diagram",
+        "title": "Each request",
+        "nodes": [
+          {"id": "agent", "label": "Agent", "sub": "in the run", "at": [0, 1]},
+          {"id": "firewall", "label": "Firewall", "sub": "network:", "at": [1, 1]},
+          {"id": "defaults", "label": "Engine + GitHub", "sub": "defaults", "at": [2, 0]},
+          {"id": "contoso", "label": "contoso.com", "sub": "exact match", "at": [2, 1]},
+          {"id": "blocked", "label": "example.org", "sub": "⛔ blocked", "at": [2, 2]}
+        ],
+        "edges": [["agent", "firewall"], ["firewall", "defaults"], ["firewall", "contoso"], ["firewall", "blocked"]],
+        "show": []
+      }
+    },
+    "beats": [
+      {
+        "flow": {"show": ["agent", "firewall", "defaults"], "lit": ["firewall"]},
+        "transfer": [{"from": "flow:firewall", "to": "flow:defaults", "text": "engine"}],
+        "say": {"$para": {"nth": 2}}
+      },
+      {
+        "code": {"focus": {"$lines": {"in": "fm", "match": "^network:", "through": "^    - defaults"}}},
+        "flow": {"lit": ["defaults"]},
+        "transfer": [{"from": "flow:firewall", "to": "flow:defaults", "text": "api.github.com"}],
+        "say": "Ecosystem names such as defaults expand to a curated domain list, so the engine and GitHub stay reachable."
+      },
+      {
+        "code": {"focus": {"$lines": {"in": "fm", "match": "^    - contoso\\.com"}}},
+        "flow": {"show": ["agent", "firewall", "defaults", "contoso"], "lit": ["defaults", "contoso"]},
+        "transfer": [{"from": "flow:firewall", "to": "flow:contoso", "text": "contoso.com"}],
+        "say": "Plain domains are matched exactly, so contoso.com gets through and nothing else on its name does."
+      },
+      {
+        "code": {"focus": {"$lines": {"in": "fm", "match": "^Summarize"}}},
+        "flow": {"show": ["agent", "firewall", "defaults", "contoso", "blocked"], "lit": ["blocked"]},
+        "transfer": [{"from": "flow:firewall", "to": "flow:blocked", "text": "example.org"}],
+        "say": "The brief asks for example.org, which isn't on the list, so the firewall blocks it and the run summary shows the blocked request."
+      },
+      {
+        "code": {"focus": {"$lines": {"in": "fm", "match": "^network:", "through": "^    - contoso\\.com"}}},
+        "flow": {"lit": ["defaults"]},
+        "say": {"$quote": {"alert": "NOTE"}}
+      }
+    ]
+  }
+} -->
+
 ## :dart: What You'll Do
 
 You'll add a `network:` section to one of your workflows so the agent can reach only the domains you name. Then you'll run it and confirm that a request to an unlisted domain is blocked. When you finish, you'll be able to hand your security team a precise allowlist.

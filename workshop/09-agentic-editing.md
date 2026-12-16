@@ -4,6 +4,81 @@
 
 _The fastest path to a better workflow is a tight loop: describe what you want, review the diff, test, and compare the result._
 
+<!-- cracktro:scene {
+  "v": 1,
+  "id": "refine-loop",
+  "use": "kinetic.scene",
+  "kicker": "One problem per round",
+  "title": {"$heading": {"level": 1}},
+  "notes": {
+    "summary": {"$para": {"nth": 1}},
+    "say": "Every round is the same loop: one problem, one prompt, one commit, one fresh run to compare.",
+    "cue": "Ask the room which mode they'd pick for a blank summary before you light Debug."
+  },
+  "sources": {
+    "ask": {"$fence": {"lang": "prompt", "nth": 1}},
+    "edit": {"$fence": {"lang": "prompt", "nth": 2}},
+    "debug": {"$fence": {"lang": "prompt", "nth": 3}},
+    "optimize": {"$fence": {"lang": "prompt", "nth": 4}},
+    "commit": {"$fence": {"lang": "bash", "nth": 3}}
+  },
+  "args": {
+    "layout": {"cols": [{"stack": ["prompt", "loop"], "sizes": [2, 3]}]},
+    "panels": {
+      "prompt": {"kind": "code", "title": "Copilot CLI", "src": {"$src": "ask"}},
+      "loop": {
+        "kind": "diagram",
+        "title": "Refine loop",
+        "nodes": [
+          {"id": "observe", "label": "Observe", "sub": "one problem", "at": [0, 1]},
+          {"id": "edit", "label": "Edit", "sub": "brief", "at": [1, 0]},
+          {"id": "debug", "label": "Debug", "sub": "fallback", "at": [1, 1]},
+          {"id": "optimize", "label": "Optimize", "sub": "tokens", "at": [1, 2]},
+          {"id": "commit", "label": "Commit", "sub": ".md + .lock.yml", "at": [2, 1]},
+          {"id": "rerun", "label": "Rerun", "sub": "compare", "at": [3, 1]}
+        ],
+        "edges": [
+          ["observe", "edit"], ["observe", "debug"], ["observe", "optimize"],
+          ["edit", "commit"], ["debug", "commit"], ["optimize", "commit"],
+          ["commit", "rerun"]
+        ],
+        "show": []
+      }
+    },
+    "beats": [
+      {
+        "loop": {"show": ["observe"], "lit": ["observe"]},
+        "say": {"$para": {"nth": 10}}
+      },
+      {
+        "prompt": {"src": {"$src": "edit"}, "title": {"$heading": {"level": 2, "nth": 5}}},
+        "loop": {"show": ["observe", "edit"], "lit": ["edit"]},
+        "say": "Edit when the output is generic. Ask for one specific instruction, then review the diff."
+      },
+      {
+        "prompt": {"src": {"$src": "debug"}, "title": {"$heading": {"level": 2, "nth": 6}}},
+        "loop": {"show": ["observe", "edit", "debug"], "lit": ["debug"]},
+        "say": "Debug when the output is empty or wrong. Describe what you saw and ask for the likely cause."
+      },
+      {
+        "prompt": {"src": {"$src": "optimize"}, "title": {"$heading": {"level": 2, "nth": 7}}},
+        "loop": {"show": ["observe", "edit", "debug", "optimize"], "lit": ["optimize"]},
+        "say": "Optimize once the output is right, so a scheduled run spends fewer credits."
+      },
+      {
+        "prompt": {"src": {"$src": "commit"}, "title": {"$heading": {"level": 2, "nth": 8}}},
+        "loop": {"show": ["observe", "edit", "debug", "optimize", "commit"], "lit": ["commit"]},
+        "say": "Commit the workflow and its recompiled lock file together, so the run uses your change."
+      },
+      {
+        "loop": {"show": ["observe", "edit", "debug", "optimize", "commit", "rerun"], "lit": ["rerun", "observe"]},
+        "transfer": [{"from": "loop:rerun", "to": "loop:observe", "text": "next round"}],
+        "say": "Trigger a fresh run and compare it with the last one. Keep the change, or revert it and try again."
+      }
+    ]
+  }
+} -->
+
 ## :dart: What You'll Do
 
 You'll use the `agentic-workflows` Copilot skill — installed in your practice repository during Step 7 — to edit, debug, and optimize `daily-report-status.md`, then trigger a fresh run and compare the output against the previous one.

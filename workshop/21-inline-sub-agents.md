@@ -56,6 +56,42 @@ Open your workflow file and choose one bounded task that repeats for each item, 
 - the sub-agent name you want to use
 - the one-sentence job that sub-agent should do
 
+<!-- cracktro:scene {
+  "v": 1,
+  "id": "sub-agent-block",
+  "use": "kinetic.codeToArchitecture",
+  "kicker": "Inline sub-agents",
+  "title": {"$heading": true},
+  "notes": {
+    "summary": "The issue-summarizer block defines a helper inside daily-status.md: its heading names it, its frontmatter picks a small model, and its brief takes one issue and returns one sentence. The parent brief calls it by name once per open issue.",
+    "say": "Each part of the block defines one part of the helper the parent calls.",
+    "cue": "Ask learners which repeated instruction in their own workflow they would move into a block like this."
+  },
+  "sources": {
+    "sub": {"$fence": {"file": ".github/workflows/daily-status.md", "nth": 1}}
+  },
+  "args": {
+    "code": {"title": "daily-status.md", "src": {"$src": "sub"}},
+    "say": {"$para": {"nth": 2}},
+    "nodes": [
+      {"id": "agent", "label": "issue-summarizer", "sub": "sub-agent"},
+      {"id": "model", "label": "Small model", "sub": "lower cost"},
+      {"id": "out", "label": "One sentence", "sub": "per issue"},
+      {"id": "parent", "label": "Parent agent", "sub": "numbered list"}
+    ],
+    "edges": [["agent", "model"], ["model", "out"], ["out", "parent"]],
+    "steps": [
+      {"lines": {"$lines": {"in": "sub", "match": "^## agent:"}}, "node": "agent",
+       "say": "A level-2 heading that starts with agent: begins the block and names the helper."},
+      {"lines": {"$lines": {"in": "sub", "match": "^---$", "nth": 1, "through": "^model: small"}}, "node": "model",
+       "say": "Its own frontmatter sets model: small, so each per-issue call runs on a cheaper model."},
+      {"lines": {"$lines": {"in": "sub", "match": "^Read the title", "through": "current status"}}, "node": "out",
+       "say": {"$para": {"nth": 4}}},
+      {"lines": {"$lines": {"in": "sub", "match": "^## agent:", "through": "current status"}}, "node": "parent",
+       "say": "The parent brief calls the helper by this name once per open issue, then numbers the summaries."}
+    ]
+  }
+} -->
 ### Add one sub-agent block
 
 In your AI agent, run this prompt:
@@ -97,6 +133,7 @@ After editing both, run `gh aw compile` to regenerate the [lock file](https://gi
 
 </details>
 
+<!-- /cracktro:scene -->
 ### Verify the diff and commit
 
 The skill edits both the sub-agent block and the parent brief in one step. Review the diff, then commit:

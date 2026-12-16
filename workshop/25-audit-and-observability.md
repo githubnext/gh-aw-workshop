@@ -4,6 +4,36 @@
 
 > _Knowing what your agent did — and proving it — is what turns a useful automation into a trustworthy one._
 
+<!-- cracktro:scene {
+  "v": 1,
+  "id": "audit-artifact-flow",
+  "use": "kinetic.diagram",
+  "kicker": "Observability",
+  "title": {"$heading": {"level": 1}},
+  "notes": {
+    "summary": {"$para": {"nth": 1}},
+    "say": "Every run leaves artifacts behind. Two commands read them: logs for the trend, audit for one run.",
+    "cue": "Walk left to right, then drop to the audit row and hand the report to the agent."
+  },
+  "args": {
+    "nodes": [
+      {"id": "run", "label": "Workflow run", "sub": "GitHub Actions", "at": [0, 0.5]},
+      {"id": "artifacts", "label": "Artifacts", "sub": ".github/aw/logs/", "at": [1, 0.5]},
+      {"id": "logs", "label": "gh aw logs", "sub": "summary table", "at": [2, 0]},
+      {"id": "audit", "label": "gh aw audit", "sub": "Markdown report", "at": [2, 1]},
+      {"id": "agent", "label": "Debug with an agent", "sub": "/agentic-workflows", "at": [3, 1]}
+    ],
+    "edges": [["run", "artifacts"], ["artifacts", "logs"], ["artifacts", "audit"], ["audit", "agent"]],
+    "steps": [
+      {"node": "run", "say": "Every agentic workflow run uploads its artifacts automatically, with nothing to add to your workflow."},
+      {"node": "artifacts", "say": {"$para": {"nth": 17}}},
+      {"node": "logs", "say": {"$para": {"nth": 4}}},
+      {"node": "audit", "say": {"$para": {"nth": 11}}},
+      {"node": "agent", "say": "Paste the report into the /agentic-workflows skill, ask why AIC ran high, and let it suggest and compile a fix."}
+    ]
+  }
+} -->
+
 ## :dart: What You'll Do
 
 Use `gh aw logs` and `gh aw audit` to review the built-in [artifacts](https://github.github.com/gh-aw/reference/artifacts/) that every agentic workflow run produces, understand [token usage](https://github.github.com/gh-aw/reference/cost-management/#monitoring-costs-with-gh-aw-logs), and debug unexpected behavior. By the end you know where to look when a run behaves unexpectedly or when a compliance review asks what the agent did.

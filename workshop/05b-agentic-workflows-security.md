@@ -2,6 +2,81 @@
 <!-- page-adventure: core -->
 # How Agentic Workflows Stay Safe
 
+<!-- cracktro:scene {
+  "v": 1,
+  "id": "aw-two-boundaries",
+  "use": "kinetic.scene",
+  "kicker": "Two trust boundaries",
+  "title": {"$heading": {"level": 2, "nth": 2}},
+  "notes": {
+    "summary": {"$para": {"nth": 1}},
+    "say": "The sandbox stops data getting out; the safe-output system stops writes getting in.",
+    "cue": "Build the two boundaries, then send each scenario's attack at them."
+  },
+  "args": {
+    "layout": {"cols": ["flow", "log"], "sizes": [3, 2]},
+    "panels": {
+      "flow": {
+        "kind": "diagram",
+        "title": "One run",
+        "nodes": [
+          {"id": "input", "label": "Issue or page", "sub": "untrusted", "at": [0, 0.5]},
+          {"id": "agent", "label": "AI agent", "sub": "sandboxed", "at": [1, 0.5]},
+          {"id": "firewall", "label": "Firewall", "sub": "allowlist", "at": [2, 0]},
+          {"id": "safe", "label": "Safe outputs", "sub": "scoped writes", "at": [2, 1]}
+        ],
+        "edges": [["input", "agent"], ["agent", "firewall"], ["agent", "safe"]],
+        "show": []
+      },
+      "log": {
+        "kind": "trace",
+        "title": "Try it",
+        "items": [
+          {"t": "", "kind": "warn", "text": {"$para": {"nth": 7}}},
+          {"t": "", "kind": "ok", "text": "Safe outputs reject the push."},
+          {"t": "", "kind": "warn", "text": {"$para": {"nth": 9}}},
+          {"t": "", "kind": "ok", "text": "The firewall blocks the request."}
+        ],
+        "show": "none"
+      }
+    },
+    "beats": [
+      {
+        "flow": {"show": ["input", "agent"], "lit": ["agent"]},
+        "say": "The agent reads issues and fetched pages, inside a sandbox with read-only access to your repo."
+      },
+      {
+        "flow": {"show": ["input", "agent", "firewall"], "lit": ["firewall"]},
+        "say": "Network traffic leaves through a firewall that only lets the domains you allow through."
+      },
+      {
+        "flow": {"show": ["input", "agent", "firewall", "safe"], "lit": ["safe"]},
+        "say": "The agent can't write. It asks, and a separate job with write permissions checks each request."
+      },
+      {
+        "flow": {"lit": ["safe"]},
+        "log": {"show": "1-2", "focus": "1-2"},
+        "transfer": [{"from": "flow:agent", "to": "flow:safe", "text": "push"}],
+        "links": [{"from": "log:2", "to": "flow:safe"}],
+        "say": "An injected comment asks for a push to a protected branch. The guardrails reject the request."
+      },
+      {
+        "flow": {"lit": ["firewall"]},
+        "log": {"show": "1-4", "focus": "3-4"},
+        "transfer": [{"from": "flow:agent", "to": "flow:firewall", "text": "secrets"}],
+        "links": [{"from": "log:4", "to": "flow:firewall"}],
+        "say": "A fetched page tries to send your secrets out. The firewall blocks the unlisted domain."
+      },
+      {
+        "flow": {"lit": ["agent", "firewall", "safe"]},
+        "log": {"focus": null},
+        "links": [],
+        "say": "Two boundaries, so you can run the agent on a schedule with confidence."
+      }
+    ]
+  }
+} -->
+
 ## :clipboard: Before You Start
 
 - You've read [What Are Agentic Workflows?](05-agentic-workflows-intro.md)

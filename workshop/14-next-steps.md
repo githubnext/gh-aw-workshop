@@ -32,6 +32,37 @@ Answer each question (in your notes or a new GitHub issue in your practice repos
 - [ ] How would you change your daily-status workflow prompt to get better output?
 - [ ] What is the next workflow you want to build, and what data source would it need?
 
+<!-- cracktro:scene {
+  "v": 1,
+  "id": "recap-what-you-built",
+  "use": "kinetic.diagram",
+  "kicker": "Recap",
+  "title": {"$heading": true},
+  "notes": {
+    "summary": {"$para": true},
+    "say": "Everything you learned fits one picture: a file you compile, and a run that turns it into output.",
+    "cue": "Build the picture top row first, then the run, then light it all for the refine loop."
+  },
+  "args": {
+    "nodes": [
+      {"id": "md", "label": ".md workflow", "sub": "you write it", "at": [0, 0]},
+      {"id": "lock", "label": ".lock.yml", "sub": "gh aw compile", "at": [1, 0]},
+      {"id": "trigger", "label": "Trigger", "sub": "on: schedule", "at": [1, 1]},
+      {"id": "actions", "label": "GitHub Actions", "sub": "runs the job", "at": [2, 0.5]},
+      {"id": "model", "label": "AI model", "sub": "your brief", "at": [3, 0.5]},
+      {"id": "out", "label": "Safe output", "sub": "status issue", "at": [4, 0.5]}
+    ],
+    "edges": [["md", "lock"], ["lock", "actions"], ["trigger", "actions"], ["actions", "model"], ["model", "out"]],
+    "steps": [
+      {"node": "md", "say": "You wrote every workflow as a Markdown file: frontmatter on top, the brief below."},
+      {"node": "lock", "say": "gh aw compile turned that file into a lock file that GitHub Actions can run."},
+      {"node": "trigger", "say": "A trigger starts each run: schedule: daily on weekdays, or workflow_dispatch by hand."},
+      {"node": ["actions", "model"], "say": "Actions runs the lock file, and the AI model follows the Markdown body as its brief."},
+      {"node": "out", "say": "The agent's work lands as a safe output, like your daily status issue."},
+      {"node": ["md", "lock", "trigger", "actions", "model", "out"], "say": "Then you iterated: run it, read the output, tweak the brief, and run it again."}
+    ]
+  }
+} -->
 ### Review what you've learned
 
 Here's a quick recap of the concepts you've touched. The diagram below shows how all the pieces connect in the workflow you just built.
@@ -49,6 +80,8 @@ Here's a quick recap of the concepts you've touched. The diagram below shows how
 | AI model calls | The Markdown body (agent instructions) of your daily-status workflow |
 | Natural-language schedules | `schedule: daily on weekdays` |
 | Iterative debugging | Running, reading output, tweaking, repeating |
+
+<!-- /cracktro:scene -->
 
 ---
 

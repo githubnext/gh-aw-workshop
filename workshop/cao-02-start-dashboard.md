@@ -40,6 +40,37 @@ On the **Welcome to CAO!** page, select **Set up local CAO**. Review the confirm
 
 This writes `.github/workflows/cao.json` in your local control checkout. It does not configure credentials, select repositories, commit, or push. If your checkout already has a CAO policy, continue to repository selection.
 
+<!-- cracktro:scene {
+  "v": 1,
+  "id": "cao-evidence-path",
+  "use": "kinetic.diagram",
+  "kicker": "Central Agentic Ops",
+  "title": {"$heading": {"nth": 2}},
+  "notes": {
+    "summary": {"$para": {"nth": 3}},
+    "say": "Follow one repository from approval to the Overview: only agentic runs you can read land in a private local cache.",
+    "cue": {"$para": {"nth": 5}}
+  },
+  "args": {
+    "nodes": [
+      {"id": "policy", "label": "cao.json", "sub": "review mode", "at": [0, 0]},
+      {"id": "github", "label": "GitHub", "sub": "gh identity", "at": [1, 0]},
+      {"id": "agentic", "label": "Agentic runs", "sub": ".lock.yml only", "at": [2, 0]},
+      {"id": "skipped", "label": "Actions runs", "sub": "skipped", "at": [2, 1]},
+      {"id": "cache", "label": "Private cache", "sub": "gitignored", "at": [3, 0]},
+      {"id": "overview", "label": "Overview", "sub": "every 5 min", "at": [4, 0]}
+    ],
+    "edges": [["policy", "github"], ["github", "agentic"], ["github", "skipped"], ["agentic", "cache"], ["cache", "overview"]],
+    "steps": [
+      {"node": "policy", "say": {"$para": {"nth": 2}}},
+      {"node": "github", "say": {"$list": {"item": 1}}},
+      {"node": ["agentic", "skipped"], "say": {"$list": {"item": 2}}},
+      {"node": "cache", "say": {"$list": {"item": 4}}},
+      {"node": "overview", "say": {"$list": {"item": 3}}},
+      {"node": "cache", "say": {"$para": {"nth": 6}}}
+    ]
+  }
+} -->
 ### Add your practice repository
 
 Select **Add repositories**. The picker suggests your current checkout, but does not select it automatically. Select your practice repository, then select **Add repositories** to confirm. The info icon shows the `gh cao repos add` command.
@@ -61,6 +92,7 @@ Monitoring does not change your workflows, start new runs, or write to GitHub. S
 
 Keep the dashboard running for the next step. When you are finished exploring, return to the terminal and press **Ctrl+C**. The server and collection stop, and the cache stays in place for the next session.
 
+<!-- /cracktro:scene -->
 ## :white_check_mark: Checkpoint
 
 - [ ] `gh cao dashboard` started and printed a **Dashboard:** URL

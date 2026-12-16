@@ -15,6 +15,72 @@ Add a conditional check to your daily-status workflow so it only posts a summary
 
 ## Steps
 
+<!-- cracktro:scene {
+  "v": 1,
+  "id": "conditional-gate",
+  "use": "kinetic.scene",
+  "kicker": "Conditional logic",
+  "title": "Skip the agent on quiet days",
+  "notes": {
+    "summary": {"$para": true},
+    "say": "One shell step and one if: line keep the agent from posting hollow reports.",
+    "cue": "Build the count and the gate, then send a busy day and a quiet day through it."
+  },
+  "sources": {
+    "step": {"$fence": {"file": ".github/workflows/daily-status.md", "nth": 2}},
+    "gate": {"$fence": {"file": ".github/workflows/daily-status.md", "nth": 3}}
+  },
+  "args": {
+    "layout": {"cols": ["code", "flow"], "sizes": [1, 1]},
+    "panels": {
+      "code": {"kind": "code", "title": "daily-status.md", "src": {"$src": "step"}},
+      "flow": {
+        "kind": "diagram",
+        "title": "Each run",
+        "nodes": [
+          {"id": "count", "label": "Count step", "sub": "id: recent", "at": [0, 0]},
+          {"id": "gate", "label": "if: gate", "sub": "!= '0'", "at": [1, 0]},
+          {"id": "run", "label": "Agent job", "sub": "runs", "at": [2, 0]},
+          {"id": "skip", "label": "Agent job", "sub": "skipped", "at": [2, 1]}
+        ],
+        "edges": [["count", "gate"], ["gate", "run"], ["gate", "skip"]],
+        "show": []
+      }
+    },
+    "beats": [
+      {
+        "code": {"focus": {"$lines": {"in": "step", "match": "COUNT=", "through": "GITHUB_OUTPUT"}}},
+        "flow": {"show": ["count"], "lit": ["count"]},
+        "links": [{"from": "code:/COUNT=/", "to": "flow:count"}],
+        "say": {"$list": {"item": 1}}
+      },
+      {
+        "code": {"focus": {"$lines": {"in": "step", "match": "^    id: recent"}}},
+        "flow": {"lit": ["count"]},
+        "links": [{"from": "code:/id: recent/", "to": "flow:count"}],
+        "say": {"$list": {"item": 2}}
+      },
+      {
+        "code": {"src": {"$src": "gate"}, "focus": {"$lines": {"in": "gate", "match": "^if:"}}},
+        "flow": {"show": ["count", "gate"], "lit": ["gate"]},
+        "links": [],
+        "say": {"$list": {"item": 3}}
+      },
+      {
+        "code": {"focus": null},
+        "flow": {"show": ["count", "gate", "run"], "lit": ["run"]},
+        "transfer": [{"from": "flow:gate", "to": "flow:run", "text": "5"}],
+        "say": "On a busy day the count is 5, so the agent job runs and posts its summary."
+      },
+      {
+        "flow": {"show": ["count", "gate", "run", "skip"], "lit": ["skip"]},
+        "transfer": [{"from": "flow:gate", "to": "flow:skip", "text": "0"}],
+        "say": "On a quiet day the count is 0, so GitHub Actions skips the agent job and nobody reads an empty report."
+      }
+    ]
+  }
+} -->
+
 ### Understand the problem
 
 Your daily-status workflow currently runs every weekday regardless of repository activity, which means it can produce empty or near-empty summaries like "No activity to report" on quiet days. Over time these hollow reports erode confidence in the tool because readers learn to ignore them. Conditional logic solves this by inspecting repository state in a [deterministic](https://github.github.com/gh-aw/patterns/deterministic-ops/) shell step before any AI processing begins, then skipping the agent job entirely when the precondition is not met.
@@ -91,6 +157,8 @@ if: steps.recent.outputs.commit_count != '0'
 ```
 
 This condition is embedded into the generated lock file during [compilation](https://github.github.com/gh-aw/reference/compilation-process/); at runtime, GitHub Actions evaluates it and skips the agent job entirely whenever `commit_count` evaluates to `'0'`. You can also reference the count inside your prompt text to give the model concrete context — for example: `"Summarise the last ${{ steps.recent.outputs.commit_count }} commits"` anchors the analysis to the actual number of changes rather than leaving the model to guess the scope.
+
+<!-- /cracktro:scene -->
 
 ### Go further: chain conditions for a weekend skip
 

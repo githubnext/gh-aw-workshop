@@ -8,6 +8,7 @@ playwright-report/
 # cracktro engine and generated captions, installed by .agents/skills/cracktro/scaffold.mjs
 cracktro/runtime.js
 cracktro/runtime.d.ts
+cracktro/kinetic.js
 cracktro/pdf.js
 cracktro/debug.js
 cracktro/diagnose.js

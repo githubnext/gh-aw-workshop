@@ -439,6 +439,16 @@ Rules:
 - Wrap complete block sections (for example, a full callout or a full next-step line), not partial words inside a sentence.
 - Do not nest journey markers. Keep each commented journey block self-contained, and place it at normal block boundaries (paragraphs, list items, callouts, or next-link lines).
 
+### Cracktro scene directives
+
+A `<!-- cracktro:scene {json} -->` … `<!-- /cracktro:scene -->` comment tells the talk deck to build a visualization from the Markdown it wraps. Learners never see it. Author and review these directives with the `cracktro-directives` skill (`.github/skills/cracktro-directives/SKILL.md`).
+
+Rules:
+
+- When you edit a page, keep its directive comments and their JSON payloads in place. Don't reflow, reword or move them.
+- Wrap whole sections only: open the directive before a heading and close it before the next heading of the same level. A directive block may contain journey blocks, but never put a directive inside one.
+- If you change a fence, table or heading inside a directive block, run `node .github/skills/cracktro-directives/check.mjs <page>` and fix any reference that no longer resolves.
+
 ### Forward navigation link format
 
 When a workshop page points the learner to the next workshop Markdown file, use a

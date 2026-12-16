@@ -69,6 +69,37 @@ Use the **P90** figure as a conservative upper bound when requesting a spending 
 > [!TIP]
 > Try [Side Quest: Project Future AI Credit Costs with `gh aw forecast`](side-quest-26-01-forecast-costs.md) for weekly projections, limited-history forecasting with `--days`, multi-workflow forecasting, and deriving a `max-daily-ai-credits` value from P90.
 
+<!-- cracktro:scene {
+  "v": 1,
+  "id": "cost-guardrail-caps",
+  "use": "kinetic.codeToExplanation",
+  "kicker": "Three caps, one file",
+  "title": {"$heading": true},
+  "notes": {
+    "summary": "Three frontmatter fields cap a workflow's time, its spend per run and its spend per day.",
+    "say": "With these values, about two full runs fit before the daily cap blocks the next one.",
+    "cue": "Ask the room which cap would stop a runaway schedule first."
+  },
+  "sources": {
+    "fm": {"$fence": {"file": ".github/workflows/daily-status.md"}}
+  },
+  "args": {
+    "code": {"title": ".github/workflows/daily-status.md", "src": {"$src": "fm"}},
+    "title": "Caps",
+    "say": "Three frontmatter fields set hard limits on every run.",
+    "points": [
+      {"lines": {"$lines": {"in": "fm", "match": "^timeout-minutes:"}},
+       "text": "Cancels the whole job after 10 minutes",
+       "say": "A job that runs too long is cancelled, and you pay only for the tokens it used."},
+      {"lines": {"$lines": {"in": "fm", "match": "^max-ai-credits:"}},
+       "text": "Caps one run at 1000 AIC",
+       "say": "The firewall stops a single run from spending past its cap."},
+      {"lines": {"$lines": {"in": "fm", "match": "^max-daily-ai-credits:"}},
+       "text": "Caps 24 hours of runs at 2500 AIC",
+       "say": "Once the day's runs would pass the cap, the next run is blocked before it starts."}
+    ]
+  }
+} -->
 ### Reduce token consumption and set guardrails
 
 A few techniques keep spend in check:
@@ -105,6 +136,8 @@ In this example, each run is capped at 1000 AIC and the 24-hour total is capped 
 ```bash
 gh aw compile
 ```
+
+<!-- /cracktro:scene -->
 
 ## :white_check_mark: Checkpoint
 

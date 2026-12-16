@@ -13,6 +13,35 @@ You'll copy your finished workflow file into a shared location so that teammates
 - You have a working agentic workflow (completed [Refine, Test, and Improve Your Workflow](09-agentic-editing.md) or any of the build steps).
 - You have push access to at least one repository where you want to share the workflow (this can be the same practice repo).
 
+<!-- cracktro:scene {
+  "v": 1,
+  "id": "template-handoff",
+  "use": "kinetic.diagram",
+  "kicker": "Reuse",
+  "title": {"$heading": {"level": 3, "nth": 6}},
+  "notes": {
+    "summary": {"$para": {"nth": 2}},
+    "say": "Sharing is one command: a teammate copies your Markdown file, then compiles and pushes it in their own repo.",
+    "cue": "Walk the top row from your repo to Actions, then drop to the private branch."
+  },
+  "args": {
+    "nodes": [
+      {"id": "src", "label": "Your repo", "sub": "daily-status.md", "at": [0, 0]},
+      {"id": "add", "label": "gh aw add", "sub": "user/repo/name", "at": [1, 0]},
+      {"id": "dest", "label": "Teammate repo", "sub": "edit + compile", "at": [2, 0]},
+      {"id": "run", "label": "GitHub Actions", "sub": "runs it", "at": [3, 0]},
+      {"id": "blocked", "label": "Not added", "sub": "private: true", "at": [2, 1]}
+    ],
+    "edges": [["src", "add"], ["add", "dest"], ["dest", "run"], ["add", "blocked"]],
+    "steps": [
+      {"node": "src", "say": {"$para": {"nth": 2}}},
+      {"node": "add", "say": "Teammates run one command with your user, repo and workflow name, and can pin a tag such as @v1.0."},
+      {"node": "dest", "say": "The file lands in their .github/workflows/ folder, ready to edit for their repo."},
+      {"node": "run", "say": {"$quote": {"alert": "NOTE", "nth": 2}}},
+      {"node": "blocked", "say": "A workflow with private: true stays put: gh aw add refuses to copy it, even from a readable repo."}
+    ]
+  }
+} -->
 ## Steps
 
 ### Understand how gh-aw templates work
@@ -96,6 +125,8 @@ This hint saves teammates guesswork when they first open the file.
 
 > [!NOTE]
 > The recipient still needs to compile the workflow (`gh aw compile`) and push it before GitHub Actions will run it. Remind your team of that step.
+
+<!-- /cracktro:scene -->
 
 ## :white_check_mark: Checkpoint
 

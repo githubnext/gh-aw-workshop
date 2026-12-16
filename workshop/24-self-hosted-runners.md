@@ -20,6 +20,65 @@ rather than a GitHub-hosted machine.
 > [!NOTE]
 > Not on an enterprise plan? GitHub-hosted runners work for the main workshop path. Come back to this step if you later move to a GHES or GHEC environment with self-hosted runners.
 
+<!-- cracktro:scene {
+  "v": 1,
+  "id": "runner-label-filter",
+  "use": "kinetic.scene",
+  "kicker": "Self-hosted runners",
+  "title": {"$heading": true},
+  "notes": {
+    "summary": {"$para": true},
+    "say": "One frontmatter value moves the job, and each label you add narrows where it can land.",
+    "cue": "Swap runs-on from ubuntu-latest to one label, then to three, and watch the matching runners shrink."
+  },
+  "sources": {
+    "hosted": {"$fence": {"file": ".github/workflows/daily-status.md", "nth": 1}},
+    "single": {"$fence": {"file": ".github/workflows/daily-status.md", "nth": 2}},
+    "multi": {"$fence": {"file": ".github/workflows/daily-status.md", "nth": 3}}
+  },
+  "args": {
+    "layout": {"cols": ["code", "flow"], "sizes": [2, 3]},
+    "panels": {
+      "code": {"kind": "code", "title": "daily-status.md", "src": {"$src": "hosted"}},
+      "flow": {
+        "kind": "diagram",
+        "title": "Runner fleet",
+        "nodes": [
+          {"id": "actions", "label": "Actions", "sub": "reads runs-on:", "at": [0, 1.5]},
+          {"id": "gh", "label": "GitHub-hosted", "sub": "ubuntu-latest", "at": [1, 0]},
+          {"id": "a", "label": "Runner A", "sub": "self-hosted, linux, x64", "at": [1, 1]},
+          {"id": "b", "label": "Runner B", "sub": "self-hosted, windows", "at": [1, 2]},
+          {"id": "d", "label": "Runner D (busy)", "sub": "self-hosted, linux, x64", "at": [1, 3]}
+        ],
+        "edges": [["actions", "gh"], ["actions", "a"], ["actions", "b"], ["actions", "d"]],
+        "show": []
+      }
+    },
+    "beats": [
+      {
+        "code": {"focus": {"$lines": {"in": "hosted", "match": "^runs-on:"}}},
+        "flow": {"show": ["actions", "gh"], "lit": ["gh"]},
+        "transfer": [{"from": "flow:actions", "to": "flow:gh", "text": "job"}],
+        "say": {"$para": true}
+      },
+      {
+        "code": {"src": {"$src": "single"}, "focus": {"$lines": {"in": "single", "match": "^runs-on:"}}},
+        "flow": {"show": ["actions", "gh", "a", "b", "d"], "lit": ["a", "b", "d"]},
+        "say": "Swap in your runner's label. On its own, self-hosted matches every runner you host, Windows included."
+      },
+      {
+        "code": {"src": {"$src": "multi"}, "focus": {"$lines": {"in": "multi", "match": "^runs-on:"}}},
+        "flow": {"lit": ["a", "d"]},
+        "say": "List more labels and every one must match, so Runner B drops out."
+      },
+      {
+        "flow": {"lit": ["a"]},
+        "transfer": [{"from": "flow:actions", "to": "flow:a", "text": "job"}],
+        "say": {"$quote": {"alert": "TIP"}}
+      }
+    ]
+  }
+} -->
 ## Understand runner targeting in frontmatter
 
 An agentic workflow's frontmatter is compatible with standard GitHub Actions YAML.
@@ -88,6 +147,7 @@ registration settings (Settings → Actions → Runners).
 
 Running in an enterprise environment? See [Side Quest: Self-Hosted Runner Infrastructure Deep Dive](side-quest-24-01-runner-infrastructure.md) for guidance on [ephemeral](https://github.github.com/gh-aw/reference/ephemerals/) and JIT runners, proxy configuration, and [network](https://github.github.com/gh-aw/reference/network/) isolation for air-gapped environments.
 
+<!-- /cracktro:scene -->
 ## :pencil2: Exercise: Compile and commit
 
 Recompile after editing the frontmatter, then commit both files:
