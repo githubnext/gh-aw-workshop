@@ -10,7 +10,7 @@ By the end of this side quest you will be able to:
 
 - Explain what repository poisoning is and why agentic workflows are uniquely vulnerable to it.
 - Identify dangerous `permissions:` and `toolsets:` values in a workflow [frontmatter](https://github.github.com/gh-aw/reference/frontmatter/#permissions-permissions).
-- Apply the three gh-aw defences: `contents: read`, `safe-outputs: create-pull-request`, and `network.allowed-domains`.
+- Apply the four gh-aw defences: `contents: read`, `safe-outputs: create-pull-request`, `protected-files` path restrictions, and `network.allowed-domains`.
 
 ## :clipboard: Before You Start
 
@@ -44,7 +44,7 @@ Write access magnifies every read. If the agent can commit directly, a successfu
 
 ## How AW Defends Against It
 
-gh-aw gives you three layers to prevent repository poisoning.
+gh-aw gives you four layers to prevent repository poisoning.
 
 ### Declare [read-only permissions](https://github.github.com/gh-aw/reference/permissions/)
 
