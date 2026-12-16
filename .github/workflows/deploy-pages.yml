@@ -34,7 +34,7 @@ jobs:
       - name: Install cracktro skill
         env:
           GH_TOKEN: ${{ github.token }}
-          CRACKTRO_SHA: 358338c391b40c94b2acf428ecdc1f3b70672b49 # v0.5.7
+          CRACKTRO_SHA: 8e5bea7ec6202763ea0cfe58d048930533f1676e # v0.5.8
         run: gh skill install githubnext/cracktro cracktro --pin "$CRACKTRO_SHA" --agent github-copilot --scope project
 
       - name: Install cracktro runtime

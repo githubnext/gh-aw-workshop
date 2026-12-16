@@ -50,10 +50,13 @@ release commit; the Pages build installs the skill at that pinned commit.
 
 ## Slides
 
-Each slide is one `deck/<id>.js` module. `loader.js` reads `slides.md` and loads
-the modules in that order, so `index.html` has no per-slide script tags. See
-"Slide files and loader" in `.github/cracktro.md`.
+Each slide is one `deck/<id>.js` module, loaded by a script tag in `index.html`.
+`deck.js` calls the built-in `CracktroDeck.load`, and the `parse` callback in
+`content.js` orders the modules by `slides.md`. After adding or removing a slide,
+run `node .agents/skills/cracktro/scaffold.mjs --sync-scripts`. See "Slide files
+and loader" in `.github/cracktro.md`.
 
-The course bands are generated: `course.js` builds one slide per core step from
-`../workshop/README.md` and each step's Markdown at load time. See "Course
+The course bands are generated: `content.js` reads
+`../workshop/README.md` and each step's Markdown at load time, and `course.js`
+registers one slide per core step. See "Course
 slides" in `.github/cracktro.md`.

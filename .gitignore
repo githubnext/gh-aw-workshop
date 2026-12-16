@@ -11,6 +11,7 @@ cracktro/runtime.d.ts
 cracktro/pdf.js
 cracktro/debug.js
 cracktro/diagnose.js
+cracktro/slide-worker.js
 cracktro/fonts/
 cracktro/assets/avatars/mona.jpg
 cracktro/assets/avatars/ducky.jpg

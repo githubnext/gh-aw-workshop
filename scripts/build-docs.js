@@ -27,7 +27,7 @@ if (fs.existsSync(workshopImagesDir)) {
   fs.cpSync(workshopImagesDir, distImagesDir, { recursive: true });
 }
 
-// Copy the cracktro deck; refresh/ is an authoring source only. slides.md ships: cracktro/loader.js reads it at runtime.
+// Copy the cracktro deck; refresh/ is an authoring source only. slides.md ships: CracktroDeck.load reads it at runtime.
 // The runtime is not committed: `node .agents/skills/cracktro/scaffold.mjs` installs it before this build.
 const cracktroDir = path.join(__dirname, '..', 'cracktro');
 if (!fs.existsSync(path.join(cracktroDir, 'runtime.js'))) {
@@ -39,7 +39,7 @@ fs.cpSync(cracktroDir, path.join(distDir, 'cracktro'), {
   filter: src => !['refresh', 'runtime.d.ts', 'README.md'].includes(path.relative(cracktroDir, src)),
 });
 
-// Ship the workshop Markdown next to the deck: cracktro/loader.js reads ../workshop/README.md and each step at runtime
+// Ship the workshop Markdown next to the deck: CracktroDeck.load and cracktro/content.js read ../workshop/README.md and each step at runtime
 // to build the course slides.
 const distWorkshopDir = path.join(distDir, 'workshop');
 fs.rmSync(distWorkshopDir, { recursive: true, force: true });

@@ -52,8 +52,8 @@
   </head>
   <body>
     <!-- AGENT GUIDE
-      Talk content: deck/<id>.js (one slide each) plus shared kit, bands and skins in deck.js; loader.js loads them in
-      slides.md order. Canonical slide descriptions and caption turns: slides.md (or the layout's slides path).
+      Talk content: deck/<id>.js (one slide each) plus shared kit, bands and skins in deck.js; CracktroDeck.load orders them by
+      slides.md (parsed in content.js). Canonical slide descriptions and caption turns: slides.md (or the layout's slides path).
       Update both together; preserve stable slide ids. Runtime and fonts are refreshed by scaffold.mjs.
       The docs build fills the slide index below and JSON-LD hasPart from the canonical slide list.
 
@@ -100,15 +100,58 @@
           var d = window.CracktroDeck;
           if (l.isConnected && !(d && d.deck && d.deck())) l.dataset.state = "error";
         };
-        addEventListener("load", function () {
-          var r = window.CracktroLoader && window.CracktroLoader.ready;
-          if (r) r.then(function () { setTimeout(fail, 0); }, fail); else fail();
-        });
+        addEventListener("cracktro:error", fail);
+        addEventListener("load", function () { if (!window.CracktroDeck) fail(); });
       })();
     </script>
     <script defer src="./runtime.js"></script>
     <script defer src="./captions.js"></script>
     <script defer src="./fleet-data.js"></script>
-    <script defer src="./loader.js"></script>
+    <script defer src="./content.js"></script>
+    <script defer src="./course.js"></script>
+    <script defer src="./deck/title.js"></script>
+    <script defer src="./deck/what-it-teaches.js"></script>
+    <script defer src="./deck/stale-by-default.js"></script>
+    <script defer src="./deck/fleet-on-a-clock.js"></script>
+    <script defer src="./deck/who-commits.js"></script>
+    <script defer src="./deck/agents-maintain.js"></script>
+    <script defer src="./deck/one-run.js"></script>
+    <script defer src="./deck/markdown-to-lock.js"></script>
+    <script defer src="./deck/one-at-a-time.js"></script>
+    <script defer src="./deck/authors-roster.js"></script>
+    <script defer src="./deck/workshop-author.js"></script>
+    <script defer src="./deck/side-quest.js"></script>
+    <script defer src="./deck/security-side-quest.js"></script>
+    <script defer src="./deck/workshop-skill-activity-author.js"></script>
+    <script defer src="./deck/training-plan-research.js"></script>
+    <script defer src="./deck/docs-linker.js"></script>
+    <script defer src="./deck/workflow-skills-editor.js"></script>
+    <script defer src="./deck/workshop-explanatory-diagrams.js"></script>
+    <script defer src="./deck/workshop-ui-screenshots.js"></script>
+    <script defer src="./deck/workshop-presentation-linker.js"></script>
+    <script defer src="./deck/merge-funnel.js"></script>
+    <script defer src="./deck/critics-roster.js"></script>
+    <script defer src="./deck/workshop-student-simulator.js"></script>
+    <script defer src="./deck/curriculum-evaluator.js"></script>
+    <script defer src="./deck/workshop-sync-check.js"></script>
+    <script defer src="./deck/workshop-order-review.js"></script>
+    <script defer src="./deck/markdown-dedup.js"></script>
+    <script defer src="./deck/title-similarity-review.js"></script>
+    <script defer src="./deck/workshop-link-checker.js"></script>
+    <script defer src="./deck/workshop-playwright-qa.js"></script>
+    <script defer src="./deck/synthetic-learners.js"></script>
+    <script defer src="./deck/issue-ledger.js"></script>
+    <script defer src="./deck/hourly-heartbeat.js"></script>
+    <script defer src="./deck/dispatch-map.js"></script>
+    <script defer src="./deck/ask-roster.js"></script>
+    <script defer src="./deck/q.js"></script>
+    <script defer src="./deck/aw-accuracy-reviewer.js"></script>
+    <script defer src="./deck/guidelines-enforcer.js"></script>
+    <script defer src="./deck/manual-semver-release.js"></script>
+    <script defer src="./deck/guardrails.js"></script>
+    <script defer src="./deck/results.js"></script>
+    <script defer src="./deck/gaps.js"></script>
+    <script defer src="./deck/finale.js"></script>
+    <script defer src="./deck.js"></script>
   </body>
 </html>
