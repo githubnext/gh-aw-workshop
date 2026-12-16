@@ -26,6 +26,41 @@ You'll add an `evals:` block to your workflow, define binary quality questions, 
 - You completed [Manage Costs and AI Credit Budgets](26-manage-costs-and-budgets.md).
 - You can run and inspect a workflow from [Run and Watch Your Workflow](08-run-your-workflow.md).
 
+<!-- cracktro:scene {
+  "v": 1,
+  "id": "eval-yes-no-flip",
+  "use": "kinetic.codeToTrace",
+  "kicker": "Evals",
+  "title": {"$heading": {"level": 3, "nth": 4}},
+  "notes": {
+    "summary": "Each eval question in the frontmatter gets a YES or NO answer in evals.jsonl on every run, so a question that flips from YES to NO after a prompt or tool change flags a regression.",
+    "say": "One observable claim per question, one YES or NO per run.",
+    "cue": "Before the last beat, ask the room which question a vaguer prompt would break first."
+  },
+  "sources": {
+    "fm": {"$fence": {"file": ".github/workflows/daily-status.md", "slice": {"from": "^safe-outputs:", "through": "no writes outside"}, "blanks": false}}
+  },
+  "args": {
+    "code": {"title": "daily-status.md", "src": {"$src": "fm"}},
+    "title": "evals.jsonl",
+    "sizes": [3, 2],
+    "say": "Each eval asks one YES or NO question about the agent's output.",
+    "trace": [
+      {"lines": {"$lines": {"in": "fm", "match": "id: issue_created", "through": "question:"}},
+       "t": "", "kind": "ok", "text": "Run 1: issue_created YES",
+       "say": {"$list": {"item": 3}}},
+      {"lines": {"$lines": {"in": "fm", "match": "id: includes_summary", "through": "question:"}},
+       "t": "", "kind": "ok", "text": "Run 1: includes_summary YES",
+       "say": "The summary check reads the output for the last 24 hours of activity."},
+      {"lines": {"$lines": {"in": "fm", "match": "id: no_unapproved_writes", "through": "question:"}},
+       "t": "", "kind": "ok", "text": "Run 1: no_unapproved_writes YES",
+       "say": "The last check confirms the run wrote only through the declared safe outputs."},
+      {"lines": {"$lines": {"in": "fm", "match": "id: includes_summary", "through": "question:"}},
+       "t": "", "kind": "warn", "text": "Run 2: includes_summary NO",
+       "say": {"$para": {"nth": 9}}}
+    ]
+  }
+} -->
 ## Steps
 
 ### Add an `evals:` block with the skill
@@ -106,6 +141,7 @@ To refine your questions, return to Copilot CLI and describe what you observed:
 > [!TIP]
 > Use `gh aw compile --watch` while iterating on eval questions to get instant feedback on compile errors.
 
+<!-- /cracktro:scene -->
 ## :white_check_mark: Checkpoint
 
 - [ ] Your workflow frontmatter includes an `evals:` block with at least three binary questions
