@@ -16,6 +16,38 @@ In this step, turn `github/gh-aw` research into a concrete training plan update:
 
 ## Steps
 
+<!-- cracktro:scene {
+  "v": 1,
+  "id": "research-metadata-trail",
+  "use": "kinetic.codeToExplanation",
+  "kicker": "Leave a research trail",
+  "title": {"$heading": {"nth": 4}},
+  "notes": {
+    "summary": "The XML comment records which gap you picked, which sources you read and why the node exists, without showing up for learners.",
+    "say": "Each tag in the comment traces back to one research step on this page.",
+    "cue": "Ask the room which step fills each tag before you reveal it."
+  },
+  "sources": {
+    "meta": {"$fence": {"file": "workshop/28-safe-outputs-selection.md"}}
+  },
+  "args": {
+    "code": {"title": "workshop/28-safe-outputs-selection.md", "src": {"$src": "meta"}},
+    "title": "Filled by",
+    "sizes": [4, 1],
+    "say": "An HTML comment keeps your reasoning in the file, hidden from learners.",
+    "points": [
+      {"lines": {"$lines": {"in": "meta", "match": "<focus>"}},
+       "text": {"$heading": {"nth": 2}},
+       "say": "The focus names the one narrow gap you picked."},
+      {"lines": {"$lines": {"in": "meta", "match": "<sources>", "through": "</sources>"}},
+       "text": {"$heading": {"nth": 1}},
+       "say": {"$para": {"nth": 6}}},
+      {"lines": {"$lines": {"in": "meta", "match": "<rationale>"}},
+       "text": {"$heading": {"nth": 3}},
+       "say": "The rationale says what a learner can do after this node that they couldn't before."}
+    ]
+  }
+} -->
 ### Review current gh-aw signals
 
 Start by collecting the most current signal from the source repository and its docs references:
@@ -63,6 +95,8 @@ Add XML comments to preserve reasoning without interrupting learner flow:
 ```
 
 Keep the comment concise and traceable to real sources you used.
+
+<!-- /cracktro:scene -->
 
 ### Validate before opening a pull request
 
