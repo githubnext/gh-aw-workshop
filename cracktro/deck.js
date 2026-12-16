@@ -355,7 +355,7 @@
         summary: "Ten minutes: the idea, one run, the authors, the critics and the scoreboard.",
         slides: ["title", "what-it-teaches", "fleet-on-a-clock", "agents-maintain", "one-run", "authors-roster", "merge-funnel", "critics-roster", "synthetic-learners", "dispatch-map", "results", "gaps", "finale"],
       },
-      full: { title: "Full", summary: "Every band and every workflow card.", bands: ["intro", "context", "part1", "part2", "part3", "idea", "flow", "authors", "critics", "conductor", "ask", "fleet", "finale"] },
+      full: { title: "Full", summary: "Every band and every workflow card.", bands: ["intro", "part1", "part2", "part3", "context", "idea", "flow", "authors", "critics", "conductor", "ask", "fleet", "finale"] },
     },
     last: "finale",
     sound,

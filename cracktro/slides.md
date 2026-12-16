@@ -18,6 +18,66 @@ title, gh-aw-workshop, agentic workflows, maintenance
 - This is a workshop that writes itself.
 - It teaches GitHub Agentic Workflows, and 23 of them keep it current.
 
+### Part 1: Build your first workflow {#the-course}
+
+#### Summary
+
+Band header (Part 1: Build your first workflow): the core steps, read live from workshop/*.md.
+
+#### Keywords
+
+course, curriculum, steps, part 1
+
+#### Captions
+
+- Part 1: Build your first workflow.
+- The core steps, read live from workshop/*.md.
+
+### Part 2: Go deeper {#course-part-2}
+
+#### Summary
+
+Band header (Part 2: Go deeper): conditions, data, tools, memory, cost and quality.
+
+#### Keywords
+
+course, curriculum, steps, part 2
+
+#### Captions
+
+- Part 2: Go deeper.
+- Conditions, data, tools, memory, cost and quality.
+
+### Part 3: Central Agentic Ops {#course-part-3}
+
+#### Summary
+
+Band header (Part 3: Central Agentic Ops): watch and maintain the fleet from a dashboard.
+
+#### Keywords
+
+course, curriculum, steps, part 3
+
+#### Captions
+
+- Part 3: Central Agentic Ops.
+- Watch and maintain the fleet from a dashboard.
+
+### The course, step by step {#course}
+
+#### Summary
+
+Generated: one slide per core step, banded by curriculum part, built at load time from the curriculum tables in workshop/README.md and each step's title, lede, sections and checkpoint.
+
+#### Keywords
+
+course, steps, checkpoint, curriculum, generated
+
+#### Captions
+
+- What does a learner actually do?
+- Each step, in course order, with what you work through and what you have at the checkpoint.
+
 ### The workshop {#the-workshop}
 
 #### Summary
@@ -94,66 +154,6 @@ commits, activity, git authors, Copilot
 - Who writes the commits?
 - 1,154 of 1,270 commits name an agent as git author.
 - People still review and merge them.
-
-### Part 1: Build your first workflow {#the-course}
-
-#### Summary
-
-Band header (Part 1: Build your first workflow): the core steps, read live from workshop/*.md.
-
-#### Keywords
-
-course, curriculum, steps, part 1
-
-#### Captions
-
-- Part 1: Build your first workflow.
-- The core steps, read live from workshop/*.md.
-
-### Part 2: Go deeper {#course-part-2}
-
-#### Summary
-
-Band header (Part 2: Go deeper): conditions, data, tools, memory, cost and quality.
-
-#### Keywords
-
-course, curriculum, steps, part 2
-
-#### Captions
-
-- Part 2: Go deeper.
-- Conditions, data, tools, memory, cost and quality.
-
-### Part 3: Central Agentic Ops {#course-part-3}
-
-#### Summary
-
-Band header (Part 3: Central Agentic Ops): watch and maintain the fleet from a dashboard.
-
-#### Keywords
-
-course, curriculum, steps, part 3
-
-#### Captions
-
-- Part 3: Central Agentic Ops.
-- Watch and maintain the fleet from a dashboard.
-
-### The course, step by step {#course}
-
-#### Summary
-
-Generated: one slide per core step, banded by curriculum part, built at load time from the curriculum tables in workshop/README.md and each step's title, lede, sections and checkpoint.
-
-#### Keywords
-
-course, steps, checkpoint, curriculum, generated
-
-#### Captions
-
-- What does a learner actually do?
-- Each step, in course order, with what you work through and what you have at the checkpoint.
 
 ### Agents propose the edits; people review {#agents-maintain}
 
