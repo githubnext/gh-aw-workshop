@@ -25,6 +25,8 @@
   const sceneCss = `.gw-scene { padding-bottom: 72px; gap: 22px; }
     .gw-scene h2 { font-size: 60px; }
     .gw-scene .gw-stage { position: relative; flex: 1; min-height: 0; }
+    .gw-scene .kn-panel:is(.kn-code, .kn-text) { max-height: max-content; }
+    .gw-scene :is(.kn-code, .kn-text) .kn-view { flex: 1 1 auto; }
     .gw-scene .kn-code .kn-l { white-space: pre-wrap; overflow-wrap: anywhere; }
     .gw-scene .kn-code .kn-t { display: inline; }
     .gw-scene :is(.kn-title, .kn-code .kn-list, .kn-trace .kn-list, .kn-label, .kn-note, .kn-packet, .kn-node small, .k, .meas) { font-size: var(--gw-min-text); }
