@@ -46,11 +46,13 @@ test("build copies the cracktro deck without its authoring sources", () => {
   buildDocs();
   const deckDir = path.join(repoDir, "dist", "cracktro");
 
-  for (const file of ["index.html", "deck.js", "fleet-data.js"]) {
+  for (const file of ["index.html", "deck.js", "content.js", "slides.md", "deck/title.js", "course.js", "fleet-data.js"]) {
     assert.ok(fs.existsSync(path.join(deckDir, file)), `missing dist/cracktro/${file}`);
   }
-  assert.ok(!fs.existsSync(path.join(deckDir, "slides.md")));
   assert.ok(!fs.existsSync(path.join(deckDir, "refresh")));
+  for (const file of ["README.md", "07-your-first-workflow.md"]) {
+    assert.ok(fs.existsSync(path.join(repoDir, "dist", "workshop", file)), `missing dist/workshop/${file}`);
+  }
 });
 
 test("workshop SPA renders a single document h1", () => {
