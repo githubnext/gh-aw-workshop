@@ -46,7 +46,8 @@ A reference is an object whose only key starts with `$`. References resolve in `
 | `{"$list": {"nth"?}}` | The items of one list as an array of strings, with task boxes (`[ ]`) removed |
 | `{"$checkpoint": true}` | The items of the list after the page's Checkpoint heading, wherever the directive sits |
 | `{"$heading": true}` or `{"$heading": {"level"?, "nth"?}}` | Heading text; defaults to the first heading in scope |
-| `{"$para": true}` or `{"$para": {"nth"?}}` | Paragraph text; defaults to the first paragraph in scope. HTML lines and blockquotes are skipped. |
+| `{"$para": true}` or `{"$para": {"nth"?}}` | Paragraph text; defaults to the first paragraph in scope. HTML lines, image-only paragraphs and blockquotes are skipped. |
+| `{"$quote": true}` or `{"$quote": {"alert"?, "nth"?}}` | Blockquote text; defaults to the first blockquote in scope. A GitHub alert's `[!TYPE]` marker is removed. `alert` keeps only alerts of that type (`"NOTE"`, `"TIP"`, any case), or only plain quotes when `false`. |
 
 Regexes are JavaScript regular expressions written as JSON strings, without slashes or flags. A reference that matches nothing, or matches more than one item where one is required, is an error that lists the candidates.
 
@@ -77,7 +78,7 @@ Directives on one page appear in page order: the host (or its replacement), then
 
 ## Rendering
 
-`content.js` reads each step, runs `checkMarkdown` on the raw Markdown with `window.CracktroKinetic`, and logs every problem as a `[cracktro directives]` console warning. A directive with an error is dropped, and the host slide stays. `course.js` registers each remaining directive as a slide with `CracktroKinetic.scene(config)` mounted below the kicker and title, the step's band as its `group`, and the scene's step hooks. The footer names the source page. Long lines in code panels soft-wrap instead of clipping, because workshop fences often hold one-line prompts. When `kinetic.js` doesn't load, the deck skips all scenes and shows only the course slides.
+`content.js` reads each step, runs `checkMarkdown` on the raw Markdown with `window.CracktroKinetic`, and logs every problem as a `[cracktro directives]` console warning. A directive with an error is dropped, and the host slide stays. `course.js` registers each remaining directive as a slide with `CracktroKinetic.scene(config)` mounted below the kicker and title, the step's band as its `group`, and the scene's step hooks. The footer names the source page. The scene's kicker, footer and every kinetic text style (panel titles, code, node subtitles, edge labels, notes) render at or above the deck's 28px projector floor (`--gw-min-text`). Long lines in code panels soft-wrap instead of clipping, because workshop fences often hold one-line prompts. When `kinetic.js` doesn't load, the deck skips all scenes and shows only the course slides.
 
 `id` becomes the slide id. It must not repeat across pages, match a `cracktro/deck/<id>.js` module or start with `course`. The checker reports all three; the deck warns and skips a slide whose id is already registered.
 

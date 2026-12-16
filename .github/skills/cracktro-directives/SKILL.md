@@ -16,7 +16,7 @@ A cracktro scene directive is an HTML comment in a `workshop/*.md` page. It name
 
 The page still renders as plain Markdown. At load time, a generic interpreter in the deck reads the comment, resolves its `$` references against the Markdown it wraps, and builds the scene. When the page changes, the slide follows it. Readers of the workshop site never see the directive.
 
-This skill covers translating an existing slide (`slide.js`) into a directive. To design a new slide, author it first with the cracktro slide skills (`.agents/skills/cracktro/`), then translate it with this skill.
+This skill covers translating an existing slide (`slide.js`) into a directive. To design a new slide, author it first with the cracktro slide skills (`.agents/skills/cracktro/`), then translate it with this skill, or design it straight from the page (see [Designing from a page](#designing-from-a-page)).
 
 - Format: [references/spec.md](references/spec.md)
 - Two worked translations, each showing the slide before and the directive after: [references/examples.md](references/examples.md)
@@ -56,7 +56,7 @@ If you'd have to drop the main idea of the slide, keep the `slide.js` and report
    - A code block becomes a named source: `"sources": {"fm": {"$fence": {"file": ".github/workflows/daily-status.md"}}}`. Then point to it with `{"$src": "fm"}`.
    - Line numbers in `focus`/`mark`/`lines` become `{"$lines": {"in": "fm", "match": "^tools:", "through": "ttl:"}}`.
    - A table cell becomes `{"$table": {"row": "`key:`", "col": "Purpose"}}`.
-   - The section heading becomes `{"$heading": true}`; the first paragraph becomes `{"$para": true}`; a list becomes `{"$list": {}}`; checkpoint items become `{"$checkpoint": true}`.
+   - The section heading becomes `{"$heading": true}`; the first paragraph becomes `{"$para": true}`; a blockquote becomes `{"$quote": true}`; a list becomes `{"$list": {}}`; checkpoint items become `{"$checkpoint": true}`.
    - Keep strings that aren't on the page (kicker, step `say`, short node labels) as literals. Keep them short and in the workshop voice.
 5. **Map the rest.** Use this table, and drop anything that has no row:
 
@@ -75,16 +75,25 @@ If you'd have to drop the main idea of the slide, keep the `slide.js` and report
    | `K.code({src: "..."})` literal | a `sources` entry plus `$src` |
    | Icons, coordinates, `meas`, legends, CSS, `group` | dropped |
 
-6. **Place the comment.** Wrap the section it explains: put the opening comment on the line before the section's heading and `<!-- /cracktro:scene -->` before the next heading of the same level. References then resolve only inside that block. For a slide about the whole page, write the opening comment alone, after the H1 and tagline. Don't put it inside a list, table, fence or journey marker block. A directive block may wrap a journey block, but not the other way around.
+6. **Place the comment.** Wrap the section it explains: put the opening comment on the line before the section's heading and `<!-- /cracktro:scene -->` before the next heading of the same level. References then resolve only inside that block. For a slide about the whole page, write the opening comment alone, after the H1 and tagline. On a page with no sections, such as an intro, wrap the paragraphs the scene reads instead, with a blank line on each side of both comments. Don't put it inside a list, table, fence or journey marker block. A directive block may wrap a journey block, but not the other way around.
 7. **Run the checker** from the repository root until it reports 0 errors: `node .github/skills/cracktro-directives/check.mjs --print workshop/<page>.md`. When the cracktro skill is installed, the checker finds `.agents/skills/cracktro/engine/kinetic.js` and also builds the scene through `CracktroKinetic.resolve`. Otherwise it checks syntax and references only, and prints a note. Pass `--kinetic <path>` to point at a specific copy. Read the `--print` output: check that each resolved `say` and `title` reads well, and that each `focus` covers the lines you meant.
 8. **Preview the slide.** With the cracktro skill installed (`node .agents/skills/cracktro/scaffold.mjs` copies `kinetic.js` into `cracktro/`), run `node .agents/skills/cracktro/verify/slide.mjs <id> course-<file> --diagnose --out <tmp-dir>` from the repository root. Open the captures and check that every step reads well and nothing is clipped. With `under`, the scene appears below its host. Step down from the course slide to reach it.
 9. **Retire the module or keep it.** If the directive covers the slide, delete `cracktro/deck/<id>.js` and its `{#id}` section in `cracktro/slides.md`, then run `node .agents/skills/cracktro/scaffold.mjs --sync-scripts` to drop its script tag. The directive can then reuse the id. If you keep the module, give the directive a new id.
 10. **Report.** List the directive, the host page, and what you dropped from the slide.
 
+## Designing from a page
+
+Most workshop pages have no `cracktro/deck/<id>.js` slide. Design the scene from the page itself, then follow steps 4–8:
+
+1. Decide whether the page gains from a scene. A scene earns its place when it shows something the course slide can't: a flow between parts, code that changes, or lines mapped to what they do. A page that only links onward or repeats setup gets no directive; say why in your report.
+2. Pick the page content that carries the idea: a fence for code presets, a table or list for steps, or the pitch paragraph and blockquote for a `kinetic.diagram`.
+3. Choose `use` from the table in step 2 by that content's shape. Write node labels and step `say` lines as short literals in the workshop voice, and reference page text wherever it reads well aloud.
+
 ## Constraints
 
 - **One idea per step.** Use 3–6 steps. Each `say` should be a sentence you'd say out loud.
 - **At most 18 lines per code panel.** Slice long fences with `"slice": {"from": "...", "through": "..."}`.
+- **Leave room for edge labels.** At the projector floor an edge label needs about 17px per character, and a row of four nodes leaves about 100px between them. Label edges only when the nodes have room; otherwise let the arrows and step `say` lines carry the verbs.
 - **Keep typed output short.** `inputToOutput` types its whole output panel.
 - **Regexes are plain JSON strings,** not `/.../`. Escape backslashes (`"\\d"`) and anchor them (`"^tools:"`) so each matches one line. When two fences or lines match, add `"nth"`; don't loosen the pattern.
 - **Use JSON, not JavaScript.** Write double quotes, with no comments or trailing commas. Inside a string, write `-->` as `--\u003e`.

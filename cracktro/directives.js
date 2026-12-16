@@ -65,10 +65,11 @@
     return { fences, indentAt };
   }
 
-  // Headings, tables, lists and paragraphs of lines a..b (0-based, inclusive). Fenced lines are skipped; a fence
-  // indented under a list item belongs to that item. HTML lines (<picture>, <details>) and blockquotes are skipped.
+  // Headings, tables, lists, blockquotes and paragraphs of lines a..b (0-based, inclusive). Fenced lines are skipped; a
+  // fence indented under a list item belongs to that item. HTML lines (<picture>, <details>) and image-only paragraphs
+  // are skipped. A blockquote keeps its GitHub alert type (> [!NOTE]) in `alert`, or null for a plain quote.
   function tokenize(lines, indentAt, a, b) {
-    const headings = [], tables = [], lists = [], paras = [];
+    const headings = [], tables = [], lists = [], paras = [], quotes = [];
     const fenced = k => indentAt.has(k);
     const indentOf = k => (fenced(k) ? indentAt.get(k) : lines[k].match(/^\s*/)[0].length);
     const blank = k => !fenced(k) && !lines[k].trim();
@@ -106,12 +107,20 @@
         lists.push({ line, items: items.map(x => plain(x.replace(/^\[[ xX]\]\s+/, ""))) });
         continue;
       }
-      if (/^\s*[<>]/.test(t)) { i++; continue; }
+      if (/^\s*>/.test(t)) {
+        const line = i + 1, q = [];
+        while (i <= b && !fenced(i) && /^\s*>/.test(lines[i])) q.push(lines[i++].replace(/^\s*> ?/, ""));
+        const m2 = /^\s*\[!(\w+)\]\s*/.exec(q[0]);
+        if (m2) q[0] = q[0].slice(m2[0].length);
+        quotes.push({ line, alert: m2 ? m2[1].toUpperCase() : null, text: plain(q.join(" ")) });
+        continue;
+      }
+      if (/^\s*</.test(t)) { i++; continue; }
       const line = i + 1, p = [];
       while (i <= b && !blank(i) && !fenced(i) && !BREAK.test(lines[i]) && !LIST.exec(lines[i])) p.push(lines[i++].trim());
-      paras.push({ line, text: plain(p.join(" ")) });
+      if (p.join(" ").replace(/!\[[^\]]*\]\([^)]*\)/g, "").trim()) paras.push({ line, text: plain(p.join(" ")) });
     }
-    return { headings, tables, lists, paras };
+    return { headings, tables, lists, paras, quotes };
   }
 
   // Directive comments outside fences. A directive without a matching close before the next directive is page-scoped.
@@ -241,6 +250,14 @@
       if (!only(o, ["nth"], ctx, path, "$para")) return null;
       const p = pick(ctx.scope.paras, o.nth, "$para", ctx, path, { first: true });
       return p ? p.text : null;
+    },
+    $quote(sel, ctx, path) {
+      const o = sel === true ? {} : sel;
+      if (!only(o, ["alert", "nth"], ctx, path, "$quote")) return null;
+      if (o.alert != null && o.alert !== false && typeof o.alert !== "string") return fail(ctx, path, '$quote alert is a type such as "NOTE", or false for plain quotes');
+      const want = o.alert === false ? null : o.alert && o.alert.toUpperCase();
+      const q = pick(ctx.scope.quotes.filter(x => o.alert == null || x.alert === want), o.nth, "$quote", ctx, path, { first: true });
+      return q ? q.text : null;
     },
   };
   const REFS = Object.keys(RESOLVE);

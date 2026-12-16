@@ -48,6 +48,15 @@ test("resolves references against the enclosed Markdown", () => {
   }
 });
 
+test("$quote reads blockquotes by alert type; $para skips image-only paragraphs", () => {
+  const body = ["![Banner](images/banner.png)", "", "> [!NOTE]", "> Use the **ticket**.", "", "You'll build:", "> A [workflow](x.md) that", "> reports daily."].join("\n");
+  const say = sel => ({ v: 1, id: "q", use: "kinetic.diagram", title: { $para: true }, args: { nodes: [{ id: "a" }], steps: [{ node: "a", say: { $quote: sel } }] } });
+  const said = sel => checkMarkdown(page(say(sel), body)).directives[0];
+  assert.equal(said(true).title, "You'll build:");
+  assert.deepEqual([true, { alert: "note" }, { alert: false }].map(s => said(s).config.beats[0].say), ["Use the ticket.", "Use the ticket.", "A workflow that reports daily."]);
+  assert.match(errors(checkMarkdown(page(say({ alert: "TIP" }), body))).join(), /\$quote matches nothing/);
+});
+
 test("ignores directives inside fenced code", () => {
   const r = checkMarkdown(fence("markdown", `<!-- cracktro:scene {"v": 2} -->`));
   assert.equal(r.directives.length, 0);

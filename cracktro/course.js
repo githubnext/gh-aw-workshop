@@ -20,11 +20,15 @@
   // the kinetic scene mounted under a course-style heading. `place` sets `opts`: { under } hangs it in the host's
   // column, { key } heads that column when it replaces the host. Returns its id, or null when it cannot register.
   // Workshop fences often hold one-line prose prompts, so scene code lines soft-wrap instead of clipping.
+  // Kinetic's own text styles run 17–24px; they, the kicker and the footer are lifted to the deck's projector floor.
   const sceneCss = `.gw-scene { padding-bottom: 72px; gap: 22px; }
     .gw-scene h2 { font-size: 60px; }
     .gw-scene .gw-stage { position: relative; flex: 1; min-height: 0; }
     .gw-scene .kn-code .kn-l { white-space: pre-wrap; overflow-wrap: anywhere; }
     .gw-scene .kn-code .kn-t { display: inline; }
+    .gw-scene :is(.kn-title, .kn-code .kn-list, .kn-trace .kn-list, .kn-label, .kn-note, .kn-packet, .kn-node small, .k, .meas) { font-size: var(--gw-min-text); }
+    .gw-scene .kn-node { max-width: 460px; font-size: 32px; }
+    .gw-scene .kn-note { max-width: 560px; }
     .gw-scene .meas { margin-top: 0; }`;
   const sceneSlide = (scene, { group, part, step, index, total, url }, opts) => {
     try {
