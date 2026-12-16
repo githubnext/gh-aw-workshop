@@ -62,6 +62,14 @@ course bands. The generator lives outside `deck/` because the lint rule `deck/on
 `deck/<id>.js` file to hold one static slide. Serve the repository root (or `dist/`, where the build copies
 `workshop/*.md` to `dist/workshop/`) so `../workshop/` resolves.
 
+### Projector font floor
+
+Course slides and band headers keep every label at or above `--gw-min-text` (28px on the 1920×1080 stage), set in
+the `css` string in `cracktro/deck.js`, so they stay readable on a projector. Band header tile titles override the
+runtime's tile-fit shrink with `!important`, and bands with more than 8 tiles switch to a three-column list. To keep
+course slides inside the stage at that size, `cracktro/course.js` shows at most 4 items per box (72 characters
+each) and clips the lede to 180 characters.
+
 ## Docs system
 
 No docs framework. `scripts/build-docs.js` renders `workshop/*.md` into a single-page reader in `dist/`

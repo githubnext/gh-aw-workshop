@@ -9,7 +9,7 @@
   const balance = t => ((t.match(/`/g) || []).length % 2 ? t.replace(/`(?=[^`]*$)/, "") : t);
   const inline = (h, t) => balance(t).split(/`([^`]+)`/).map((part, i) => (i % 2 ? h("code", {}, part) : part)).filter(Boolean);
   const list = (h, clip, items, max) => h("ul", { class: "gw-steplist" },
-    items.slice(0, max).map(t => h("li", {}, inline(h, clip(t, 88)))),
+    items.slice(0, max).map(t => h("li", {}, inline(h, clip(t, 72)))),
     items.length > max ? h("li", { class: "more" }, `+${items.length - max} more`) : null);
 
   const register = course => {
@@ -43,8 +43,8 @@
             const label = /^[A-Z]/.test(step.n) ? step.n : `Step ${step.n}`;
             const lede = step.lede && !/:$/.test(step.lede) ? step.lede : step.tagline || step.lede;
             const boxes = [
-              step.sections.length ? h("div", { class: "gw-box" }, h("h3", {}, "You work through"), list(h, clip, step.sections, 5)) : null,
-              step.checkpoint.length ? h("div", { class: "gw-box" }, h("h3", {}, "Checkpoint"), list(h, clip, step.checkpoint, 5)) : null,
+              step.sections.length ? h("div", { class: "gw-box" }, h("h3", {}, "You work through"), list(h, clip, step.sections, 4)) : null,
+              step.checkpoint.length ? h("div", { class: "gw-box" }, h("h3", {}, "Checkpoint"), list(h, clip, step.checkpoint, 4)) : null,
             ].filter(Boolean);
             return {
               group,
@@ -55,7 +55,7 @@
               el: h("section", { class: "slide gw gw-course" },
                 h("p", { class: "k" }, `${part.label} · ${label} · ${index}/${total}`),
                 h("h2", {}, step.title),
-                lede ? h("p", { class: "lede" }, inline(h, clip(lede, 230))) : null,
+                lede ? h("p", { class: "lede" }, inline(h, clip(lede, 180))) : null,
                 boxes.length ? h("div", { class: "gw-row gw-steprow" }, boxes) : null,
                 h("p", { class: "meas" }, h("b", {}, "LIVE"), h("span", {}, `read at load time from workshop/${step.file}`))),
             };

@@ -40,6 +40,7 @@
   const cadence = w => w.schedule || (w.triggers.includes("slash_command") ? "/q command" : w.triggers.includes("pull_request") ? "on pull request" : "manual");
 
   const css = `
+    :root { --gw-min-text: 28px; }
     .gw { --fg: #f0f6fc; --muted: #9198a1; --line: #30363d; --card: #0d1117d9; --ok: #3fb950; --bad: #f85149; --blue: #4493f8; --purple: #ab7df8; --amber: #d29922;
       position: absolute; inset: 0; display: flex; flex-direction: column; gap: 28px; padding: 96px 130px 90px; color: var(--fg); font: 400 32px/1.35 var(--sans); }
     .gw h1 { margin: 0; font: 800 112px/1.02 var(--display); letter-spacing: -.02em; }
@@ -59,17 +60,29 @@
     .gw svg { overflow: visible; }
     .gw-big { font: 800 220px/1.1 var(--display); color: var(--ok); letter-spacing: -.03em; }
     .gw-row { display: flex; gap: 40px; align-items: stretch; }
-    .gw-box { background: var(--card); border: 2px solid var(--line); border-radius: 22px; padding: 30px 34px; }
+    .gw-box { background: var(--card); border: 2px solid var(--line); border-radius: 22px; padding: 26px 32px; }
     .gw-box h3 { margin: 0 0 10px; font: 700 38px/1.15 var(--sans); }
     .gw-box p { color: #c9d1d9; font-size: 28px; }
     .gw-course .lede { font-size: 32px; line-height: 1.35; }
+    .gw-course .k, .gw-course .meas { font-size: var(--gw-min-text); }
     .gw-steprow > .gw-box { flex: 1; min-width: 0; }
-    .gw-steplist { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 27px; line-height: 1.3; color: #c9d1d9; }
+    .gw-steplist { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 30px; line-height: 1.3; color: #c9d1d9; }
     .gw-steplist li { padding-left: 30px; position: relative; }
     .gw-steplist li::before { content: "▸"; position: absolute; left: 0; color: var(--ok); }
     .gw-steplist li.more { color: var(--muted); font-style: italic; }
     .gw-steplist li.more::before { content: ""; }
-    .gw-course code { font: 500 .9em var(--mono); background: #6e768133; border-radius: 6px; padding: 1px 8px; }
+    .gw-course code { font: 500 max(.9em, var(--gw-min-text)) var(--mono); background: #6e768133; border-radius: 6px; padding: 1px 8px; }
+    /* Projector floor for band headers (every "Part NN" slide): no label below --gw-min-text. The runtime's tile fit
+       shrinks labels inline, so the floor is !important; dense bands get a list layout where the floor fits instead. */
+    .bh .kicker, .bh-n, .bh-k { font-size: var(--gw-min-text); }
+    .bh-k { padding: 2px 10px; }
+    .bh-t { font-size: var(--gw-min-text) !important; }
+    .bh-ml { display: none; }
+    .bh-many .bh-map { display: none; }
+    .bh-row.many, .bh-row.many.lots { grid-template-columns: repeat(3, 1fr); gap: 10px 14px; bottom: 90px; }
+    .bh-row.many li, .bh-row.many.lots li { height: auto; min-height: 0; padding: 12px 18px; flex-direction: row; justify-content: start; align-items: center; gap: 16px; border-top-width: 1px; border-left: 4px solid var(--bh); }
+    .bh-row.many .bh-n { flex: none; }
+    .bh-row.many .bh-t { -webkit-line-clamp: 2; }
     .gw-stat { display: flex; flex-direction: column; gap: 4px; }
     .gw-stat b { font: 800 96px/1.15 var(--display); }
     .gw-stat span { font: 500 24px/1.25 var(--mono); color: var(--muted); }
