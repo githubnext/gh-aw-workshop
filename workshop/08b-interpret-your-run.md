@@ -13,6 +13,75 @@ You'll read the live log from Step 8, find the workflow's output, and learn thre
 - Completed [Run and Watch Your Workflow](08-run-your-workflow.md)
 - Your **Daily Report Status** workflow has at least one completed run
 
+<!-- cracktro:scene {
+  "v": 1,
+  "id": "agent-loop-log",
+  "use": "kinetic.scene",
+  "kicker": "Decided, acted, finished",
+  "title": {"$heading": true},
+  "notes": {
+    "summary": {"$para": true},
+    "say": "You don't need every line. Find where the agent decided, where it acted, and whether it finished.",
+    "cue": "Ask the room to point at the first Tool call before you light it."
+  },
+  "sources": {
+    "ok": {"$fence": {"nth": 1}},
+    "fail": {"$fence": {"nth": 3}}
+  },
+  "args": {
+    "layout": {"cols": [{"stack": ["log", "loop"], "sizes": [1, 1]}]},
+    "panels": {
+      "log": {"kind": "code", "title": "Live log", "src": {"$src": "ok"}},
+      "loop": {
+        "kind": "diagram",
+        "title": "Agent loop",
+        "nodes": [
+          {"id": "plan", "label": "Planning", "sub": "decides", "at": [0, 0.5]},
+          {"id": "tool", "label": "Tool call", "sub": "acts", "at": [1, 0.5]},
+          {"id": "result", "label": "Result", "sub": "reads back", "at": [2, 0.5]},
+          {"id": "done", "label": "Done", "sub": "finished", "at": [3, 0]},
+          {"id": "failed", "label": "Failed", "sub": "403 Forbidden", "at": [3, 1]}
+        ],
+        "edges": [["plan", "tool"], ["tool", "result"], ["result", "done"], ["result", "failed"]],
+        "show": []
+      }
+    },
+    "beats": [
+      {
+        "log": {"focus": {"$lines": {"in": "ok", "match": "^🤔 Planning"}}},
+        "loop": {"show": ["plan"], "lit": ["plan"]},
+        "say": "A Planning line is where the agent decides what to look for."
+      },
+      {
+        "log": {"focus": {"$lines": {"in": "ok", "match": "list_issues"}}},
+        "loop": {"show": ["plan", "tool"], "lit": ["tool"]},
+        "transfer": [{"from": "loop:plan", "to": "loop:tool", "text": "act"}],
+        "say": "A Tool call is where it acts. Here it lists the open issues."
+      },
+      {
+        "log": {"focus": {"$lines": {"in": "ok", "match": "^📥 Result"}}},
+        "loop": {"show": ["plan", "tool", "result"], "lit": ["result"]},
+        "say": "The result comes back, and the agent reads it before it decides again."
+      },
+      {
+        "log": {"focus": {"$lines": {"in": "ok", "match": "^🤔 Thinking", "through": "add_comment"}}},
+        "loop": {"show": ["plan", "tool", "result"], "lit": ["plan", "tool"]},
+        "transfer": [{"from": "loop:result", "to": "loop:plan", "text": "loop"}],
+        "say": "It loops once more: a new thought, then a safe-output call that writes the comment."
+      },
+      {
+        "log": {"focus": {"$lines": {"in": "ok", "match": "^✅ Done"}}},
+        "loop": {"show": ["plan", "tool", "result", "done"], "lit": ["done"]},
+        "say": "Done means it finished. Now check the issue to confirm the comment is really there."
+      },
+      {
+        "log": {"src": {"$src": "fail"}, "title": "Failed run", "focus": {"$lines": {"in": "fail", "match": "^📥 Error"}}},
+        "loop": {"show": ["plan", "tool", "result", "done", "failed"], "lit": ["failed"]},
+        "say": "A 403 in the result ends the run. Check permissions before you re-read the brief."
+      }
+    ]
+  }
+} -->
 ## Read the live log
 
 Open the completed **Daily Report Status** run from the **Actions** tab and click the job name. The log usually moves through a simple pattern: the agent thinks, calls a [tool](https://github.github.com/gh-aw/reference/tools/), receives a result, and finishes.
@@ -76,6 +145,7 @@ Knowing what a failed run looks like helps you spot permission issues at a glanc
 
 If these checks do not resolve the issue, the [Side Quest: Diagnosing Common Agent Output Patterns](side-quest-09-01-debug-output.md) covers additional cases.
 
+<!-- /cracktro:scene -->
 ## Reflect
 
 Before you mark the checkpoint, take two minutes to apply what you just read to your own run.
