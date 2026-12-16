@@ -102,7 +102,7 @@ If you arrived from the step 07 access check and the test prompt succeeded, retu
       {
         "flow": {"show": ["access", "org", "personal"], "lit": ["personal"]},
         "terms": {"show": "1-2", "focus": "2"},
-        "links": [{"from": "terms:2", "to": "flow:personal"}],
+        "links": [],
         "say": "On a personal repo, your own token pays instead, so the workflow reads it from a secret."
       },
       {

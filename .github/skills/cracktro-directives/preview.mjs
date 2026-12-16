@@ -111,6 +111,25 @@ function measure({ id, min }) {
       if (Math.max(dx, dy) < gap) issues.push(`nodes ${Math.max(dx, dy) < 0 ? "overlap" : `${Math.round(Math.max(dx, dy))}px apart`} (< ${gap}px): ${name(nodes[i].n)} / ${name(nodes[j].n)}`);
     }
   }
+  // A link wire that runs through code or trace text, or through a node it doesn't connect, hides what it points at.
+  const shown = e => { for (let p = e; p && p !== s.el; p = p.parentElement) { const c = getComputedStyle(p); if (c.display === "none" || c.visibility === "hidden" || +c.opacity === 0 || p.classList.contains("kn-off") || p.classList.contains("kn-hide") || p.classList.contains("kn-ghost")) return false; } return true; };
+  const texts = [...s.el.querySelectorAll(".kn-list:not(.kn-nodes) .kn-t")].filter(shown).flatMap(t => [...t.getClientRects()].map(r => ({ t, r })));
+  const boxes = [...s.el.querySelectorAll(".kn-node")].filter(shown).map(n => ({ n, r: n.getBoundingClientRect() }));
+  const inside = (p, r, pad) => p.x > r.left + pad && p.x < r.right - pad && p.y > r.top + pad && p.y < r.bottom - pad;
+  for (const wire of s.el.querySelectorAll(".kn-links .kn-e .kn-wire")) {
+    const len = wire.getTotalLength(), m = wire.getScreenCTM();
+    if (!len || !m) continue;
+    const at = t => new DOMPoint(wire.getPointAtLength(len * t).x, wire.getPointAtLength(len * t).y).matrixTransform(m);
+    const ends = [at(0), at(1)];
+    const key = wire.parentElement.dataset.link;
+    const hits = new Set();
+    for (let k = 0; k <= 40; k++) {
+      const p = at(0.08 + 0.84 * k / 40);
+      for (const { t, r } of texts) if (inside(p, r, 2)) hits.add(`text ${name(t.closest("li, div, span") || t)}`);
+      for (const { n, r } of boxes) if (!ends.some(e => inside(e, r, -6)) && inside(p, r, 2)) hits.add(`node ${name(n)}`);
+    }
+    for (const h of hits) issues.push(`link ${key} crosses ${h}`);
+  }
   return { smallest: smallest === Infinity ? null : smallest, issues: [...new Set(issues)] };
 }
 

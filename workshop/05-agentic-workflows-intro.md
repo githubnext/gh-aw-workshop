@@ -59,7 +59,7 @@ If both apply, [Skip to Install gh-aw](06-install-gh-aw.md).
       {
         "flow": {"show": ["trigger", "brief"], "lit": ["brief"]},
         "terms": {"show": "1-2", "focus": "2"},
-        "links": [{"from": "terms:2", "to": "flow:brief"}],
+        "links": [],
         "say": "You don't write steps. You write what you want, in plain English."
       },
       {
