@@ -46,6 +46,44 @@ git push
 
 </details>
 
+<!-- cracktro:scene {
+  "v": 1,
+  "id": "quiet-day-fallback",
+  "use": "kinetic.codeToExecution",
+  "kicker": "Empty data",
+  "title": {"$heading": true},
+  "notes": {
+    "summary": "A defensive brief tells the agent what to write when there is nothing to summarise, so a quiet day still ends with a safe output instead of a silent finish.",
+    "say": "Empty data is the most common failure mode, and three lines of brief fix it.",
+    "cue": "Ask learners what their workflow posts today when it finds no activity."
+  },
+  "sources": {
+    "brief": {"$fence": {"file": ".github/workflows/daily-status.md"}}
+  },
+  "args": {
+    "code": {"title": "daily-status.md", "src": {"$src": "brief"}},
+    "say": "A defensive brief tells the agent what to do when the data comes back empty.",
+    "stages": [
+      {"id": "read", "label": "Read activity"},
+      {"id": "fallback", "label": "Fall back"},
+      {"id": "output", "label": "Safe output"}
+    ],
+    "edges": [["read", "fallback"], ["fallback", "output"]],
+    "events": "Quiet-day run",
+    "sizes": [2, 1],
+    "steps": [
+      {"lines": {"$lines": {"in": "brief", "match": "^If there are no open"}}, "stage": "read",
+       "event": {"t": "", "kind": "info", "text": "0 open PRs, 0 open issues"},
+       "say": "On a quiet day, the agent finds nothing to summarise."},
+      {"lines": {"$lines": {"in": "brief", "match": "No activity"}}, "stage": "fallback",
+       "event": {"t": "", "kind": "agent", "text": "Writes No activity report"},
+       "say": "The brief tells it what to write instead of skipping the output step."},
+      {"lines": {"$lines": {"in": "brief", "match": "^Always call the safe output"}}, "stage": "output",
+       "event": {"t": "", "kind": "ok", "text": "Visible result recorded"},
+       "say": {"$para": {"nth": 2}}}
+    ]
+  }
+} -->
 ### Write a defensive task brief
 
 A defensive task brief tells the agent what to do when data is missing or sparse. Add an explicit fallback instruction in your task description:
@@ -57,6 +95,8 @@ Always call the safe output tool — even for empty results.
 ```
 
 This prevents the most common failure: the agent silently completes without writing any output.
+
+<!-- /cracktro:scene -->
 
 ### Set a timeout
 
