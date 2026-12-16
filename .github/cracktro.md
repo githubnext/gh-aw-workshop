@@ -62,13 +62,18 @@ course bands. The generator lives outside `deck/` because the lint rule `deck/on
 `deck/<id>.js` file to hold one static slide. Serve the repository root (or `dist/`, where the build copies
 `workshop/*.md` to `dist/workshop/`) so `../workshop/` resolves.
 
+Course slides adapt to how much a step has: two boxes (sections and checkpoint) sit under the lede, a single box
+sits beside a larger lede, and a step with neither centres a larger lede on its own. Each slide's `LIVE` footer
+links to that step on the live workshop site (`#<file>` on the page one level above the canonical deck URL in
+`cracktro/index.html`), so it opens the rendered step even from a local preview.
+
 ### Projector font floor
 
 Course slides and band headers keep every label at or above `--gw-min-text` (28px on the 1920×1080 stage), set in
 the `css` string in `cracktro/deck.js`, so they stay readable on a projector. Band header tile titles override the
 runtime's tile-fit shrink with `!important`, and bands with more than 8 tiles switch to a three-column list. To keep
 course slides inside the stage at that size, `cracktro/course.js` shows at most 4 items per box (72 characters
-each) and clips the lede to 180 characters.
+each) and clips the lede to 180 characters (320 on steps with fewer than two boxes).
 
 ## Docs system
 

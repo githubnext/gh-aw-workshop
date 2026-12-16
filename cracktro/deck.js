@@ -53,6 +53,8 @@
     .gw .ok { color: var(--ok); } .gw .bad { color: var(--bad); }
     .gw .meas { margin-top: auto; display: flex; gap: 18px; align-items: center; font: 500 21px/1.3 var(--mono); color: var(--muted); }
     .gw .meas b { color: var(--ok); font-weight: 600; letter-spacing: .1em; }
+    .gw .meas a { color: inherit; text-decoration: underline dotted 2px; text-underline-offset: 6px; }
+    .gw .meas a:hover { color: var(--ok); }
     .gw .meas .ill { color: var(--amber); }
     .gw [data-at] { opacity: 0; transform: translateY(18px); transition: opacity .45s, transform .45s; }
     .gw [data-at].on { opacity: 1; transform: none; }
@@ -71,6 +73,13 @@
     .gw-steplist li::before { content: "▸"; position: absolute; left: 0; color: var(--ok); }
     .gw-steplist li.more { color: var(--muted); font-style: italic; }
     .gw-steplist li.more::before { content: ""; }
+    .gw-solo, .gw-pair { justify-content: center; gap: 40px; }
+    .gw-solo .meas, .gw-pair .meas { position: absolute; left: 130px; right: 130px; bottom: 90px; }
+    .gw-solo h2 { font-size: 104px; }
+    .gw-solo .lede { max-width: 1400px; font-size: 44px; line-height: 1.35; padding-left: 36px; border-left: 6px solid var(--ok); }
+    .gw-pair .gw-steprow { align-items: center; gap: 64px; }
+    .gw-pair .lede { flex: 1.1; font-size: 40px; padding-left: 32px; border-left: 6px solid var(--ok); }
+    .gw-pair .gw-box { flex: 1; }
     .gw-course code { font: 500 max(.9em, var(--gw-min-text)) var(--mono); background: #6e768133; border-radius: 6px; padding: 1px 8px; }
     /* Projector floor for band headers (every "Part NN" slide): no label below --gw-min-text. The runtime's tile fit
        shrinks labels inline, so the floor is !important; dense bands get a list layout where the floor fits instead. */

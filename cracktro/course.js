@@ -11,6 +11,10 @@
   const list = (h, clip, items, max) => h("ul", { class: "gw-steplist" },
     items.slice(0, max).map(t => h("li", {}, inline(h, clip(t, 72)))),
     items.length > max ? h("li", { class: "more" }, `+${items.length - max} more`) : null);
+  // The footer links to the step on the live workshop site (one page, one #<file> section per step), resolved from the
+  // deck's canonical URL so a local preview links there too; without one it falls back to the Markdown it read.
+  const site = document.querySelector('link[rel="canonical"]')?.href;
+  const stepUrl = (file, base) => (site ? new URL(`../#${file.replace(/\.md$/, "")}`, site) : new URL(file, base)).href;
 
   const register = course => {
     const total = course.parts.reduce((n, p) => n + p.steps.length, 0);
@@ -46,18 +50,21 @@
               step.sections.length ? h("div", { class: "gw-box" }, h("h3", {}, "You work through"), list(h, clip, step.sections, 4)) : null,
               step.checkpoint.length ? h("div", { class: "gw-box" }, h("h3", {}, "Checkpoint"), list(h, clip, step.checkpoint, 4)) : null,
             ].filter(Boolean);
+            // Sparse steps get their own layout: no boxes centres a larger lede, one box sits beside the lede.
+            const shape = ["gw-solo", "gw-pair", ""][boxes.length];
+            const ledeEl = lede ? h("p", { class: "lede" }, inline(h, clip(lede, boxes.length === 2 ? 180 : 320))) : null;
             return {
               group,
               notes: notes(
                 `${part.label} (${part.title}), ${label}: ${step.title}.${step.tagline ? " " + step.tagline : ""}`,
                 lede ? clip(lede, 240) : "One step of the course, read live from its Markdown.",
                 `Step ${index} of ${total}; the checkpoint is what a learner has when the step is done.`),
-              el: h("section", { class: "slide gw gw-course" },
+              el: h("section", { class: `slide gw gw-course ${shape}`.trim() },
                 h("p", { class: "k" }, `${part.label} · ${label} · ${index}/${total}`),
                 h("h2", {}, step.title),
-                lede ? h("p", { class: "lede" }, inline(h, clip(lede, 180))) : null,
-                boxes.length ? h("div", { class: "gw-row gw-steprow" }, boxes) : null,
-                h("p", { class: "meas" }, h("b", {}, "LIVE"), h("span", {}, `read at load time from workshop/${step.file}`))),
+                boxes.length === 1 ? h("div", { class: "gw-row gw-steprow" }, ledeEl, boxes) : ledeEl,
+                boxes.length === 2 ? h("div", { class: "gw-row gw-steprow" }, boxes) : null,
+                h("p", { class: "meas" }, h("b", {}, "LIVE"), h("a", { href: stepUrl(step.file, course.url), target: "_blank", rel: "noopener" }, `read at load time from workshop/${step.file}`))),
             };
           },
         });
