@@ -103,6 +103,43 @@ What each field does:
 | `key:` | A unique name for this memory slot. Prefix it with your workflow name to avoid collisions if you have multiple workflows in the same repository. |
 | `ttl: 7d` | How long to keep cached data without a refresh. After 7 days of no runs the cache expires and the agent starts fresh. |
 
+<!-- cracktro:scene {
+  "v": 1,
+  "id": "memory-across-runs",
+  "use": "kinetic.codeToTrace",
+  "kicker": "Three runs, one memory",
+  "title": {"$heading": {"nth": 1}},
+  "notes": {
+    "summary": "The brief tells the agent to read its cache-memory slot, skip issue numbers it has already seen, and write the new ones back, so each run reports only what changed.",
+    "say": "Memory only works when the brief says when to read it and when to write it.",
+    "cue": "Open two run logs side by side and compare the cache-memory: loaded lines."
+  },
+  "sources": {
+    "brief": {"$fence": {"file": ".github/workflows/daily-status.md", "blanks": false}}
+  },
+  "args": {
+    "code": {"title": "Task brief", "src": {"$src": "brief"}},
+    "title": "Run logs",
+    "say": {"$quote": {"alert": "TIP"}},
+    "trace": [
+      {"lines": {"$lines": {"in": "brief", "match": "^Use your", "through": "^have already"}},
+       "t": "", "kind": "info", "text": "Run 1: cache-memory: loaded 0 items",
+       "say": "The first run opens the memory slot and finds it empty."},
+      {"lines": {"$lines": {"in": "brief", "match": "^1\\. Fetch", "through": "the new ones\\.$"}},
+       "t": "", "kind": "ok", "text": "Run 1: reports every open issue",
+       "say": "With nothing to filter out, every open issue counts as new."},
+      {"lines": {"$lines": {"in": "brief", "match": "^4\\. Add"}},
+       "t": "", "kind": "agent", "text": "Run 1: saves those issue numbers",
+       "say": "The brief asks the agent to write its memory, so the numbers survive the run."},
+      {"lines": {"$lines": {"in": "brief", "match": "^5\\. If there are no"}},
+       "t": "", "kind": "info", "text": "Run 2: loaded N items, posts nothing",
+       "say": "The second run loads those numbers, filters every issue out and stays quiet."},
+      {"lines": {"$lines": {"in": "brief", "match": "^2\\. Filter", "through": "the new ones\\.$"}},
+       "t": "", "kind": "ok", "text": "Run 3: reports only the new issue",
+       "say": "Open one new issue, and the third run reports just that one."}
+    ]
+  }
+} -->
 ### Update your task brief to use the memory
 
 Below the frontmatter, tell the agent how to use its memory. The agent reads and writes the memory slot by name:
@@ -155,6 +192,8 @@ git push
 
 > [!TIP]
 > Open the run log for the second run and look for a line where the agent reads its memory. The stored issue numbers it filters against appear there — that's your workflow remembering across runs.
+
+<!-- /cracktro:scene -->
 
 ## :white_check_mark: Checkpoint
 
