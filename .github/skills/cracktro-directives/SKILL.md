@@ -56,7 +56,7 @@ If you'd have to drop the main idea of the slide, keep the `slide.js` and report
    - A code block becomes a named source: `"sources": {"fm": {"$fence": {"file": ".github/workflows/daily-status.md"}}}`. Then point to it with `{"$src": "fm"}`.
    - Line numbers in `focus`/`mark`/`lines` become `{"$lines": {"in": "fm", "match": "^tools:", "through": "ttl:"}}`.
    - A table cell becomes `{"$table": {"row": "`key:`", "col": "Purpose"}}`.
-   - The section heading becomes `{"$heading": true}`; the first paragraph becomes `{"$para": true}`; a blockquote becomes `{"$quote": true}`; a list becomes `{"$list": {}}`; checkpoint items become `{"$checkpoint": true}`.
+   - The section heading becomes `{"$heading": true}`; the first paragraph becomes `{"$para": true}`; a blockquote becomes `{"$quote": true}`; a list becomes `{"$list": {}}`, and one of its items `{"$list": {"item": 2}}`; checkpoint items become `{"$checkpoint": true}`.
    - Keep strings that aren't on the page (kicker, step `say`, short node labels) as literals. Keep them short and in the workshop voice.
 5. **Map the rest.** Use this table, and drop anything that has no row:
 
@@ -87,7 +87,7 @@ If you'd have to drop the main idea of the slide, keep the `slide.js` and report
 Most workshop pages have no `cracktro/deck/<id>.js` slide. Design the scene from the page itself, then follow steps 4–8:
 
 1. Decide whether the page gains from a scene. A scene earns its place when it shows something the course slide can't: a flow between parts, code that changes, or lines mapped to what they do. A page that only links onward or repeats setup gets no directive; say why in your report. On a setup or checklist page, look past the checklist for the one idea behind it, often in a callout; for example, `01-prerequisites.md` checks Copilot access, and its tip explains that the engine is pluggable.
-2. Pick the page content that carries the idea: a fence for code presets, a table or list for steps, or the pitch paragraph and blockquote for a `kinetic.diagram`. A callout often makes the best closing `say`: `{"$quote": {"alert": "TIP"}}`.
+2. Pick the page content that carries the idea: a fence for code presets, a table or list for steps, or the pitch paragraph and blockquote for a `kinetic.diagram`. A callout often makes the best closing `say`: `{"$quote": {"alert": "TIP"}}`. A setup page that ends with a verify step, commands in one fence and the expected output in another, fits `kinetic.inputToOutput`: link each command line to the output lines it prints, and take each step's `say` from the matching "Confirm …" list item with `{"$list": {"nth": 2, "item": 1}}` (see `02a-setup-codespace.md`). Set `args.say` for the beat where the output types in, because the preset's own line ("Codespace terminal becomes What success looks like.") reads oddly for a terminal.
 3. Choose `use` from the table in step 2 by that content's shape. Write node labels and step `say` lines as short literals in the workshop voice, and reference page text wherever it reads well aloud. When the idea branches, such as one choice among alternatives, place the nodes on a grid with `at` instead of a single row.
 
 ## Constraints
@@ -97,6 +97,7 @@ Most workshop pages have no `cracktro/deck/<id>.js` slide. Design the scene from
 - **Leave room for edge labels.** At the projector floor an edge label needs about 17px per character, and a row of four nodes leaves about 100px between them. Label edges only when the nodes have room; otherwise let the arrows and step `say` lines carry the verbs.
 - **Keep node subtitles short.** A node is at most 460px wide, so a mono subtitle over about 24 characters wraps to a second line. Wrapping is fine for one node but crowds a row.
 - **Keep typed output short.** `inputToOutput` types its whole output panel.
+- **Expect wraps past about 46 characters.** In a two-panel preset each code panel fits about 46 mono characters per line at the projector floor; longer lines soft-wrap, often at a hyphen. That's fine for one line; slice the fence if many lines wrap.
 - **Regexes are plain JSON strings,** not `/.../`. Escape backslashes (`"\\d"`) and anchor them (`"^tools:"`) so each matches one line. When two fences or lines match, add `"nth"`; don't loosen the pattern.
 - **Use JSON, not JavaScript.** Write double quotes, with no comments or trailing commas. Inside a string, write `-->` as `--\u003e`.
 - **Don't edit page content to fit a directive.** If a reference can't reach the text, keep it as a literal. Workshop prose follows `.github/workflows/guidelines.md`, not the deck.

@@ -57,6 +57,17 @@ test("$quote reads blockquotes by alert type; $para skips image-only paragraphs"
   assert.match(errors(checkMarkdown(page(say({ alert: "TIP" }), body))).join(), /\$quote matches nothing/);
 });
 
+test("$list and $checkpoint pick one item; inputToOutput takes a say for its typing beat", () => {
+  const body = ["1. Run it.", "", "- [ ] `gh` works", "- [ ] You are logged in", "", "## Checkpoint", "", "- [ ] Done"].join("\n");
+  const said = (sel, ref = "$list") => checkMarkdown(page({ ...io, args: { ...io.args, steps: [], say: { [ref]: sel } } }, `${SECTION}\n\n${body}`), { kinetic: K });
+  assert.match(errors(said({ nth: 2, item: 3 })).join(), /\$list: item 3 is out of range \(the list at line \d+ has 2\)/);
+  assert.match(errors(said({ item: 2 }, "$checkpoint")).join(), /item 2 is out of range/);
+  if (K) {
+    assert.equal(said({ nth: 2, item: 2 }).directives[0].config.beats[1].say, "You are logged in");
+    assert.equal(said({ item: 1 }, "$checkpoint").directives[0].config.beats[1].say, "Done");
+  }
+});
+
 test("ignores directives inside fenced code", () => {
   const r = checkMarkdown(fence("markdown", `<!-- cracktro:scene {"v": 2} -->`));
   assert.equal(r.directives.length, 0);

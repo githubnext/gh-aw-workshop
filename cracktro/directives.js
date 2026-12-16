@@ -14,16 +14,19 @@
   const OPEN = /^\s*<!--\s*cracktro:([a-z][\w-]*)/;
   const CLOSE = /^\s*<!--\s*\/cracktro:([a-z][\w-]*)\s*-->\s*$/;
   const LIST = /^(\s*)([-*+]|\d+[.)])\s+(.*)$/;
+  // A list continues only while its marker keeps the same kind: the same bullet, or numbers with the same delimiter.
+  const marker = m => (/\d/.test(m[2]) ? m[2].slice(-1) : m[2]);
   const HEADING = /^(#{1,6})\s+(.*?)\s*#*\s*$/;
   const BREAK = /^(#{1,6})\s|^\s*\||^\s*[<>]/;
   const MAX_LINES = 18;
 
   const ENVELOPE = ["v", "id", "use", "place", "kicker", "title", "notes", "sources", "args"];
   const PLACES = ["under", "after", "replace"];
+  // `say: n` marks a preset whose args take a directive-only `say` for beat n (see build).
   const PRESETS = {
     codeToExecution: { need: ["code", "stages", "steps"], keys: ["label", "code", "stages", "edges", "events", "steps", "sizes"] },
     codeToArchitecture: { need: ["code", "nodes", "steps"], keys: ["label", "code", "nodes", "edges", "direction", "steps", "sizes"] },
-    inputToOutput: { need: ["input", "output"], keys: ["label", "input", "output", "via", "steps"] },
+    inputToOutput: { need: ["input", "output"], keys: ["label", "input", "output", "via", "say", "steps"], say: 1 },
     beforeToAfter: { need: ["before", "after"], keys: ["label", "title", "before", "after", "say", "compare"] },
     codeToExplanation: { need: ["code", "points"], keys: ["label", "code", "points", "sizes", "title"] },
     codeToTrace: { need: ["code", "trace"], keys: ["label", "code", "trace", "sizes", "title"] },
@@ -87,19 +90,20 @@
         continue;
       }
       if ((m = LIST.exec(t))) {
-        const indent = m[1].length, line = i + 1, items = [];
+        const indent = m[1].length, line = i + 1, items = [], kind = marker(m);
+        const same = mm => mm && mm[1].length === indent && marker(mm) === kind;
         while (i <= b) {
           if (blank(i)) {
             let k = i;
             while (k <= b && blank(k)) k++;
             const next = k <= b && !fenced(k) ? LIST.exec(lines[k]) : null;
-            if (k <= b && ((next && next[1].length === indent) || indentOf(k) > indent)) { i = k; continue; }
+            if (k <= b && (same(next) || indentOf(k) > indent)) { i = k; continue; }
             break;
           }
           if (fenced(i)) { if (indentOf(i) > indent) { i++; continue; } break; }
           const l = lines[i], mm = LIST.exec(l);
-          if (mm && mm[1].length === indent) { items.push(mm[3]); i++; continue; }
-          if (mm && mm[1].length < indent) break;
+          if (same(mm)) { items.push(mm[3]); i++; continue; }
+          if (mm && mm[1].length <= indent) break;
           if (!mm && indentOf(i) <= indent && BREAK.test(l)) break;
           if (!mm) items[items.length - 1] += " " + l.trim();
           i++;
@@ -173,6 +177,12 @@
     if (list.length === 1 || first) return list[0];
     return fail(ctx, path, `${what} matches ${list.length} (lines ${list.map(x => x.line).join(", ")}); add "nth"`);
   }
+  // A list's items, or with `item` (1-based) the text of that one item.
+  const item = (l, n, what, ctx, path) => {
+    if (n == null) return l.items;
+    if (!Number.isInteger(n) || n < 1 || n > l.items.length) return fail(ctx, path, `${what}: item ${n} is out of range (the list at line ${l.line} has ${l.items.length})`);
+    return l.items[n - 1];
+  };
   const regex = (src, ctx, path) => {
     try { return new RegExp(src); } catch (e) { return fail(ctx, path, `bad regex ${JSON.stringify(src)}: ${e.message}`); }
   };
@@ -229,15 +239,17 @@
       return row[c] ?? "";
     },
     $list(sel, ctx, path) {
-      if (!only(sel, ["nth"], ctx, path, "$list")) return null;
+      if (!only(sel, ["nth", "item"], ctx, path, "$list")) return null;
       const l = pick(ctx.scope.lists, sel.nth, "$list", ctx, path);
-      return l ? l.items : null;
+      return l ? item(l, sel.item, "$list", ctx, path) : null;
     },
-    $checkpoint(flag, ctx, path) {
+    $checkpoint(sel, ctx, path) {
+      const o = sel === true ? {} : sel;
+      if (!only(o, ["item"], ctx, path, "$checkpoint")) return null;
       const h = ctx.page.headings.find(x => /checkpoint/i.test(x.text));
       if (!h) return fail(ctx, path, "$checkpoint: the page has no Checkpoint heading");
       const l = ctx.page.lists.find(x => x.line > h.line);
-      return l ? l.items : fail(ctx, path, "$checkpoint: no list follows the Checkpoint heading");
+      return l ? item(l, o.item, "$checkpoint", ctx, path) : fail(ctx, path, "$checkpoint: no list follows the Checkpoint heading");
     },
     $heading(sel, ctx, path) {
       const o = sel === true ? {} : sel;
@@ -314,7 +326,13 @@
     const missing = p.need.filter(k => args[k] == null);
     if (missing.length) return fail(ctx, "args", `${use} needs ${missing.join(", ")}`);
     if (!K) return null;
-    try { return K.presets[name](args); } catch (e) { return fail(ctx, "args", `${use}: ${e.message}`); }
+    // A directive-only `say` replaces the line of the preset's beat at index `p.say`; kinetic never sees it.
+    const { say, ...rest } = args;
+    try {
+      const config = K.presets[name](p.say != null ? rest : args);
+      if (p.say != null && say != null && config.beats?.[p.say]) config.beats[p.say].say = say;
+      return config;
+    } catch (e) { return fail(ctx, "args", `${use}: ${e.message}`); }
   }
 
   const lineCount = src => (Array.isArray(src) ? src.length : String(src ?? "").replace(/\n$/, "").split("\n").length);

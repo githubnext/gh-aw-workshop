@@ -43,8 +43,8 @@ A reference is an object whose only key starts with `$`. References resolve in `
 | `{"$src": "name"}` | The text of a named source |
 | `{"$lines": {"in": "name", "match": regex, "through"?: regex, "nth"?}}` | A 1-based line range in that source, such as `"4"` or `"9-12"`, counted after `slice`. `match` must hit exactly one line unless `nth` is given; `through` extends to the first matching line at or after it. |
 | `{"$table": {"row": text, "col": text, "nth"?}}` | One cell: the row whose first column equals `row` and the column whose header equals `col`, both compared as plain text |
-| `{"$list": {"nth"?}}` | The items of one list as an array of strings, with task boxes (`[ ]`) removed |
-| `{"$checkpoint": true}` | The items of the list after the page's Checkpoint heading, wherever the directive sits |
+| `{"$list": {"nth"?, "item"?}}` | The items of one list as an array of strings, with task boxes (`[ ]`) removed. `item` (1-based) returns that one item as a string, for a step's `say`. A list ends where its marker changes kind (`-` to `*`, or `1.` to `-`), as in CommonMark, so a numbered list and the bullets after it are two lists. |
+| `{"$checkpoint": true}` or `{"$checkpoint": {"item"?}}` | The items of the list after the page's Checkpoint heading, wherever the directive sits; `item` picks one |
 | `{"$heading": true}` or `{"$heading": {"level"?, "nth"?}}` | Heading text; defaults to the first heading in scope |
 | `{"$para": true}` or `{"$para": {"nth"?}}` | Paragraph text; defaults to the first paragraph in scope. HTML lines, image-only paragraphs and blockquotes are skipped. |
 | `{"$quote": true}` or `{"$quote": {"alert"?, "nth"?}}` | Blockquote text; defaults to the first blockquote in scope. A GitHub alert's `[!TYPE]` marker is removed. `alert` keeps only alerts of that type (`"NOTE"`, `"TIP"`, any case), or only plain quotes when `false`. |
@@ -59,7 +59,7 @@ Regexes are JavaScript regular expressions written as JSON strings, without slas
 | `kinetic.diagram` | `{title?, nodes: [{id, label?, sub?, at?}], edges?: [[from, to, label?]], direction?: "row" or "column", steps?: [{node: id or [ids], say?}]}` | One diagram panel, `flow`. Each step reveals its nodes (they accumulate) and lights them. With no `steps`, it reveals one node per beat. `direction` defaults to `row` and lays nodes out in one line. For a branch or fan-out, give every node `at: [column, row]`, a grid cell counted from 0; fractions such as `0.5` centre a node between cells. Give every node an `at` or none. |
 | `kinetic.codeToExecution` | `{code, stages, steps, label?, edges?, events?, sizes?}` | `CracktroKinetic.presets.codeToExecution(args)` |
 | `kinetic.codeToArchitecture` | `{code, nodes, steps, label?, edges?, direction?, sizes?}` | `presets.codeToArchitecture(args)` |
-| `kinetic.inputToOutput` | `{input, output, label?, via?, steps?: [{from, to, label?, say?}]}` | `presets.inputToOutput(args)` |
+| `kinetic.inputToOutput` | `{input, output, label?, via?, say?, steps?: [{from, to, label?, say?}]}` | `presets.inputToOutput(args)`. Its second beat types the output and says "`input.title` becomes `output.title`.", which fits a prompt that writes a file. `say` replaces that line, for example when the input is commands and the output is what they print; the directive layer applies it, and kinetic never sees it. |
 | `kinetic.beforeToAfter` | `{before, after, label?, title?, say?, compare?}` | `presets.beforeToAfter(args)` |
 | `kinetic.codeToExplanation` | `{code, points: [{lines, text, say?}], label?, sizes?, title?}` | `presets.codeToExplanation(args)` |
 | `kinetic.codeToTrace` | `{code, trace: [{lines, t?, kind?, text, say?}], label?, sizes?, title?}` | `presets.codeToTrace(args)` |

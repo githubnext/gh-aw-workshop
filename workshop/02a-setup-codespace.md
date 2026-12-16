@@ -76,6 +76,36 @@ Type your command after the `$` prompt and press Enter. Output appears below; a 
 
 </details>
 
+<!-- cracktro:scene {
+  "v": 1,
+  "id": "codespace-ready-check",
+  "use": "kinetic.inputToOutput",
+  "kicker": "Two commands, two checks",
+  "title": {"$heading": true},
+  "notes": {
+    "summary": "Two gh commands confirm the Codespace has the GitHub CLI and is signed in to GitHub.",
+    "say": "When both lines match, your Codespace is ready for the rest of the workshop.",
+    "cue": "Type the commands, then step through what each line of output proves."
+  },
+  "sources": {
+    "cmds": {"$fence": {"lang": "bash"}},
+    "out": {"$fence": {"lang": "text"}}
+  },
+  "args": {
+    "input": {"title": "Codespace terminal", "src": {"$src": "cmds"}},
+    "output": {"title": "What success looks like", "src": {"$src": "out"}},
+    "via": "gh",
+    "say": "Each command prints a line you can check.",
+    "steps": [
+      {"from": {"$lines": {"in": "cmds", "match": "^gh --version"}},
+       "to": {"$lines": {"in": "out", "match": "^gh version"}},
+       "say": {"$list": {"nth": 2, "item": 1}}},
+      {"from": {"$lines": {"in": "cmds", "match": "^gh auth status"}},
+       "to": {"$lines": {"in": "out", "match": "^github\\.com", "through": "Logged in"}},
+       "say": {"$list": {"nth": 2, "item": 2}}}
+    ]
+  }
+} -->
 ### Verify your Codespace is ready
 
 The diagram below shows your Codespace connection to GitHub.
@@ -103,6 +133,8 @@ gh version 2.40.0 (2024-01-01)
 github.com
   ✓ Logged in to github.com as <your-username>
 ```
+
+<!-- /cracktro:scene -->
 
 ## :white_check_mark: Checkpoint
 
