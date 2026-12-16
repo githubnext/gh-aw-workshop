@@ -85,6 +85,17 @@ test("kinetic.diagram reveals nodes cumulatively and rejects unknown ids", () =>
   assert.match(errors(checkMarkdown(page(bad, ""))).join(), /"c" is not a node id/);
 });
 
+test("kinetic.diagram places nodes on a grid with at, all or none", () => {
+  const grid = { v: 1, id: "g", use: "kinetic.diagram", title: "Fan", args: { nodes: [{ id: "a", at: [0, 0.5] }, { id: "b", at: [1, 0] }, { id: "c", at: [1, 1] }], edges: [["a", "b"], ["a", "c"]] } };
+  const r = checkMarkdown(page(grid, ""), { kinetic: K });
+  assert.deepEqual(errors(r), []);
+  assert.deepEqual(r.directives[0].config.panels.flow.nodes.map(n => n.at), [[0, 0.5], [1, 0], [1, 1]]);
+  const some = { ...grid, args: { ...grid.args, nodes: [{ id: "a", at: [0, 0] }, { id: "b" }, { id: "c" }] } };
+  assert.match(errors(checkMarkdown(page(some, ""))).join(), /every node an at, or none/);
+  const bad = { ...grid, args: { ...grid.args, nodes: [{ id: "a", at: [0] }, { id: "b", at: [1, -1] }, { id: "c", at: [1, 1] }] } };
+  assert.equal(errors(checkMarkdown(page(bad, ""))).filter(m => /grid cell/.test(m)).length, 2);
+});
+
 test("rejects unregistered APIs and unknown preset arguments", () => {
   assert.match(errors(checkMarkdown(page({ ...io, use: "aw.box" }, SECTION))).join(), /"aw\.box" is not registered/);
   assert.match(errors(checkMarkdown(page({ ...io, args: { ...io.args, sizes: [1, 1] } }, SECTION))).join(), /unknown key sizes/);

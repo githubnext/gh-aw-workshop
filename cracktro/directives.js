@@ -279,7 +279,16 @@
     if (!only(a, ["title", "nodes", "edges", "direction", "steps"], ctx, "args", "kinetic.diagram")) return null;
     const nodes = Array.isArray(a.nodes) ? a.nodes : [];
     if (!nodes.length) return fail(ctx, "args.nodes", "add at least one node { id, label, sub }");
-    nodes.forEach((n, i) => only(n, ["id", "label", "sub"], ctx, `args.nodes[${i}]`, "a node") && typeof n.id !== "string" && fail(ctx, `args.nodes[${i}]`, "a node needs a string id"));
+    nodes.forEach((n, i) => {
+      if (!only(n, ["id", "label", "sub", "at"], ctx, `args.nodes[${i}]`, "a node")) return;
+      if (typeof n.id !== "string") fail(ctx, `args.nodes[${i}]`, "a node needs a string id");
+      const cell = n.at;
+      if (cell !== undefined && !(Array.isArray(cell) && cell.length === 2 && cell.every(c => typeof c === "number" && c >= 0)))
+        fail(ctx, `args.nodes[${i}].at`, "at is a grid cell [column, row] of two numbers, each 0 or more");
+    });
+    // Nodes without `at` fall back to their index along `direction`, which can land on a placed node.
+    const placed = nodes.filter(n => n && n.at !== undefined).length;
+    if (placed && placed < nodes.length) fail(ctx, "args.nodes", "give every node an at, or none (nodes without one fall back to their index and can overlap)");
     const ids = nodes.map(n => n.id), known = (id, p) => ids.includes(id) || fail(ctx, p, `"${id}" is not a node id (nodes: ${ids.join(", ")})`);
     (a.edges || []).forEach((e, i) => Array.isArray(e) ? (known(e[0], `args.edges[${i}]`), known(e[1], `args.edges[${i}]`)) : fail(ctx, `args.edges[${i}]`, "an edge is [from, to, label?]"));
     const steps = a.steps || ids.map(id => ({ node: id }));

@@ -30,7 +30,7 @@ This skill covers translating an existing slide (`slide.js`) into a directive. T
 Translate a slide only when every piece of it is either content from the host page or a literal string. Stop and keep the `slide.js` when the slide relies on:
 
 - Fleet data or computed values: `D`, `WF`, `SHORT`, `fmt`, counts, dates, `bar`, `meter`, `tile`, `wfCard`, `roster`.
-- Layout the registry can't express: coordinates, custom CSS, SVG drawing, `group`, legends or tours.
+- Layout the registry can't express: free-form coordinates (a node grid is fine, see `at`), custom CSS, SVG drawing, `group`, legends or tours.
 - Evidence drawn from files that aren't on the host page, such as `ev()` excerpts from `.github/workflows/*.md`. You can drop the evidence and keep the slide, but say so.
 
 If you'd have to drop the main idea of the slide, keep the `slide.js` and report why.
@@ -66,14 +66,15 @@ If you'd have to drop the main idea of the slide, keep the `slide.js` and report
    | `h("h2", {}, ...)` | `title`, usually `{"$heading": true}` |
    | `notes(summary, say, cue)` | `notes: {summary, say, cue}` |
    | `K.slide({id, kicker, title, scene, notes})` | the same keys, with `scene` in `args` |
-   | `aw.box`/`aw.agent`/`aw.pill`/`aw.maintainer` | `args.nodes[]`: `{id, label, sub}` |
+   | `aw.box`/`aw.agent`/`aw.pill`/`aw.maintainer` | `args.nodes[]`: `{id, label, sub, at?}` |
    | `aw.wire` between two nodes | `args.edges[]`: `[from, to, label?]` |
    | `steps(el, n)` with `gw-atN`/`data-at` | `args.steps[]` in reveal order |
    | Step caption text | the step's `say` |
    | `tooltip.text` | the node's `sub`, if short |
    | `ev()`/`markOf()` on page content | `$fence` plus `$lines` |
    | `K.code({src: "..."})` literal | a `sources` entry plus `$src` |
-   | Icons, coordinates, `meas`, legends, CSS, `group` | dropped |
+   | Nodes laid out in rows and columns | each node's `at: [column, row]` |
+   | Icons, pixel coordinates, `meas`, legends, CSS, `group` | dropped |
 
 6. **Place the comment.** Wrap the section it explains: put the opening comment on the line before the section's heading and `<!-- /cracktro:scene -->` before the next heading of the same level. References then resolve only inside that block. For a slide about the whole page, write the opening comment alone, after the H1 and tagline. On a page with no sections, such as an intro, wrap the paragraphs the scene reads instead, with a blank line on each side of both comments. Don't put it inside a list, table, fence or journey marker block. A directive block may wrap a journey block, but not the other way around.
 7. **Run the checker** from the repository root until it reports 0 errors: `node .github/skills/cracktro-directives/check.mjs --print workshop/<page>.md`. When the cracktro skill is installed, the checker finds `.agents/skills/cracktro/engine/kinetic.js` and also builds the scene through `CracktroKinetic.resolve`. Otherwise it checks syntax and references only, and prints a note. Pass `--kinetic <path>` to point at a specific copy. Read the `--print` output: check that each resolved `say` and `title` reads well, and that each `focus` covers the lines you meant.
@@ -85,15 +86,16 @@ If you'd have to drop the main idea of the slide, keep the `slide.js` and report
 
 Most workshop pages have no `cracktro/deck/<id>.js` slide. Design the scene from the page itself, then follow steps 4–8:
 
-1. Decide whether the page gains from a scene. A scene earns its place when it shows something the course slide can't: a flow between parts, code that changes, or lines mapped to what they do. A page that only links onward or repeats setup gets no directive; say why in your report.
-2. Pick the page content that carries the idea: a fence for code presets, a table or list for steps, or the pitch paragraph and blockquote for a `kinetic.diagram`.
-3. Choose `use` from the table in step 2 by that content's shape. Write node labels and step `say` lines as short literals in the workshop voice, and reference page text wherever it reads well aloud.
+1. Decide whether the page gains from a scene. A scene earns its place when it shows something the course slide can't: a flow between parts, code that changes, or lines mapped to what they do. A page that only links onward or repeats setup gets no directive; say why in your report. On a setup or checklist page, look past the checklist for the one idea behind it, often in a callout; for example, `01-prerequisites.md` checks Copilot access, and its tip explains that the engine is pluggable.
+2. Pick the page content that carries the idea: a fence for code presets, a table or list for steps, or the pitch paragraph and blockquote for a `kinetic.diagram`. A callout often makes the best closing `say`: `{"$quote": {"alert": "TIP"}}`.
+3. Choose `use` from the table in step 2 by that content's shape. Write node labels and step `say` lines as short literals in the workshop voice, and reference page text wherever it reads well aloud. When the idea branches, such as one choice among alternatives, place the nodes on a grid with `at` instead of a single row.
 
 ## Constraints
 
 - **One idea per step.** Use 3–6 steps. Each `say` should be a sentence you'd say out loud.
 - **At most 18 lines per code panel.** Slice long fences with `"slice": {"from": "...", "through": "..."}`.
 - **Leave room for edge labels.** At the projector floor an edge label needs about 17px per character, and a row of four nodes leaves about 100px between them. Label edges only when the nodes have room; otherwise let the arrows and step `say` lines carry the verbs.
+- **Keep node subtitles short.** A node is at most 460px wide, so a mono subtitle over about 24 characters wraps to a second line. Wrapping is fine for one node but crowds a row.
 - **Keep typed output short.** `inputToOutput` types its whole output panel.
 - **Regexes are plain JSON strings,** not `/.../`. Escape backslashes (`"\\d"`) and anchor them (`"^tools:"`) so each matches one line. When two fences or lines match, add `"nth"`; don't loosen the pattern.
 - **Use JSON, not JavaScript.** Write double quotes, with no comments or trailing commas. Inside a string, write `-->` as `--\u003e`.
