@@ -1,0 +1,77 @@
+// Tests for check.mjs. Run: node --test .github/skills/cracktro-directives/check.test.mjs
+// Set CRACKTRO_KINETIC=path/to/kinetic.js to also build presets through CracktroKinetic.
+import test from "node:test";
+import assert from "node:assert/strict";
+import { createRequire } from "node:module";
+import { checkMarkdown } from "./check.mjs";
+
+const K = process.env.CRACKTRO_KINETIC ? createRequire(import.meta.url)(process.env.CRACKTRO_KINETIC) : null;
+const fence = (info, body) => ["```" + info, body, "```"].join("\n");
+const page = (directive, body) => [`<!-- cracktro:scene ${JSON.stringify(directive)} -->`, body, "<!-- /cracktro:scene -->"].join("\n");
+const errors = r => r.problems.filter(p => p.level === "error").map(p => p.msg);
+
+const SECTION = [
+  "### Add a memory slot",
+  "",
+  fence("prompt", "add `cache-memory` with key `seen`\nand ttl `7d`"),
+  "",
+  fence("markdown .github/workflows/daily-status.md", "---\ntools:\n  cache-memory:\n    key: seen\n    ttl: 7d\n---"),
+  "",
+  "| Field | Purpose |",
+  "|-------|---------|",
+  "| `key:` | A unique name for this slot. |",
+].join("\n");
+
+const io = {
+  v: 1, id: "slot", use: "kinetic.inputToOutput", title: { $heading: true },
+  sources: { prompt: { $fence: { lang: "prompt" } }, fm: { $fence: { file: ".github/workflows/daily-status.md" } } },
+  args: {
+    input: { title: "prompt", src: { $src: "prompt" } },
+    output: { title: "daily-status.md", src: { $src: "fm" } },
+    steps: [{ from: { $lines: { in: "prompt", match: "key" } }, to: { $lines: { in: "fm", match: "cache-memory:", through: "ttl:" } }, say: { $table: { row: "`key:`", col: "Purpose" } } }],
+  },
+};
+
+test("resolves references against the enclosed Markdown", () => {
+  const r = checkMarkdown(page(io, SECTION), { kinetic: K });
+  assert.deepEqual(errors(r), []);
+  const [d] = r.directives;
+  assert.equal(d.title, "Add a memory slot");
+  if (K) {
+    const step = d.config.beats.at(-1);
+    assert.deepEqual([step.input.focus, step.output.focus, step.say], ["1", "3-5", "A unique name for this slot."]);
+  }
+});
+
+test("ignores directives inside fenced code", () => {
+  const r = checkMarkdown(fence("markdown", `<!-- cracktro:scene {"v": 2} -->`));
+  assert.equal(r.directives.length, 0);
+});
+
+test("asks for nth when a page-scoped reference is ambiguous", () => {
+  const twice = `${SECTION}\n\n${fence("prompt", "another prompt")}`;
+  const point = md => `<!-- cracktro:scene ${JSON.stringify(md)} -->\n${twice}`;
+  assert.match(errors(checkMarkdown(point(io))).join(), /sources\.prompt: .*matches 2 \(lines \d+, \d+\); add "nth"/);
+  const fixed = { ...io, sources: { ...io.sources, prompt: { $fence: { lang: "prompt", nth: 2 } } }, args: { ...io.args, steps: [] } };
+  assert.deepEqual(errors(checkMarkdown(point(fixed))), []);
+});
+
+test("explains invalid JSON, stray closes and duplicate ids", () => {
+  assert.match(errors(checkMarkdown(`<!-- cracktro:scene {"v": 1, "id": "a", "title": "x --> y"} -->`)).join(), /not valid JSON.*--\\u003e/);
+  const flow = { v: 1, id: "f", use: "kinetic.diagram", title: "Flow", args: { nodes: [{ id: "a" }] } };
+  const md = [page(flow, ""), "<!-- /cracktro:scene -->", page(flow, "")].join("\n");
+  assert.deepEqual(errors(checkMarkdown(md)).map(m => m.split(";")[0].split(" is ")[0]), ["<!-- /cracktro:scene --> closes nothing", 'id "f"']);
+});
+
+test("kinetic.diagram reveals nodes cumulatively and rejects unknown ids", () => {
+  const flow = { v: 1, id: "f", use: "kinetic.diagram", title: "Flow", args: { nodes: [{ id: "a" }, { id: "b" }], edges: [["a", "b"]] } };
+  const r = checkMarkdown(page(flow, ""), { kinetic: K });
+  assert.deepEqual(r.directives[0].config.beats.map(b => b.flow), [{ show: ["a"], lit: ["a"] }, { show: ["a", "b"], lit: ["b"] }]);
+  const bad = { ...flow, args: { ...flow.args, steps: [{ node: "c" }] } };
+  assert.match(errors(checkMarkdown(page(bad, ""))).join(), /"c" is not a node id/);
+});
+
+test("rejects unregistered APIs and unknown preset arguments", () => {
+  assert.match(errors(checkMarkdown(page({ ...io, use: "aw.box" }, SECTION))).join(), /"aw\.box" is not registered/);
+  assert.match(errors(checkMarkdown(page({ ...io, args: { ...io.args, sizes: [1, 1] } }, SECTION))).join(), /unknown key sizes/);
+});

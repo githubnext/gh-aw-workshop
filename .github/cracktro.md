@@ -67,6 +67,10 @@ sits beside a larger lede, and a step with neither centres a larger lede on its 
 links to that step on the live workshop site (`#<file>` on the page one level above the canonical deck URL in
 `cracktro/index.html`), so it opens the rendered step even from a local preview.
 
+Workshop pages can also carry `<!-- cracktro:scene {json} -->` directives that describe a kinetic scene built from the
+Markdown they wrap. The `cracktro-directives` skill (`.github/skills/cracktro-directives/`) documents the format and
+ships a checker. The deck doesn't render these directives yet, so keep the matching `deck/<id>.js` modules.
+
 ### Projector font floor
 
 Course slides and band headers keep every label at or above `--gw-min-text` (28px on the 1920×1080 stage), set in
