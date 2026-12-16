@@ -17,6 +17,75 @@
 
 > _Review what your agent would create before you let it create anything._
 
+<!-- cracktro:scene {
+  "v": 1,
+  "id": "staged-preview-route",
+  "use": "kinetic.scene",
+  "kicker": "Staged mode",
+  "title": {"$heading": {"level": 1}},
+  "notes": {
+    "summary": {"$para": {"nth": 2}},
+    "say": "Staging changes where a write lands, not what the agent does.",
+    "cue": {"$quote": {"alert": "NOTE"}}
+  },
+  "sources": {
+    "global": {"$fence": {"file": ".github/workflows/daily-status.md", "nth": 1}},
+    "pertype": {"$fence": {"file": ".github/workflows/daily-status.md", "nth": 2}},
+    "promote": {"$fence": {"lang": "bash", "nth": 2}}
+  },
+  "args": {
+    "layout": {"cols": ["code", "flow"], "sizes": [2, 3]},
+    "panels": {
+      "code": {"kind": "code", "title": "daily-status.md", "src": {"$src": "global"}},
+      "flow": {
+        "kind": "diagram",
+        "title": "Each write",
+        "nodes": [
+          {"id": "agent", "label": "Agent", "sub": "full analysis", "at": [0, 0.5]},
+          {"id": "outputs", "label": "Safe outputs", "at": [1, 0.5]},
+          {"id": "preview", "label": "🎭 Preview", "sub": "step summary", "at": [2, 0]},
+          {"id": "github", "label": "GitHub", "sub": "real writes", "at": [2, 1]}
+        ],
+        "edges": [["agent", "outputs"], ["outputs", "preview"], ["outputs", "github"]],
+        "show": []
+      }
+    },
+    "beats": [
+      {
+        "code": {"focus": {"$lines": {"in": "global", "match": "^  staged: true"}}},
+        "flow": {"show": ["agent", "outputs"], "lit": ["outputs"]},
+        "say": "Add staged: true under safe-outputs:, and every built-in output in the workflow becomes a preview."
+      },
+      {
+        "code": {"focus": {"$lines": {"in": "global", "match": "^  create-issue:", "through": "labels:"}}},
+        "flow": {"show": ["agent", "outputs", "preview"], "lit": ["preview"]},
+        "transfer": [{"from": "flow:outputs", "to": "flow:preview", "text": "issue"}],
+        "say": {"$para": {"nth": 5}}
+      },
+      {
+        "code": {"src": {"$src": "pertype"}, "focus": {"$lines": {"in": "pertype", "match": "^  create-issue:", "through": "^  add-comment:"}}},
+        "flow": {"show": ["agent", "outputs", "preview", "github"], "lit": ["preview", "github"]},
+        "transfer": [
+          {"from": "flow:outputs", "to": "flow:preview", "text": "issue"},
+          {"from": "flow:outputs", "to": "flow:github", "text": "comment"}
+        ],
+        "say": "Stage only the risky type: the issue goes to the preview, and the comment still posts."
+      },
+      {
+        "code": {"focus": {"$lines": {"in": "pertype", "match": "^    staged: true"}}},
+        "flow": {"lit": ["preview"]},
+        "say": {"$para": {"nth": 7}}
+      },
+      {
+        "code": {"title": "Terminal", "src": {"$src": "promote"}, "focus": {"$lines": {"in": "promote", "match": "^gh aw compile"}}},
+        "flow": {"lit": ["github"]},
+        "transfer": [{"from": "flow:outputs", "to": "flow:github", "text": "issue"}],
+        "say": "When the previews look right, remove staged: true, recompile and commit, and the same output opens real issues."
+      }
+    ]
+  }
+} -->
+
 ## :dart: What You'll Do
 
 You'll turn on [staged mode](https://github.github.com/gh-aw/reference/staged-mode/) for one of your workflows, run it, read the 🎭 preview in the Actions run summary, and then promote the output to real writes. When you finish, you'll have a safe way to trial any new or changed write operation.
