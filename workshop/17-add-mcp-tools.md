@@ -101,6 +101,43 @@ Open your daily-status workflow file (`.github/workflows/daily-status.md`) and f
 >
 > </details>
 
+<!-- cracktro:scene {
+  "v": 1,
+  "id": "mcp-tool-calls",
+  "use": "kinetic.codeToTrace",
+  "kicker": "Tool calls between thoughts",
+  "title": {"$heading": {"nth": 3}},
+  "notes": {
+    "summary": "With a tools: block, the agent calls GitHub tools through MCP to fetch live data, reasons over the results, and posts its summary.",
+    "say": "The brief names the data. The agent picks the tool calls that fetch it.",
+    "cue": "Open a run log and point at the first tool call, then at the reasoning that follows it."
+  },
+  "sources": {
+    "brief": {"$fence": {"nth": 1}}
+  },
+  "args": {
+    "code": {"title": "Task brief", "src": {"$src": "brief"}},
+    "title": "Run log",
+    "say": {"$para": {"nth": 2}},
+    "trace": [
+      {"lines": {"$lines": {"in": "brief", "match": "^You have access"}},
+       "t": "", "kind": "info", "text": "GitHub MCP server starts (gh-proxy)",
+       "say": "The tools: block starts the GitHub MCP server before the agent wakes."},
+      {"lines": {"$lines": {"in": "brief", "match": "^1\\. Fetch"}},
+       "t": "", "kind": "tool", "text": "list_commits: last 5 commits",
+       "say": "The agent calls a GitHub tool and gets real commits back."},
+      {"lines": {"$lines": {"in": "brief", "match": "^2\\. List"}},
+       "t": "", "kind": "tool", "text": "list_issues: open, label bug",
+       "say": "A second call fetches the open bugs. You didn't script either one."},
+      {"lines": {"$lines": {"in": "brief", "match": "^3\\. Write"}},
+       "t": "", "kind": "agent", "text": "Combines both into a summary",
+       "say": "Between tool calls, the agent reasons over what came back."},
+      {"lines": {"$lines": {"in": "brief", "match": "^Post the summary"}},
+       "t": "", "kind": "ok", "text": "Posts the Daily Status issue",
+       "say": "The output reflects live data, not just static text."}
+    ]
+  }
+} -->
 ### Reference the tools in your task brief
 
 Below the frontmatter, update the task brief to tell the agent it can use the MCP tools:
@@ -128,6 +165,8 @@ git push
 ### Watch the agent reason
 
 Open the run log in **Actions**. You'll see the agent interleaving tool calls with its reasoning — it fetches data, processes it, then produces the summary. That's the agentic loop in action.
+
+<!-- /cracktro:scene -->
 
 ## :white_check_mark: Checkpoint
 
