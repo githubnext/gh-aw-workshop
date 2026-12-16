@@ -11,6 +11,79 @@ Before skipping, confirm you already know both of these:
 
 If both apply, [Skip to Install gh-aw](06-install-gh-aw.md).
 
+<!-- cracktro:scene {
+  "v": 1,
+  "id": "aw-three-terms",
+  "use": "kinetic.scene",
+  "kicker": "Agentic workflows",
+  "title": {"$heading": {"nth": 2}},
+  "notes": {
+    "summary": {"$para": {"nth": 2}},
+    "say": "Three words carry the whole course: trigger, task brief and safe outputs.",
+    "cue": "Step through the run left to right; each term lights up as the run reaches it."
+  },
+  "args": {
+    "layout": {"cols": [{"stack": ["flow", "terms"], "sizes": [3, 2]}]},
+    "panels": {
+      "flow": {
+        "kind": "diagram",
+        "title": "One run",
+        "nodes": [
+          {"id": "trigger", "label": "Trigger", "sub": "schedule or event"},
+          {"id": "brief", "label": "Task brief", "sub": "plain English"},
+          {"id": "agent", "label": "AI agent", "sub": "in a sandbox"},
+          {"id": "out", "label": "Safe outputs", "sub": "back to GitHub"}
+        ],
+        "edges": [["trigger", "brief"], ["brief", "agent"], ["agent", "out"]],
+        "direction": "row",
+        "show": []
+      },
+      "terms": {
+        "kind": "text",
+        "title": "What it means",
+        "items": [
+          {"$table": {"row": "Trigger", "col": "What it means"}},
+          {"$table": {"row": "Task brief", "col": "What it means"}},
+          {"$table": {"row": "Safe outputs", "col": "What it means"}}
+        ],
+        "show": "none"
+      }
+    },
+    "beats": [
+      {
+        "flow": {"show": ["trigger"], "lit": ["trigger"]},
+        "terms": {"show": "1", "focus": "1"},
+        "links": [{"from": "terms:1", "to": "flow:trigger"}],
+        "say": "Something has to start the run: a schedule, or an event in your repo."
+      },
+      {
+        "flow": {"show": ["trigger", "brief"], "lit": ["brief"]},
+        "terms": {"show": "1-2", "focus": "2"},
+        "links": [{"from": "terms:2", "to": "flow:brief"}],
+        "say": "You don't write steps. You write what you want, in plain English."
+      },
+      {
+        "flow": {"show": ["trigger", "brief", "agent"], "lit": ["agent"]},
+        "terms": {"focus": null},
+        "links": [],
+        "say": "The agent follows your brief: it reads the repo and calls tools, inside a sandbox."
+      },
+      {
+        "flow": {"show": ["trigger", "brief", "agent", "out"], "lit": ["out"]},
+        "terms": {"show": "1-3", "focus": "3"},
+        "links": [{"from": "terms:3", "to": "flow:out"}],
+        "say": "It can only write back to GitHub through the safe outputs you declare."
+      },
+      {
+        "flow": {"lit": ["trigger", "brief", "agent", "out"]},
+        "terms": {"focus": null},
+        "links": [],
+        "say": {"$para": {"nth": 1}}
+      }
+    ]
+  }
+} -->
+
 ## :clipboard: Before You Start
 
 - You've read [What Are GitHub Actions?](04-github-actions-intro.md)
@@ -36,6 +109,8 @@ The diagram below shows how each term plays a role when the workflow runs.
 </picture>
 
 For a full glossary, see [Side Quest: Agentic Workflows Deep Dive](side-quest-05-02-aw-deep-dive.md).
+
+<!-- /cracktro:scene -->
 
 ## The two-file structure
 

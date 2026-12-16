@@ -55,7 +55,7 @@ Regexes are JavaScript regular expressions written as JSON strings, without slas
 
 | `use` | `args` | Builds |
 |---|---|---|
-| `kinetic.scene` | A kinetic scene config: `{layout?, panels: {id: {kind, ...}}, beats}` | The scene as given |
+| `kinetic.scene` | A kinetic scene config: `{layout?, panels: {id: {kind, ...}}, beats}` | The scene as given. Panel kinds are `code`, `text`, `trace` and `diagram`. A beat may set `layout`, `links`, `note`, `transfer`, `say` and per-panel changes (`show`, `focus`, `mark`, `lit` on diagrams). Anchors are `panel`, `panel:3`, `panel:2-4`, `panel:/regex/`, or `panel:node` for a diagram node. A `layout` column of `{"stack": ["flow", "terms"], "sizes": [3, 2]}` stacks a diagram over a text panel. |
 | `kinetic.diagram` | `{title?, nodes: [{id, label?, sub?, at?}], edges?: [[from, to, label?]], direction?: "row" or "column", steps?: [{node: id or [ids], say?}]}` | One diagram panel, `flow`. Each step reveals its nodes (they accumulate) and lights them. With no `steps`, it reveals one node per beat. `direction` defaults to `row` and lays nodes out in one line. For a branch or fan-out, give every node `at: [column, row]`, a grid cell counted from 0; fractions such as `0.5` centre a node between cells. Give every node an `at` or none. |
 | `kinetic.codeToExecution` | `{code, stages, steps, label?, edges?, events?, sizes?}` | `CracktroKinetic.presets.codeToExecution(args)` |
 | `kinetic.codeToArchitecture` | `{code, nodes, steps, label?, edges?, direction?, sizes?}` | `presets.codeToArchitecture(args)` |
