@@ -69,6 +69,12 @@ test("emphasis that wraps a code span unwraps; code keeps its own asterisks and 
   assert.equal(d.title, "Use the /agentic-workflows skill or gh aw itself, not **bold** or my_var_name.");
 });
 
+test("double-backtick code spans keep their inner backticks and drop one padding space", () => {
+  const body = "Add a ``## skill: `name` `` heading, or ``a`b``.";
+  const d = checkMarkdown(page({ v: 1, id: "c", use: "kinetic.diagram", title: { $para: true }, args: { nodes: [{ id: "a" }], steps: [{ node: "a" }] } }, body)).directives[0];
+  assert.equal(d.title, "Add a ## skill: `name` heading, or a`b.");
+});
+
 test("$list and $checkpoint pick one item; inputToOutput takes a say for its typing beat", () => {
   const body = ["1. Run it.", "", "- [ ] `gh` works", "- [ ] You are logged in", "", "## Checkpoint", "", "- [ ] Done"].join("\n");
   const said = (sel, ref = "$list") => checkMarkdown(page({ ...io, args: { ...io.args, steps: [], say: { [ref]: sel } } }, `${SECTION}\n\n${body}`), { kinetic: K });

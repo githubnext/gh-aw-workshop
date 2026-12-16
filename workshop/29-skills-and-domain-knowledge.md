@@ -136,7 +136,7 @@ Once a skill exists, decide how your workflow prompt should point to it. There a
 
 - **Hint** — let the agent discover and self-select relevant `SKILL.md` files at runtime. Best for broad or growing skill sets when you have a generous context budget.
 - **Fusion** — reference only the exact skill fragment the agent needs with a `<!-- gh-skill-fusion: path#anchor -->` comment. Best when the task is narrow and well-defined and you want to keep the prompt compact.
-- **Inline** — embed the skill fragment directly in the workflow file under a `## skill: \`name\`` heading. Best when the skill is small and specific to a single workflow.
+- **Inline** — embed the skill fragment directly in the workflow file under a ``## skill: `name` `` heading. Best when the skill is small and specific to a single workflow.
 
 <picture>
    <source media="(prefers-color-scheme: dark)" srcset="images/29-skill-injection-strategies-dark.svg">

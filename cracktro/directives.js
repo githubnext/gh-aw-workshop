@@ -44,7 +44,7 @@
     const codes = [];
     const x = String(s ?? "")
       .replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1")
-      .replace(/`([^`]*)`/g, (m, c) => `\0${codes.push(c) - 1}\0`)
+      .replace(/(?<!`)(`+)(?!`)(.*?[^`])\1(?!`)/g, (m, f, c) => `\0${codes.push(/^ .*[^ ].* $/.test(c) ? c.slice(1, -1) : c) - 1}\0`)
       .replace(/<[^>]+>/g, "")
       .replace(/(?<![\w:]):([a-z0-9_+-]+):(?![\w:])\s?/g, (m, k) => (heading || !EMOJI[k] ? "" : EMOJI[k] + m.slice(k.length + 2)))
       .replace(/\*\*([^*]+)\*\*/g, "$1").replace(/__([^_]+)__/g, "$1")
