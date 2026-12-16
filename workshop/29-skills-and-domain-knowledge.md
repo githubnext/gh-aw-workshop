@@ -95,6 +95,41 @@ If any of these are missing, note which ones in your response.
 
 </details>
 
+<!-- cracktro:scene {
+  "v": 1,
+  "id": "skill-injection-paths",
+  "use": "kinetic.diagram",
+  "kicker": "Skills",
+  "title": {"$heading": true},
+  "notes": {
+    "summary": "One SKILL.md reaches the agent's prompt in one of three ways: hint, fusion or inline.",
+    "say": "Write the convention once, then pick how much of it each workflow pulls into its prompt.",
+    "cue": "Start at the skill, step down the three strategies, then light the prompt and the agent."
+  },
+  "args": {
+    "nodes": [
+      {"id": "skill", "label": "SKILL.md", "sub": ".github/skills/", "at": [0, 1]},
+      {"id": "hint", "label": "Hint", "sub": "agent self-selects", "at": [1, 0]},
+      {"id": "fusion", "label": "Fusion", "sub": "one fragment", "at": [1, 1]},
+      {"id": "inline", "label": "Inline", "sub": "## skill: block", "at": [1, 2]},
+      {"id": "prompt", "label": "Workflow prompt", "sub": "what the agent reads", "at": [2, 1]},
+      {"id": "agent", "label": "Agent", "sub": "applies the rule", "at": [3, 1]}
+    ],
+    "edges": [
+      ["skill", "hint"], ["skill", "fusion"], ["skill", "inline"],
+      ["hint", "prompt"], ["fusion", "prompt"], ["inline", "prompt"],
+      ["prompt", "agent"]
+    ],
+    "steps": [
+      {"node": "skill", "say": "You write the convention once, in a SKILL.md, and any workflow that needs it can reuse it."},
+      {"node": "hint", "say": {"$list": {"item": 1}}},
+      {"node": "fusion", "say": {"$list": {"item": 2}}},
+      {"node": "inline", "say": "Inline — embed the fragment directly in the workflow file under a ## skill: heading. Best when the skill is small and used by one workflow."},
+      {"node": ["prompt", "agent"], "say": "Whichever path you pick, the convention lands in the prompt, so the agent applies it without you repeating it in every brief."}
+    ]
+  }
+} -->
+
 ### Choose a strategy: hint or fusion
 
 Once a skill exists, decide how your workflow prompt should point to it. There are three strategies:
@@ -110,6 +145,8 @@ Once a skill exists, decide how your workflow prompt should point to it. There a
 </picture>
 
 > :bulb: **Optional Side Quest:** For the full decision table, code examples for each strategy, and a hands-on practice exercise, see [Skill Injection Strategies — Hint, Fusion, and Inline](side-quest-29-01-skill-injection-strategies.md).
+
+<!-- /cracktro:scene -->
 
 ### Wire the skill into a workflow and validate
 
