@@ -68,14 +68,18 @@ test("$list and $checkpoint pick one item; inputToOutput takes a say for its typ
   }
 });
 
-test("codeToTrace and codeToExplanation take a say for their code-only first beat", { skip: !K && "needs CRACKTRO_KINETIC" }, () => {
+test("code-first presets take a say for their code-only first beat", { skip: !K && "needs CRACKTRO_KINETIC" }, () => {
   const lines = { $lines: { in: "p", match: "^add" } };
   const base = { v: 1, title: "T", sources: { p: { $fence: { lang: "prompt" } } } };
   const trace = { ...base, id: "t", use: "kinetic.codeToTrace", args: { code: { $src: "p" }, say: { $table: { row: "`key:`", col: "Purpose" } }, trace: [{ lines, text: "x", say: "first" }] } };
   const why = { ...base, id: "w", use: "kinetic.codeToExplanation", args: { code: { $src: "p" }, say: "Read it.", points: [{ lines, text: "x" }] } };
+  const run = { ...base, id: "r", use: "kinetic.codeToExecution", args: { code: { $src: "p" }, say: "Run it.", stages: [{ id: "a", label: "A" }], steps: [{ lines, stage: "a", event: "done", say: "A runs." }] } };
+  const arch = { ...base, id: "a", use: "kinetic.codeToArchitecture", args: { code: { $src: "p" }, say: "Build it.", nodes: [{ id: "a", label: "A" }], steps: [{ lines, node: "a" }] } };
   const beats = d => checkMarkdown(page(d, SECTION), { kinetic: K }).directives[0].config.beats.map(b => b.say);
   assert.deepEqual(beats(trace), ["A unique name for this slot.", "first"]);
   assert.equal(beats(why)[0], "Read it.");
+  assert.deepEqual(beats(run), ["Run it.", "A runs."]);
+  assert.equal(beats(arch)[0], "Build it.");
 });
 
 test("ignores directives inside fenced code", () => {

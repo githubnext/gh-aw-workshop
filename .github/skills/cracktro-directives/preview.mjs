@@ -95,6 +95,7 @@ function measure({ id, min }) {
   }
   for (const el of s.el.querySelectorAll("*")) {
     const cs = getComputedStyle(el);
+    if (cs.visibility === "hidden" || !el.getClientRects().length) continue;
     if (!/hidden|clip|auto|scroll/.test(cs.overflowX + cs.overflowY) || !el.textContent.trim()) continue;
     if (el.scrollWidth > el.clientWidth + 2 || el.scrollHeight > el.clientHeight + 2) issues.push(`clipped (${el.scrollWidth}x${el.scrollHeight} in ${el.clientWidth}x${el.clientHeight}): ${name(el)}`);
   }

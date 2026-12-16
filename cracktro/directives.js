@@ -24,8 +24,8 @@
   const PLACES = ["under", "after", "replace"];
   // `say: n` marks a preset whose args take a directive-only `say` for beat n (see build).
   const PRESETS = {
-    codeToExecution: { need: ["code", "stages", "steps"], keys: ["label", "code", "stages", "edges", "events", "steps", "sizes"] },
-    codeToArchitecture: { need: ["code", "nodes", "steps"], keys: ["label", "code", "nodes", "edges", "direction", "steps", "sizes"] },
+    codeToExecution: { need: ["code", "stages", "steps"], keys: ["label", "code", "stages", "edges", "events", "steps", "sizes", "say"], say: 0 },
+    codeToArchitecture: { need: ["code", "nodes", "steps"], keys: ["label", "code", "nodes", "edges", "direction", "steps", "sizes", "say"], say: 0 },
     inputToOutput: { need: ["input", "output"], keys: ["label", "input", "output", "via", "say", "steps"], say: 1 },
     beforeToAfter: { need: ["before", "after"], keys: ["label", "title", "before", "after", "say", "compare"] },
     codeToExplanation: { need: ["code", "points"], keys: ["label", "code", "points", "sizes", "title", "say"], say: 0 },

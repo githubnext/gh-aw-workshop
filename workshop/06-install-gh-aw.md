@@ -58,6 +58,43 @@ This verifies your GitHub CLI authentication using the same setup checks `gh-aw`
 
 Expected result: a success message confirming GitHub CLI authentication. If it fails, use [Side Quest: Install gh-aw Troubleshooting](side-quest-06-01-install-troubleshooting.md), then rerun `gh aw doctor`.
 
+<!-- cracktro:scene {
+  "v": 1,
+  "id": "init-skills-run",
+  "use": "kinetic.codeToExecution",
+  "kicker": "Ready to author",
+  "title": {"$heading": true},
+  "notes": {
+    "summary": "gh aw init writes the skill, agent and MCP files that Copilot uses to author workflows; committing and pushing puts them in the repository.",
+    "say": "This is the last setup step before learners write their first workflow.",
+    "cue": "Ask learners to run git status after gh aw init and name one new file."
+  },
+  "sources": {
+    "init": {"$fence": {"lang": "bash"}}
+  },
+  "args": {
+    "code": {"title": "terminal", "src": {"$src": "init"}},
+    "say": {"$para": true},
+    "stages": [
+      {"id": "init", "label": "Generate"},
+      {"id": "commit", "label": "Commit"},
+      {"id": "push", "label": "Push"}
+    ],
+    "edges": [["init", "commit"], ["commit", "push"]],
+    "events": "What changes",
+    "steps": [
+      {"lines": {"$lines": {"in": "init", "match": "^gh aw init"}}, "stage": "init",
+       "event": {"t": "", "kind": "tool", "text": "Skills, agent, mcp.json added"},
+       "say": "gh aw init writes the files Copilot reads when it authors a workflow."},
+      {"lines": {"$lines": {"in": "init", "match": "^git add", "through": "^git commit"}}, "stage": "commit",
+       "event": {"t": "", "kind": "info", "text": "New files committed"},
+       "say": "Stage and commit them like any other change."},
+      {"lines": {"$lines": {"in": "init", "match": "^git push"}}, "stage": "push",
+       "event": {"t": "", "kind": "ok", "text": "Skills live in your repository"},
+       "say": "Push, and the skills are in your repository before your first workflow."}
+    ]
+  }
+} -->
 ## Initialize [agentic workflow](https://github.github.com/gh-aw/introduction/overview/) skills
 
 Before you author your first workflow, initialize and push the generated [skill files](https://github.github.com/gh-aw/reference/glossary/#skill-files):
@@ -74,6 +111,8 @@ This creates several files needed for agentic workflow authoring:
 `.github/skills/agentic-workflow-designer/SKILL.md`,
 `.github/agents/agentic-workflows.md`, `.github/mcp.json`,
 `.github/workflows/copilot-setup-steps.yml`, and `.vscode/settings.json`.
+
+<!-- /cracktro:scene -->
 
 ## :running_man: Try It
 
