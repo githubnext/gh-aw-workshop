@@ -16,6 +16,51 @@
   const site = document.querySelector('link[rel="canonical"]')?.href;
   const stepUrl = (file, base) => (site ? new URL(`../#${file.replace(/\.md$/, "")}`, site) : new URL(file, base)).href;
 
+  // A scene slide from a <!-- cracktro:scene --> directive in the step (content.js resolved it with GhawDirectives):
+  // the kinetic scene mounted under a course-style heading. `place` sets `opts`: { under } hangs it in the host's
+  // column, { key } heads that column when it replaces the host. Returns its id, or null when it cannot register.
+  // Workshop fences often hold one-line prose prompts, so scene code lines soft-wrap instead of clipping.
+  const sceneCss = `.gw-scene { padding-bottom: 72px; gap: 22px; }
+    .gw-scene h2 { font-size: 60px; }
+    .gw-scene .gw-stage { position: relative; flex: 1; min-height: 0; }
+    .gw-scene .kn-code .kn-l { white-space: pre-wrap; overflow-wrap: anywhere; }
+    .gw-scene .kn-code .kn-t { display: inline; }
+    .gw-scene .meas { margin-top: 0; }`;
+  const sceneSlide = (scene, { group, part, step, index, total, url }, opts) => {
+    try {
+      window.CracktroDeck.slide({
+        id: scene.id,
+        css: sceneCss,
+        build: ({ h, notes }) => {
+          const label = /^[A-Z]/.test(step.n) ? step.n : `Step ${step.n}`;
+          const sc = window.CracktroKinetic.scene({ label: scene.title, ...scene.config });
+          const stage = h("div", { class: "gw-stage" });
+          sc.mount(stage);
+          const n = scene.notes || {};
+          return {
+            group,
+            ...opts,
+            notes: notes(
+              n.summary || `${label}: ${step.title}. ${scene.title}.`,
+              n.say || "Step through the scene; each press shows one change.",
+              n.cue || `Step ${index} of ${total}; the scene is read from a cracktro:scene directive in workshop/${step.file}.`),
+            reading: sc.reading(),
+            el: h("section", { class: "slide gw gw-scene" },
+              h("p", { class: "k" }, scene.kicker || `${part.label} · ${label} · ${index}/${total}`),
+              h("h2", {}, scene.title),
+              stage,
+              h("p", { class: "meas" }, h("b", {}, "LIVE"), h("a", { href: stepUrl(step.file, url), target: "_blank", rel: "noopener" }, `scene from workshop/${step.file}`))),
+            ...sc.slide(),
+          };
+        },
+      });
+      return scene.id;
+    } catch (err) {
+      console.warn(`[cracktro directives] workshop/${step.file}: scene "${scene.id}" not added: ${err.message}`);
+      return null;
+    }
+  };
+
   const register = course => {
     const total = course.parts.reduce((n, p) => n + p.steps.length, 0);
     if (!total) {
@@ -40,9 +85,21 @@
       for (const step of part.steps) {
         at += 1;
         const index = at;
-        ids.push(id(step.file));
+        const host = id(step.file);
+        const scenes = step.scenes || [];
+        const replacer = scenes.find(s => s.place === "replace");
+        const kids = scenes.filter(s => s.place === "under");
+        const after = scenes.filter(s => s.place === "after" || (s.place === "replace" && s !== replacer));
+        const ctx = { group, part, step, index, total, url: course.url };
+        const extra = after.filter(s => s.place === "replace");
+        if (extra.length) console.warn(`[cracktro directives] workshop/${step.file}: only one scene can replace ${host}; ${extra.map(s => s.id).join(", ")} placed after it`);
+        const key = kids.length ? host : undefined;
+        const head = replacer ? sceneSlide(replacer, ctx, { key }) : null;
+        ids.push(head || host);
+        ids.push(...[...kids.map(s => sceneSlide(s, ctx, { under: host })), ...after.map(s => sceneSlide(s, ctx, {}))].filter(Boolean));
+        if (head) continue;
         window.CracktroDeck.slide({
-          id: id(step.file),
+          id: host,
           build: ({ h, clip, notes }) => {
             const label = /^[A-Z]/.test(step.n) ? step.n : `Step ${step.n}`;
             const lede = step.lede && !/:$/.test(step.lede) ? step.lede : step.tagline || step.lede;
@@ -55,6 +112,7 @@
             const ledeEl = lede ? h("p", { class: "lede" }, inline(h, clip(lede, boxes.length === 2 ? 180 : 320))) : null;
             return {
               group,
+              ...(key ? { key } : {}),
               notes: notes(
                 `${part.label} (${part.title}), ${label}: ${step.title}.${step.tagline ? " " + step.tagline : ""}`,
                 lede ? clip(lede, 240) : "One step of the course, read live from its Markdown.",

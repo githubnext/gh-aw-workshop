@@ -1,0 +1,42 @@
+name: Cracktro Directives
+
+# Checks <!-- cracktro:scene --> directives in the workshop Markdown against their pages and builds each scene through
+# the pinned cracktro kinetic engine. Warn-only: problems are annotations; the deck drops a broken directive and keeps
+# the step's generated slide. Format: .github/skills/cracktro-directives/references/spec.md.
+
+on:
+  pull_request:
+    paths:
+      - "workshop/**/*.md"
+      - "cracktro/directives.js"
+      - ".github/skills/cracktro-directives/**"
+      - ".github/workflows/cracktro-directives.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Check scene directives
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: '24'
+
+      - name: Install cracktro skill
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CRACKTRO_SHA: 8e5bea7ec6202763ea0cfe58d048930533f1676e # v0.5.8, same pin as deploy-pages.yml
+        run: gh skill install githubnext/cracktro cracktro --pin "$CRACKTRO_SHA" --agent github-copilot --scope project
+
+      - name: Test the checker
+        run: node --test .github/skills/cracktro-directives/check.test.mjs
+
+      - name: Check directives (warn only)
+        run: node .github/skills/cracktro-directives/check.mjs --warn workshop/*.md

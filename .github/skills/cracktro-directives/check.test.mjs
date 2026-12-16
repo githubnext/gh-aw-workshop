@@ -1,8 +1,13 @@
-// Tests for check.mjs. Run: node --test .github/skills/cracktro-directives/check.test.mjs
+// Tests for check.mjs and the shared core in cracktro/directives.js. Run: node --test .github/skills/cracktro-directives/check.test.mjs
 // Set CRACKTRO_KINETIC=path/to/kinetic.js to also build presets through CracktroKinetic.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { checkMarkdown } from "./check.mjs";
 
 const K = process.env.CRACKTRO_KINETIC ? createRequire(import.meta.url)(process.env.CRACKTRO_KINETIC) : null;
@@ -74,4 +79,17 @@ test("kinetic.diagram reveals nodes cumulatively and rejects unknown ids", () =>
 test("rejects unregistered APIs and unknown preset arguments", () => {
   assert.match(errors(checkMarkdown(page({ ...io, use: "aw.box" }, SECTION))).join(), /"aw\.box" is not registered/);
   assert.match(errors(checkMarkdown(page({ ...io, args: { ...io.args, sizes: [1, 1] } }, SECTION))).join(), /unknown key sizes/);
+});
+
+test("CLI rejects ids that clash across pages, deck modules or course slides", () => {
+  const dir = mkdtempSync(join(tmpdir(), "directives-"));
+  const scene = id => page({ v: 1, id, use: "kinetic.diagram", title: "T", args: { nodes: [{ id: "a", label: "a" }], steps: [{ node: "a", say: "a" }] } }, "text");
+  const files = ["shared", "shared", "one-run", "course-x"].map((id, i) => { const f = join(dir, `${i}.md`); writeFileSync(f, scene(id)); return f; });
+  const root = fileURLToPath(new URL("../../../", import.meta.url));
+  const run = spawnSync(process.execPath, [fileURLToPath(new URL("./check.mjs", import.meta.url)), ...files], { cwd: root, encoding: "utf8" });
+  assert.equal(run.status, 1);
+  assert.match(run.stdout, /1\.md:1: error: id "shared" is already used by .*0\.md:1/);
+  assert.match(run.stdout, /2\.md:1: error: id "one-run" is already used by cracktro\/deck\/one-run\.js/);
+  assert.match(run.stdout, /3\.md:1: error: id "course-x": course and course-\* ids are reserved/);
+  assert.doesNotMatch(run.stdout, /^\S*0\.md:1:/m);
 });

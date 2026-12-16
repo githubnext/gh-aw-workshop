@@ -1,6 +1,6 @@
 # Cracktro scene directive format, v1
 
-A directive is an HTML comment in Markdown that names a declarative cracktro API and passes it a JSON payload. A generic interpreter resolves the payload's `$` references against the page and builds the slide. `check.mjs` is the reference implementation of everything on this page except rendering.
+A directive is an HTML comment in Markdown that names a declarative cracktro API and passes it a JSON payload. A generic interpreter resolves the payload's `$` references against the page and builds the slide. `cracktro/directives.js` implements the parser, the references and the registry. The deck (`cracktro/content.js` and `cracktro/course.js`) and the checker (`check.mjs`) both load it, so a directive that passes the checker renders the same way in the deck.
 
 ## Comment syntax
 
@@ -67,13 +67,19 @@ The preset argument shapes are the ones in the cracktro kinetic guide (`.agents/
 
 ## Placement and the host slide
 
-The deck interpreter, which is planned but not built yet, places each slide relative to a host: the course slide generated for the page, `course-<file>`, where `<file>` is the Markdown file name without `.md`.
+The deck places each slide relative to a host: the course slide generated for the page, `course-<file>`, where `<file>` is the Markdown file name lowercased without `.md`. Only core steps listed in the `workshop/README.md` curriculum tables have a host, so directives on other pages don't render.
 
 - `under` adds the slide as a child of the host, so you reach it by stepping down from the host.
 - `after` inserts it after the host in the main sequence.
-- `replace` shows it in place of the host's generated text slide.
+- `replace` shows it in place of the host's generated text slide. Only the first `replace` on a page replaces the host; the deck places any others `after`, with a console warning.
 
-Directives on one page appear in page order.
+Directives on one page appear in page order: the host (or its replacement), then the `under` slides in its column, then the `after` slides.
+
+## Rendering
+
+`content.js` reads each step, runs `checkMarkdown` on the raw Markdown with `window.CracktroKinetic`, and logs every problem as a `[cracktro directives]` console warning. A directive with an error is dropped, and the host slide stays. `course.js` registers each remaining directive as a slide with `CracktroKinetic.scene(config)` mounted below the kicker and title, the step's band as its `group`, and the scene's step hooks. The footer names the source page. Long lines in code panels soft-wrap instead of clipping, because workshop fences often hold one-line prompts. When `kinetic.js` doesn't load, the deck skips all scenes and shows only the course slides.
+
+`id` becomes the slide id. It must not repeat across pages, match a `cracktro/deck/<id>.js` module or start with `course`. The checker reports all three; the deck warns and skips a slide whose id is already registered.
 
 ## Checker
 
@@ -92,4 +98,4 @@ With kinetic, the checker runs each preset and `CracktroKinetic.resolve` on the 
 
 ## Versioning and upstream
 
-`v` versions the payload. New registry entries and reference kinds are additive within v1. Any change that alters how an existing directive renders needs `v: 2`. The format is meant to move into githubnext/cracktro with the interpreter. Until then, this skill and `check.mjs` are the source of truth.
+`v` versions the payload. New registry entries and reference kinds are additive within v1. Any change that alters how an existing directive renders needs `v: 2`. The format and `directives.js` are meant to move into githubnext/cracktro. Until then, this skill and `directives.js` are the source of truth.

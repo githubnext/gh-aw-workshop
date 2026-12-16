@@ -93,11 +93,22 @@
     return out;
   };
   const fetchText = url => fetch(url).then(r => { if (!r.ok) throw new Error(`${url.pathname}: HTTP ${r.status}`); return r.text(); });
+  // <!-- cracktro:scene {json} --> directives in the raw step (directives.js resolves them against the page and builds
+  // kinetic configs). Problems are console warnings; a directive with an error is dropped and its host slide stays.
+  const readScenes = (src, file) => {
+    const D = window.GhawDirectives, K = window.CracktroKinetic;
+    if (!D || !src.includes("cracktro:")) return [];
+    const { directives, problems } = D.checkMarkdown(src, { kinetic: K || null });
+    for (const p of problems) console.warn(`[cracktro directives] workshop/${file}:${p.line}: ${p.level}: ${p.msg}`);
+    if (!K) { if (directives.length) console.warn("[cracktro directives] kinetic.js did not load; scenes skipped"); return []; }
+    const bad = new Set(problems.filter(p => p.level === "error").map(p => p.line));
+    return directives.filter(d => d.config && !bad.has(d.line));
+  };
   // Reads every core step listed in the README; a step that fails to load keeps its curriculum title only.
   const readCourse = (readme, workshop) => Promise.all(parseCurriculum(readme).map(part => Promise.all(part.steps.map(step =>
     fetchText(new URL(step.file, workshop))
-      .then(src => ({ ...step, ...parseStep(src), title: step.title }))
-      .catch(err => { console.warn("[cracktro content]", err.message); return { ...step, tagline: "", lede: "", sections: [], checkpoint: [] }; })))
+      .then(src => ({ ...step, ...parseStep(src), title: step.title, scenes: readScenes(src, step.file) }))
+      .catch(err => { console.warn("[cracktro content]", err.message); return { ...step, tagline: "", lede: "", sections: [], checkpoint: [], scenes: [] }; })))
     .then(steps => ({ ...part, steps }))))
     .then(parts => ({ parts, url: workshop.href }));
 

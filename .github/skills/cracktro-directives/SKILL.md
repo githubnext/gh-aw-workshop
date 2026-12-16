@@ -22,8 +22,8 @@ This skill covers translating an existing slide (`slide.js`) into a directive. T
 - Two worked translations, each showing the slide before and the directive after: [references/examples.md](references/examples.md)
 - Checker: [check.mjs](check.mjs); tests in [check.test.mjs](check.test.mjs)
 
-> [!IMPORTANT]
-> The deck interpreter is not implemented yet. The checker validates directives against the page and builds them through kinetic, but the deck does not render them. Keep `cracktro/deck/<id>.js` and its `slides.md` entry. Do not delete or replace them until the interpreter ships.
+> [!NOTE]
+> The deck renders directives at load time. `cracktro/content.js` runs `cracktro/directives.js` (the same core as the checker) on each core step listed in `workshop/README.md`, and `cracktro/course.js` registers a kinetic slide for every directive without errors. A directive with errors is dropped with a console warning, and its page keeps its generated course slide. Pages outside the README curriculum tables, such as side quests, have no course slide, so their directives don't render.
 
 ## When a slide can become a directive
 
@@ -77,7 +77,9 @@ If you'd have to drop the main idea of the slide, keep the `slide.js` and report
 
 6. **Place the comment.** Wrap the section it explains: put the opening comment on the line before the section's heading and `<!-- /cracktro:scene -->` before the next heading of the same level. References then resolve only inside that block. For a slide about the whole page, write the opening comment alone, after the H1 and tagline. Don't put it inside a list, table, fence or journey marker block. A directive block may wrap a journey block, but not the other way around.
 7. **Run the checker** from the repository root until it reports 0 errors: `node .github/skills/cracktro-directives/check.mjs --print workshop/<page>.md`. When the cracktro skill is installed, the checker finds `.agents/skills/cracktro/engine/kinetic.js` and also builds the scene through `CracktroKinetic.resolve`. Otherwise it checks syntax and references only, and prints a note. Pass `--kinetic <path>` to point at a specific copy. Read the `--print` output: check that each resolved `say` and `title` reads well, and that each `focus` covers the lines you meant.
-8. **Report.** List the directive, the host page, and what you dropped from the slide.
+8. **Preview the slide.** With the cracktro skill installed (`node .agents/skills/cracktro/scaffold.mjs` copies `kinetic.js` into `cracktro/`), run `node .agents/skills/cracktro/verify/slide.mjs <id> course-<file> --diagnose --out <tmp-dir>` from the repository root. Open the captures and check that every step reads well and nothing is clipped. With `under`, the scene appears below its host. Step down from the course slide to reach it.
+9. **Retire the module or keep it.** If the directive covers the slide, delete `cracktro/deck/<id>.js` and its `{#id}` section in `cracktro/slides.md`, then run `node .agents/skills/cracktro/scaffold.mjs --sync-scripts` to drop its script tag. The directive can then reuse the id. If you keep the module, give the directive a new id.
+10. **Report.** List the directive, the host page, and what you dropped from the slide.
 
 ## Constraints
 
@@ -87,4 +89,4 @@ If you'd have to drop the main idea of the slide, keep the `slide.js` and report
 - **Regexes are plain JSON strings,** not `/.../`. Escape backslashes (`"\\d"`) and anchor them (`"^tools:"`) so each matches one line. When two fences or lines match, add `"nth"`; don't loosen the pattern.
 - **Use JSON, not JavaScript.** Write double quotes, with no comments or trailing commas. Inside a string, write `-->` as `--\u003e`.
 - **Don't edit page content to fit a directive.** If a reference can't reach the text, keep it as a literal. Workshop prose follows `.github/workflows/guidelines.md`, not the deck.
-- **Keep ids unique.** `id` is a lowercase slug, unique across the deck. Prefer the original slide's id.
+- **Keep ids unique.** `id` is a lowercase slug, unique across the deck. It can't match a `cracktro/deck/<id>.js` module or start with `course`, which the generated course slides use; the checker reports both. Reuse the original slide's id only after you retire the module.
