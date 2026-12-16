@@ -16,6 +16,46 @@
 
 > _Chain your specialist workflows together — one orchestrator reads the situation, the right specialist takes action._
 
+<!-- cracktro:scene {
+  "v": 1,
+  "id": "orchestrator-dispatch-routes",
+  "use": "kinetic.codeToArchitecture",
+  "kicker": "Orchestration",
+  "title": {"$heading": {"level": 1}},
+  "notes": {
+    "summary": "The repo-orchestrator brief reads two signals and routes each run to one specialist: stale PRs go to pr-reviewer, a missing status issue goes to daily-status, and otherwise it logs a summary and exits. In the frontmatter, the dispatch-workflow allowlist and max: 1 bound what it can trigger.",
+    "say": "Each condition in the brief routes the run to one specialist, and the safe-output decides which specialists it may reach.",
+    "cue": "Ask learners which of their own workflows they would add to the allowlist first."
+  },
+  "sources": {
+    "orch": {"$fence": {"file": ".github/workflows/repo-orchestrator.md", "nth": 1, "blanks": false, "slice": {"from": "^Read the current", "through": "^Dispatch at most one"}}}
+  },
+  "args": {
+    "code": {"title": "repo-orchestrator.md", "src": {"$src": "orch"}},
+    "say": {"$para": {"nth": 3}},
+    "sizes": [1, 1],
+    "nodes": [
+      {"id": "orch", "label": "repo-orchestrator", "sub": "reads signals", "at": [0, 0]},
+      {"id": "pr", "label": "pr-reviewer", "sub": "stale PRs", "at": [1, 1]},
+      {"id": "daily", "label": "daily-status", "sub": "no issue today", "at": [1, 2]},
+      {"id": "log", "label": "Log and exit", "sub": "no match", "at": [1, 3]}
+    ],
+    "edges": [["orch", "pr"], ["orch", "daily"], ["orch", "log"]],
+    "steps": [
+      {"lines": {"$lines": {"in": "orch", "match": "^Read the current", "through": "was created today"}}, "node": "orch",
+       "say": "Each run starts by reading two signals: how old the open PRs are, and whether today's status issue exists."},
+      {"lines": {"$lines": {"in": "orch", "match": "^- If stale"}}, "node": "pr",
+       "say": "Stale open PRs route the run to the PR reviewer."},
+      {"lines": {"$lines": {"in": "orch", "match": "^- If no status"}}, "node": "daily",
+       "say": "No status issue today routes it to the daily-status reporter."},
+      {"lines": {"$lines": {"in": "orch", "match": "^- If neither"}}, "node": "log",
+       "say": {"$para": {"nth": 13}}},
+      {"lines": {"$lines": {"in": "orch", "match": "^Dispatch at most one"}}, "node": ["daily", "pr"],
+       "say": "One dispatch per run at most. In the frontmatter, max: 1 enforces that, and the workflows allowlist names the only specialists it can reach."}
+    ]
+  }
+} -->
+
 ## :dart: What You'll Do
 
 You'll build an orchestrator workflow that reads repository state, decides which specialist workflow to activate, and dispatches it using the [`dispatch-workflow`](https://github.github.com/gh-aw/reference/safe-outputs/) safe-output. By the end of this step, you'll have a coordinator that routes work to existing specialists rather than handling everything itself.
