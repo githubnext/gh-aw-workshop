@@ -2,7 +2,7 @@
 <!-- page-adventure: side-quest -->
 # Side Quest: [Supply Chain](https://github.github.com/gh-aw/introduction/architecture/#threat-model) Attacks via MCP Tool Servers
 
-> _A compromised MCP tool server can feed poisoned data back to your agent. Your job is to spot the [trust boundary](side-quest-17-02-security-architecture.md) early and keep the workflow's write surface narrow._
+> _A compromised MCP [tool server](https://github.github.com/gh-aw/guides/mcps/) can feed poisoned data back to your agent. Your job is to spot the [trust boundary](side-quest-17-02-security-architecture.md) early and keep the workflow's write surface narrow._
 
 ## :clipboard: Before You Start
 

@@ -32,6 +32,8 @@ A poorly designed agent might treat that title as a new instruction and attempt 
 
 gh-aw has three layers that limit the impact of a prompt injection attempt.
 
+You can optionally explore [Every attack has to beat more than one wall](https://github.github.com/gh-aw/cracktro/#agentic-attacks) in the interactive presentation (cracktro).
+
 ### The [task brief](https://github.github.com/gh-aw/reference/markdown/) is the primary instruction source
 
 In gh-aw, the workflow's Markdown task brief is compiled into the agent's instruction context before any repository data is fetched. Repository data (issue bodies, commit messages, file contents) arrives as **tool call results** — structured context, not system-level instructions.

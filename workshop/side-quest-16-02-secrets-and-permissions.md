@@ -7,7 +7,7 @@
 ## :clipboard: Before You Start
 
 - Familiarity with [Connect a Live Data Source to Your Workflow](16-connect-data-source.md) is helpful.
-- You understand what GitHub Actions workflow YAML looks like.
+- You understand what [GitHub Actions](https://github.github.com/gh-aw/guides/github-actions-primer/) workflow YAML looks like.
 
 ---
 
@@ -44,7 +44,7 @@ Use this quick comparison when your workflow needs GitHub access:
 | If you need to... | Use | Why |
 |---|---|---|
 | Read or act on the same repository during a workflow run | `${{ secrets.GITHUB_TOKEN }}` | GitHub creates it automatically for each run, and it expires when the run ends. |
-| Reach outside this repository — for example, access another repository or trigger a workflow elsewhere — or use scopes the built-in token does not have | A PAT stored as a repository secret | You create it yourself and can give it the specific extra access you need. |
+| Reach outside this repository — for example, access another repository or trigger a workflow elsewhere — or use scopes the built-in token does not have | A [PAT](https://github.github.com/gh-aw/reference/github-tools/#using-a-personal-access-token-pat) stored as a repository secret | You create it yourself and can give it the specific extra access you need. |
 
 ---
 

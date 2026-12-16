@@ -36,11 +36,13 @@ The sandbox gives your helper clear rules:
 
 Without a sandbox, one mistake could affect too much. With a sandbox, mistakes stay contained.
 
+You can optionally explore [Untrusted in, sandboxed run, only declared writes out](https://github.github.com/gh-aw/cracktro/#safety-and-control) in the interactive presentation (cracktro).
+
 ---
 
 ## Where the agent is actually running
 
-The agent does **not** run on your laptop by default. In this workshop flow, it runs inside a GitHub Actions job on a temporary runner.
+The agent does **not** run on your laptop by default. In this workshop flow, it runs inside a [GitHub Actions](https://github.github.com/gh-aw/guides/github-actions-primer/) job on a temporary runner.
 
 That means:
 

@@ -11,13 +11,15 @@
 
 By default, a gh-aw agent reads your [task brief](https://github.github.com/gh-aw/reference/markdown/) and produces text. **MCP ([Model Context Protocol](https://github.github.com/gh-aw/reference/mcp-gateway/))** breaks that boundary — it lets the agent call structured tools at runtime and incorporate real data into its output.
 
+You can optionally explore [MCP through the gateway](https://github.github.com/gh-aw/cracktro/#mcp-through-the-gateway) in the interactive presentation (cracktro).
+
 ---
 
 ## What is MCP?
 
 [**Model Context Protocol**](https://github.github.com/gh-aw/reference/mcp-gateway/) is an open standard originally developed by Anthropic that defines a uniform way for AI models to call external tools. Instead of building a custom integration for every API you want the agent to use, MCP gives you a single protocol. A server speaks MCP; the agent calls it. That's the whole contract.
 
-A tool server is a process that:
+A [tool server](https://github.github.com/gh-aw/guides/mcps/) is a process that:
 
 1. Advertises a list of named operations (tools) with typed inputs and outputs.
 2. Runs those operations on demand when the agent calls them.

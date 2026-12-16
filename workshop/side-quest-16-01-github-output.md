@@ -102,7 +102,7 @@ ${{ steps.recent.outputs.commit_log }}
 Write a one-paragraph summary of this activity.
 ```
 
-The `${{ ... }}` expression is resolved by GitHub Actions **before** the body is sent to the model, so the AI receives the fully expanded text.
+The `${{ ... }}` [expression](https://github.github.com/gh-aw/reference/templating/#github-actions-expressions) is resolved by GitHub Actions **before** the body is sent to the model, so the AI receives the fully expanded text.
 
 ---
 

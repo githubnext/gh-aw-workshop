@@ -2,7 +2,7 @@
 <!-- page-adventure: side-quest -->
 # Side Quest: Long-Lived Credential Risks in Agentic Workflows
 
-> _Optional: work through this security primer to understand why personal access tokens create a larger attack surface than the ephemeral `GITHUB_TOKEN` — especially in unattended agentic workflows._
+> _Optional: work through this security primer to understand why [personal access tokens](https://github.github.com/gh-aw/reference/github-tools/#using-a-personal-access-token-pat) create a larger attack surface than the ephemeral `GITHUB_TOKEN` — especially in unattended agentic workflows._
 
 ## :clipboard: Before You Start
 
@@ -23,6 +23,8 @@ A **personal access token (PAT)** is a credential you generate manually and stor
 The built-in `GITHUB_TOKEN` is different. GitHub creates it at the start of each run and invalidates it the moment the run ends. No rotation. No revocation steps. No credential that persists after the job exits.
 
 For a [scheduled](https://github.github.com/gh-aw/reference/triggers/#scheduled-triggers-schedule), unattended agentic workflow that runs every day, this distinction matters a great deal.
+
+You can optionally explore [OIDC token broker](https://github.github.com/gh-aw/cracktro/#oidc-token-broker) in the interactive presentation (cracktro).
 
 ---
 
@@ -62,7 +64,7 @@ For any operation that touches only the current repository, use `${{ secrets.GIT
 
 ### Keep `permissions:` minimal
 
-Even an ephemeral `GITHUB_TOKEN` carries risk if it is over-scoped. Declare only the [permissions](https://github.github.com/gh-aw/reference/permissions/) your task actually needs. In gh-aw, `write` permissions are rejected by the compiler for security reasons — use read-only scopes or `none`, and keep any write intent behind [`safe-outputs`](https://github.github.com/gh-aw/reference/safe-outputs/).
+Even an ephemeral `GITHUB_TOKEN` carries risk if it is over-scoped. Declare only the [permissions](https://github.github.com/gh-aw/reference/permissions/) your task actually needs. In gh-aw, `write` permissions are rejected by the [compiler](https://github.github.com/gh-aw/reference/compilation-process/) for security reasons — use read-only scopes or `none`, and keep any write intent behind [`safe-outputs`](https://github.github.com/gh-aw/reference/safe-outputs/).
 
 Compare the two blocks below:
 

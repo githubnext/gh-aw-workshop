@@ -6,6 +6,8 @@
 
 Data workflows work best when you split jobs on purpose. Keep repeatable operations deterministic. Use the agent when you need judgment.
 
+You can optionally explore [Move repeated fetches into steps](https://github.github.com/gh-aw/cracktro/#deterministic-ops) in the interactive presentation (cracktro).
+
 ## :clipboard: Before You Start
 
 - Complete [Connect a Live Data Source](16-connect-data-source.md) (required)

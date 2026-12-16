@@ -14,13 +14,15 @@ You have completed [Give Your Agent More Tools with MCP](17-add-mcp-tools.md) an
 
 Permission escalation means the agent ends up with **more authority than the task needs**. You might want a read-only summary. But if your workflow leaves broad write paths open, a bad prompt or sloppy inference can turn that summary job into an unexpected repository change.
 
+You can optionally explore [Safe outputs](https://github.github.com/gh-aw/cracktro/#safe-outputs) in the interactive presentation (cracktro).
+
 ---
 
 ## What it looks like in practice
 
 Picture a workflow with one job: read open issues, read recent commits, and write a daily summary.
 
-Now picture that same workflow allowing the agent to open a pull request touching any file. A malicious issue body or a [prompt injection](https://github.github.com/gh-aw/introduction/architecture/#threat-model) could push the agent to edit `README.md` or change workflow files. You never asked for that.
+Now picture that same workflow allowing the agent to open a [pull request](https://github.github.com/gh-aw/reference/safe-outputs-pull-requests/#pull-request-creation-create-pull-request) touching any file. A malicious issue body or a [prompt injection](https://github.github.com/gh-aw/introduction/architecture/#threat-model) could push the agent to edit `README.md` or change workflow files. You never asked for that.
 
 That is the problem. The workflow author requested one level of authority. The configuration exposed a wider one.
 
