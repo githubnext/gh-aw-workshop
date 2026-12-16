@@ -62,6 +62,14 @@
     .gw-box { background: var(--card); border: 2px solid var(--line); border-radius: 22px; padding: 30px 34px; }
     .gw-box h3 { margin: 0 0 10px; font: 700 38px/1.15 var(--sans); }
     .gw-box p { color: #c9d1d9; font-size: 28px; }
+    .gw-course .lede { font-size: 32px; line-height: 1.35; }
+    .gw-steprow > .gw-box { flex: 1; min-width: 0; }
+    .gw-steplist { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 27px; line-height: 1.3; color: #c9d1d9; }
+    .gw-steplist li { padding-left: 30px; position: relative; }
+    .gw-steplist li::before { content: "▸"; position: absolute; left: 0; color: var(--ok); }
+    .gw-steplist li.more { color: var(--muted); font-style: italic; }
+    .gw-steplist li.more::before { content: ""; }
+    .gw-course code { font: 500 .9em var(--mono); background: #6e768133; border-radius: 6px; padding: 1px 8px; }
     .gw-stat { display: flex; flex-direction: column; gap: 4px; }
     .gw-stat b { font: 800 96px/1.15 var(--display); }
     .gw-stat span { font: 500 24px/1.25 var(--mono); color: var(--muted); }
@@ -329,6 +337,9 @@
     themes,
     bands: {
       context: ["The workshop", "A course about a tool that keeps moving", "the-workshop"],
+      part1: ["Part 1: Build your first workflow", "The core steps, read live from workshop/*.md", "the-course"],
+      part2: ["Part 2: Go deeper", "Conditions, data, tools, memory, cost and quality", "course-part-2"],
+      part3: ["Part 3: Central Agentic Ops", "Watch and maintain the fleet from a dashboard", "course-part-3"],
       flow: ["One run", "Trigger, agent, guardrails, proposal", "how-a-run-works"],
       authors: ["The authors", "Workflows that open pull requests", "the-authors"],
       critics: ["The critics", "Workflows that file issues, not edits", "the-critics"],
@@ -342,7 +353,7 @@
         summary: "Ten minutes: the idea, one run, the authors, the critics and the scoreboard.",
         slides: ["title", "what-it-teaches", "fleet-on-a-clock", "agents-maintain", "one-run", "authors-roster", "merge-funnel", "critics-roster", "synthetic-learners", "dispatch-map", "results", "gaps", "finale"],
       },
-      full: { title: "Full", summary: "Every band and every workflow card.", bands: ["intro", "context", "idea", "flow", "authors", "critics", "conductor", "ask", "fleet", "finale"] },
+      full: { title: "Full", summary: "Every band and every workflow card.", bands: ["intro", "context", "part1", "part2", "part3", "idea", "flow", "authors", "critics", "conductor", "ask", "fleet", "finale"] },
     },
     last: "finale",
     sound,

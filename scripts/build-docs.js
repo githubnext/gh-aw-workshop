@@ -39,6 +39,15 @@ fs.cpSync(cracktroDir, path.join(distDir, 'cracktro'), {
   filter: src => !['refresh', 'runtime.d.ts', 'README.md'].includes(path.relative(cracktroDir, src)),
 });
 
+// Ship the workshop Markdown next to the deck: cracktro/loader.js reads ../workshop/README.md and each step at runtime
+// to build the course slides.
+const distWorkshopDir = path.join(distDir, 'workshop');
+fs.rmSync(distWorkshopDir, { recursive: true, force: true });
+fs.mkdirSync(distWorkshopDir, { recursive: true });
+for (const name of fs.readdirSync(workshopDir)) {
+  if (name.endsWith('.md')) fs.copyFileSync(path.join(workshopDir, name), path.join(distWorkshopDir, name));
+}
+
 // Copy favicon
 const faviconSrc = path.join(__dirname, 'static', 'favicon.svg');
 fs.copyFileSync(faviconSrc, path.join(distDir, 'favicon.svg'));

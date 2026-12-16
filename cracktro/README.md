@@ -53,3 +53,7 @@ release commit; the Pages build installs the skill at that pinned commit.
 Each slide is one `deck/<id>.js` module. `loader.js` reads `slides.md` and loads
 the modules in that order, so `index.html` has no per-slide script tags. See
 "Slide files and loader" in `.github/cracktro.md`.
+
+The course bands are generated: `course.js` builds one slide per core step from
+`../workshop/README.md` and each step's Markdown at load time. See "Course
+slides" in `.github/cracktro.md`.

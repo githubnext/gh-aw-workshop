@@ -48,6 +48,18 @@ injected at runtime, `scaffold.mjs` may report `deck/<id>.js` modules as not loa
 expected here, so don't run `--sync-scripts`. The loader needs HTTP (`fetch`), so open the deck through a server,
 not `file://`.
 
+### Course slides
+
+The `{#course}` entry in `slides.md` is a generator, not a module. Before any slide module runs, the loader reads
+the curriculum tables (Part 1, 2 and 3) in `workshop/README.md`, fetches each listed step from `../workshop/`, and
+stores each step's title, tagline, opening paragraph, `##` sections and checkpoint items in
+`CracktroLoader.course`. `cracktro/course.js` then registers one slide per step (`#course-<file>`, for example
+`#course-07-your-first-workflow`) in the `part1`, `part2` and `part3` bands. Editing a step in `workshop/` updates
+its slide on the next load; adding or reordering steps in the README curriculum tables does the same for the
+course bands. The generator lives outside `deck/` because the lint rule `deck/one-file-per-slide` requires each
+`deck/<id>.js` file to hold one static slide. Serve the repository root (or `dist/`, where the build copies
+`workshop/*.md` to `dist/workshop/`) so `../workshop/` resolves.
+
 ## Docs system
 
 No docs framework. `scripts/build-docs.js` renders `workshop/*.md` into a single-page reader in `dist/`
