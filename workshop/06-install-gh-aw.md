@@ -76,12 +76,13 @@ Expected result: a success message confirming GitHub CLI authentication. If it f
     "code": {"title": "terminal", "src": {"$src": "init"}},
     "say": {"$para": true},
     "stages": [
-      {"id": "init", "label": "Generate"},
-      {"id": "commit", "label": "Commit"},
-      {"id": "push", "label": "Push"}
+      {"id": "init", "label": "Generate", "at": [0, 0]},
+      {"id": "commit", "label": "Commit", "at": [1, 0]},
+      {"id": "push", "label": "Push", "at": [2, 0]}
     ],
     "edges": [["init", "commit"], ["commit", "push"]],
     "events": "What changes",
+    "sizes": [1, 1],
     "steps": [
       {"lines": {"$lines": {"in": "init", "match": "^gh aw init"}}, "stage": "init",
        "event": {"t": "", "kind": "tool", "text": "Skills, agent, mcp.json added"},

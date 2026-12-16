@@ -130,6 +130,14 @@ function measure({ id, min }) {
     }
     for (const h of hits) issues.push(`link ${key} crosses ${h}`);
   }
+  // An edge too short to show a shaft behind its arrowhead reads as two touching boxes.
+  const shaft = 44;
+  for (const g of s.el.querySelectorAll(".kn-edges .kn-e")) {
+    const wire = g.querySelector(".kn-wire"), m = wire?.getScreenCTM();
+    if (!m || !shown(g)) continue;
+    const px = wire.getTotalLength() * Math.hypot(m.a, m.b);
+    if (px < shaft) issues.push(`edge ${g.dataset.edge} is ${Math.round(px)}px long (< ${shaft}px), so its arrow hides`);
+  }
   return { smallest: smallest === Infinity ? null : smallest, issues: [...new Set(issues)] };
 }
 

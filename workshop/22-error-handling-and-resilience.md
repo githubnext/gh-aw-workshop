@@ -64,13 +64,13 @@ git push
     "code": {"title": "daily-status.md", "src": {"$src": "brief"}},
     "say": "A defensive brief tells the agent what to do when the data comes back empty.",
     "stages": [
-      {"id": "read", "label": "Read activity"},
-      {"id": "fallback", "label": "Fall back"},
-      {"id": "output", "label": "Safe output"}
+      {"id": "read", "label": "Read activity", "at": [0, 0]},
+      {"id": "fallback", "label": "Fall back", "at": [1, 0]},
+      {"id": "output", "label": "Safe output", "at": [2, 0]}
     ],
     "edges": [["read", "fallback"], ["fallback", "output"]],
     "events": "Quiet-day run",
-    "sizes": [2, 1],
+    "sizes": [1, 1],
     "steps": [
       {"lines": {"$lines": {"in": "brief", "match": "^If there are no open"}}, "stage": "read",
        "event": {"t": "", "kind": "info", "text": "0 open PRs, 0 open issues"},

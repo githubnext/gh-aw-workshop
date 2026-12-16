@@ -59,7 +59,7 @@ Any mismatch means returning to [Confirm Model Access](07d-confirm-model-access.
         "title": "Run lifecycle",
         "nodes": [
           {"id": "trigger", "label": "Run workflow", "sub": "Actions tab", "at": [0, 0.5]},
-          {"id": "queued", "label": "Queued", "sub": "waits for a runner", "at": [1, 0.5]},
+          {"id": "queued", "label": "Queued", "sub": "awaits a runner", "at": [1, 0.5]},
           {"id": "running", "label": "Running", "sub": "live log", "at": [2, 0.5]},
           {"id": "success", "label": "Success", "sub": "green check", "at": [3, 0]},
           {"id": "failure", "label": "Failure", "sub": "back to 7d", "at": [3, 1]},
