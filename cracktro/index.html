@@ -52,7 +52,8 @@
   </head>
   <body>
     <!-- AGENT GUIDE
-      Talk content: deck.js. Canonical slide descriptions and caption turns: slides.md (or the layout's slides path).
+      Talk content: deck/<id>.js (one slide each) plus shared kit, bands and skins in deck.js; loader.js loads them in
+      slides.md order. Canonical slide descriptions and caption turns: slides.md (or the layout's slides path).
       Update both together; preserve stable slide ids. Runtime and fonts are refreshed by scaffold.mjs.
       The docs build fills the slide index below and JSON-LD hasPart from the canonical slide list.
 
@@ -95,15 +96,19 @@
           var mo = p("motion");
           if (mo != null ? /^(0|off|false|no)$/i.test(mo) : localStorage.getItem("aw-motion") === "off") l.dataset.motion = "off";
         } catch (e) {}
-        addEventListener("load", function () {
+        var fail = function () {
           var d = window.CracktroDeck;
           if (l.isConnected && !(d && d.deck && d.deck())) l.dataset.state = "error";
+        };
+        addEventListener("load", function () {
+          var r = window.CracktroLoader && window.CracktroLoader.ready;
+          if (r) r.then(function () { setTimeout(fail, 0); }, fail); else fail();
         });
       })();
     </script>
     <script defer src="./runtime.js"></script>
     <script defer src="./captions.js"></script>
     <script defer src="./fleet-data.js"></script>
-    <script defer src="./deck.js"></script>
+    <script defer src="./loader.js"></script>
   </body>
 </html>

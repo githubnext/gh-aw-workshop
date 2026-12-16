@@ -27,7 +27,7 @@ if (fs.existsSync(workshopImagesDir)) {
   fs.cpSync(workshopImagesDir, distImagesDir, { recursive: true });
 }
 
-// Copy the cracktro deck; slides.md and refresh/ are authoring sources only.
+// Copy the cracktro deck; refresh/ is an authoring source only. slides.md ships: cracktro/loader.js reads it at runtime.
 // The runtime is not committed: `node .agents/skills/cracktro/scaffold.mjs` installs it before this build.
 const cracktroDir = path.join(__dirname, '..', 'cracktro');
 if (!fs.existsSync(path.join(cracktroDir, 'runtime.js'))) {
@@ -36,7 +36,7 @@ if (!fs.existsSync(path.join(cracktroDir, 'runtime.js'))) {
 fs.rmSync(path.join(distDir, 'cracktro'), { recursive: true, force: true });
 fs.cpSync(cracktroDir, path.join(distDir, 'cracktro'), {
   recursive: true,
-  filter: src => !['slides.md', 'refresh', 'runtime.d.ts'].includes(path.relative(cracktroDir, src)),
+  filter: src => !['refresh', 'runtime.d.ts', 'README.md'].includes(path.relative(cracktroDir, src)),
 });
 
 // Copy favicon
