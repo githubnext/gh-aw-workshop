@@ -69,7 +69,7 @@
   }
 
   // Headings, tables, lists, blockquotes and paragraphs of lines a..b (0-based, inclusive). Fenced lines are skipped; a
-  // fence indented under a list item belongs to that item. HTML lines (<picture>, <details>) and image-only paragraphs
+  // fence indented under a list item belongs to that item. HTML lines (<picture>, <details>), HTML comments and image-only paragraphs
   // are skipped. A blockquote keeps its GitHub alert type (> [!NOTE]) in `alert`, or null for a plain quote.
   function tokenize(lines, indentAt, a, b) {
     const headings = [], tables = [], lists = [], paras = [], quotes = [];
@@ -117,6 +117,12 @@
         const m2 = /^\s*\[!(\w+)\]\s*/.exec(q[0]);
         if (m2) q[0] = q[0].slice(m2[0].length);
         quotes.push({ line, alert: m2 ? m2[1].toUpperCase() : null, text: plain(q.join(" ")) });
+        continue;
+      }
+      if (/^\s*<!--/.test(t)) {
+        // An HTML comment, such as a multi-line directive payload, runs to the line holding its -->.
+        while (i <= b && !fenced(i) && !lines[i].includes("-->")) i++;
+        i++;
         continue;
       }
       if (/^\s*</.test(t)) { i++; continue; }

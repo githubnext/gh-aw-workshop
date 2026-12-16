@@ -46,7 +46,7 @@ A reference is an object whose only key starts with `$`. References resolve in `
 | `{"$list": {"nth"?, "item"?}}` | The items of one list as an array of strings, with task boxes (`[ ]`) removed. `item` (1-based) returns that one item as a string, for a step's `say`. A list ends where its marker changes kind (`-` to `*`, or `1.` to `-`), as in CommonMark, so a numbered list and the bullets after it are two lists. |
 | `{"$checkpoint": true}` or `{"$checkpoint": {"item"?}}` | The items of the list after the page's Checkpoint heading, wherever the directive sits; `item` picks one |
 | `{"$heading": true}` or `{"$heading": {"level"?, "nth"?}}` | Heading text; defaults to the first heading in scope |
-| `{"$para": true}` or `{"$para": {"nth"?}}` | Paragraph text; defaults to the first paragraph in scope. HTML lines, image-only paragraphs and blockquotes are skipped. |
+| `{"$para": true}` or `{"$para": {"nth"?}}` | Paragraph text; defaults to the first paragraph in scope. HTML lines, HTML comments (including the lines of a multi-line directive payload), image-only paragraphs and blockquotes are skipped. |
 | `{"$quote": true}` or `{"$quote": {"alert"?, "nth"?}}` | Blockquote text; defaults to the first blockquote in scope. A GitHub alert's `[!TYPE]` marker is removed. `alert` keeps only alerts of that type (`"NOTE"`, `"TIP"`, any case), or only plain quotes when `false`. |
 
 Regexes are JavaScript regular expressions written as JSON strings, without slashes or flags. A reference that matches nothing, or matches more than one item where one is required, is an error that lists the candidates.

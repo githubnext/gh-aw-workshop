@@ -81,6 +81,12 @@ test("asks for nth when a page-scoped reference is ambiguous", () => {
   assert.deepEqual(errors(checkMarkdown(point(fixed))), []);
 });
 
+test("a page-scoped directive doesn't read its own multi-line payload as a paragraph", () => {
+  const d = { v: 1, id: "p", use: "kinetic.diagram", title: { $para: true }, args: { nodes: [{ id: "a" }] } };
+  const md = `# Page\n\n<!-- cracktro:scene ${JSON.stringify(d, null, 2)} -->\n\nThe first paragraph.`;
+  assert.equal(checkMarkdown(md).directives[0].title, "The first paragraph.");
+});
+
 test("explains invalid JSON, stray closes and duplicate ids", () => {
   assert.match(errors(checkMarkdown(`<!-- cracktro:scene {"v": 1, "id": "a", "title": "x --> y"} -->`)).join(), /not valid JSON.*--\\u003e/);
   const flow = { v: 1, id: "f", use: "kinetic.diagram", title: "Flow", args: { nodes: [{ id: "a" }] } };
