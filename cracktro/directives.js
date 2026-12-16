@@ -195,11 +195,17 @@
 
   const RESOLVE = {
     $fence(sel, ctx, path) {
-      if (!only(sel, ["lang", "file", "nth", "slice"], ctx, path, "$fence")) return null;
+      if (!only(sel, ["lang", "file", "nth", "slice", "comments", "blanks"], ctx, path, "$fence")) return null;
+      for (const k of ["comments", "blanks"]) if (sel[k] != null && sel[k] !== false) return fail(ctx, path, `$fence "${k}" can only be false (got ${JSON.stringify(sel[k])})`);
       const list = ctx.scope.fences.filter(f => (sel.lang == null || f.lang === sel.lang) && (sel.file == null || f.file === sel.file));
       const f = pick(list, sel.nth, `$fence ${JSON.stringify({ lang: sel.lang, file: sel.file })}`, ctx, path);
       if (!f) return null;
-      if (!sel.slice) return f.src;
+      // "comments": false cuts trailing " # ..." comments after code; "blanks": false drops empty lines. $lines counts the result.
+      const strip = t => t.split("\n")
+        .map(l => (sel.comments === false ? l.replace(/(\S)\s+#\s.*$/, "$1") : l))
+        .filter(l => sel.blanks !== false || l.trim())
+        .join("\n");
+      if (!sel.slice) return strip(f.src);
       if (!only(sel.slice, ["from", "through"], ctx, `${path}.slice`, "slice")) return null;
       const lines = f.src.split("\n"), from = regex(sel.slice.from, ctx, path);
       if (!from) return null;
@@ -212,7 +218,7 @@
         b = lines.findIndex((l, k) => k >= a && through.test(l));
         if (b < 0) return fail(ctx, path, `slice.through ${JSON.stringify(sel.slice.through)} matches no line at or after slice.from`);
       }
-      return lines.slice(a, b + 1).join("\n");
+      return strip(lines.slice(a, b + 1).join("\n"));
     },
     $src(name, ctx, path) {
       if (typeof ctx.sources[name] !== "string") return fail(ctx, path, `$src "${name}" is not defined under "sources" (defined: ${Object.keys(ctx.sources).join(", ") || "none"})`);

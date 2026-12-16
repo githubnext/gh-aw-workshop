@@ -82,6 +82,16 @@ test("code-first presets take a say for their code-only first beat", { skip: !K 
   assert.equal(beats(arch)[0], "Build it.");
 });
 
+test("$fence comments: false cuts trailing # comments; blanks: false drops empty lines", () => {
+  const body = fence("yaml", "on:\n  schedule: daily   # cron\n# keep\n\nname: x");
+  const src = sel => checkMarkdown(page({ v: 1, id: "c", use: "kinetic.diagram", title: { $fence: sel }, args: { nodes: [{ id: "a" }] } }, body));
+  assert.equal(src({ lang: "yaml", comments: false }).directives[0].title, "on:\n  schedule: daily\n# keep\n\nname: x");
+  assert.equal(src({ lang: "yaml", blanks: false }).directives[0].title, "on:\n  schedule: daily   # cron\n# keep\nname: x");
+  assert.equal(src({ lang: "yaml", comments: false, slice: { from: "schedule", through: "schedule" } }).directives[0].title, "  schedule: daily");
+  assert.match(errors(src({ lang: "yaml", comments: true })).join(), /"comments" can only be false/);
+  assert.match(errors(src({ lang: "yaml", blanks: "yes" })).join(), /"blanks" can only be false/);
+});
+
 test("ignores directives inside fenced code", () => {
   const r = checkMarkdown(fence("markdown", `<!-- cracktro:scene {"v": 2} -->`));
   assert.equal(r.directives.length, 0);

@@ -43,6 +43,41 @@ Confirm you receive a reply. Any response means Copilot CLI and the `agentic-wor
 
 - [ ] I opened Copilot CLI in the terminal and received a reply to the test prompt
 
+<!-- cracktro:scene {
+  "v": 1,
+  "id": "first-workflow-parts",
+  "use": "kinetic.codeToArchitecture",
+  "kicker": "Your first workflow",
+  "title": {"$heading": true},
+  "notes": {
+    "summary": "The generated daily-report-status.md maps line by line to what runs: the trigger starts GitHub Actions, permissions and the brief shape the AI agent, and safe-outputs allow one write, a new issue.",
+    "say": "Every block in the file the agent wrote configures one part of the run.",
+    "cue": "Ask learners which line they would change to run the report weekly."
+  },
+  "sources": {
+    "wf": {"$fence": {"file": ".github/workflows/daily-report-status.md", "comments": false, "blanks": false}}
+  },
+  "args": {
+    "code": {"title": "daily-report-status.md", "src": {"$src": "wf"}},
+    "say": {"$para": {"nth": 4}},
+    "nodes": [
+      {"id": "run", "label": "GitHub Actions", "sub": "daily + manual"},
+      {"id": "agent", "label": "AI agent", "sub": "read-only"},
+      {"id": "issue", "label": "New issue", "sub": "create-issue"}
+    ],
+    "edges": [["run", "agent"], ["agent", "issue"]],
+    "steps": [
+      {"lines": {"$lines": {"in": "wf", "match": "^on:", "through": "workflow_dispatch"}}, "node": "run",
+       "say": "The schedule and workflow_dispatch tell GitHub Actions when to start the run."},
+      {"lines": {"$lines": {"in": "wf", "match": "^permissions:", "through": "copilot-requests"}}, "node": "agent",
+       "say": "Permissions keep the agent read-only, plus copilot-requests to call the model."},
+      {"lines": {"$lines": {"in": "wf", "match": "^safe-outputs:", "through": "create-issue"}}, "node": "issue",
+       "say": "create-issue is the only write the agent may make."},
+      {"lines": {"$lines": {"in": "wf", "match": "^Generate"}}, "node": "agent",
+       "say": "The brief below the second dashes is what the agent reads and acts on."}
+    ]
+  }
+} -->
 ## Create your first workflow
 
 > [!NOTE]
@@ -93,6 +128,8 @@ The **[frontmatter](https://github.github.com/gh-aw/reference/frontmatter/)** te
 </picture>
 
 If you hit a compile error, use [Side Quest: Using `gh aw compile` to Catch Errors Early](side-quest-07-01-compile-workflow.md).
+
+<!-- /cracktro:scene -->
 
 ## Validate, then commit and push
 
