@@ -16,6 +16,77 @@ You'll extend your daily-status workflow to fetch open issues from your reposito
 
 ## Steps
 
+<!-- cracktro:scene {
+  "v": 1,
+  "id": "data-handoff",
+  "use": "kinetic.scene",
+  "kicker": "Live data",
+  "title": "Facts first, then the prompt",
+  "notes": {
+    "summary": {"$para": true},
+    "say": {"$para": {"nth": 2}},
+    "cue": "Fill both outputs, carry each one into the prompt, then hand the resolved text to the agent."
+  },
+  "sources": {
+    "recent": {"$fence": {"file": ".github/workflows/daily-status.md", "nth": 1, "slice": {"from": "^  id: recent", "through": "echo \"EOF\""}, "comments": false}},
+    "issues": {"$fence": {"file": ".github/workflows/daily-status.md", "nth": 2, "slice": {"from": "ISSUE_LIST=", "through": "open_issues_count="}, "comments": false}},
+    "prompt": {"$fence": {"file": ".github/workflows/daily-status.md", "nth": 3, "slice": {"from": "^Summarise", "through": "^Highlight"}, "blanks": false}}
+  },
+  "args": {
+    "layout": {"cols": ["code", "flow"], "sizes": [1, 1]},
+    "panels": {
+      "code": {"kind": "code", "title": "daily-status.md", "src": {"$src": "recent"}},
+      "flow": {
+        "kind": "diagram",
+        "title": "Each run",
+        "nodes": [
+          {"id": "recent", "label": "Commits", "sub": "id: recent", "at": [0, 0]},
+          {"id": "issues", "label": "Issues", "sub": "id: issues", "at": [0, 1]},
+          {"id": "prompt", "label": "Prompt", "sub": "plain text", "at": [1, 0.5]},
+          {"id": "agent", "label": "Agent", "sub": "summary", "at": [2, 0.5]}
+        ],
+        "edges": [["recent", "prompt"], ["issues", "prompt"], ["prompt", "agent"]],
+        "show": []
+      }
+    },
+    "beats": [
+      {
+        "code": {"focus": {"$lines": {"in": "recent", "match": "commit_log<<EOF", "through": "echo \"EOF\""}}},
+        "flow": {"show": ["recent"], "lit": ["recent"]},
+        "links": [{"from": "code:/commit_log<<EOF/", "to": "flow:recent"}],
+        "say": "The first step runs git log and saves the last day's commits as commit_log."
+      },
+      {
+        "code": {"src": {"$src": "issues"}, "focus": {"$lines": {"in": "issues", "match": "open_issues<<EOF", "through": "open_issues_count="}}},
+        "flow": {"show": ["recent", "issues"], "lit": ["issues"]},
+        "links": [{"from": "code:/echo \"\\$ISSUE_LIST\"/", "to": "flow:issues"}],
+        "say": "The second step asks the GitHub CLI for open issues and saves the list and the count."
+      },
+      {
+        "code": {"src": {"$src": "prompt"}, "focus": {"$lines": {"in": "prompt", "match": "steps\\.recent"}}},
+        "flow": {"show": ["recent", "issues", "prompt"], "lit": ["prompt"]},
+        "links": [{"from": "code:/steps\\.recent/", "to": "flow:recent"}],
+        "transfer": [{"from": "flow:recent", "to": "flow:prompt", "text": "commit_log"}],
+        "say": "In the prompt, a steps expression pulls commit_log out of the first step."
+      },
+      {
+        "code": {"focus": {"$lines": {"in": "prompt", "match": "open_issues_count", "through": "outputs\\.open_issues }}"}}},
+        "flow": {"lit": ["issues", "prompt"]},
+        "links": [],
+        "transfer": [{"from": "flow:issues", "to": "flow:prompt", "text": "open_issues"}],
+        "say": "Two more expressions pull in the issue count and the issue list."
+      },
+      {
+        "code": {"focus": {"$lines": {"in": "prompt", "match": "^Write", "through": "^Highlight"}}},
+        "flow": {"show": ["recent", "issues", "prompt", "agent"], "lit": ["agent"]},
+        "links": [],
+        "transfer": [{"from": "flow:prompt", "to": "flow:agent", "text": "plain text"}],
+        "say": {"$para": {"nth": 14}}
+      }
+    ]
+  }
+} -->
+
 ### Understand the data-flow pattern
 
 [gh-aw workflows](https://github.github.com/gh-aw/introduction/overview/) run inside GitHub Actions, so your workflow can fetch live repository data before the AI writes anything. In this step, use shell steps to collect data and a later prompt section to turn that data into a summary.
@@ -123,6 +194,8 @@ GitHub resolves the step-output expressions before the AI sees the prompt, so th
 :thinking: Pause and predict: If the `commit_log` output is empty, does the prompt still make sense to the AI? What one-line change would make the instruction more robust?
 
 :pencil2: Try it: Change `"two short paragraphs"` to `"one bullet list per topic"` and re-run. Notice how the output format shifts.
+
+<!-- /cracktro:scene -->
 
 ### [Compile](https://github.github.com/gh-aw/reference/compilation-process/), push, and test
 
