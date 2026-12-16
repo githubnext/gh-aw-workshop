@@ -68,6 +68,16 @@ test("$list and $checkpoint pick one item; inputToOutput takes a say for its typ
   }
 });
 
+test("codeToTrace and codeToExplanation take a say for their code-only first beat", { skip: !K && "needs CRACKTRO_KINETIC" }, () => {
+  const lines = { $lines: { in: "p", match: "^add" } };
+  const base = { v: 1, title: "T", sources: { p: { $fence: { lang: "prompt" } } } };
+  const trace = { ...base, id: "t", use: "kinetic.codeToTrace", args: { code: { $src: "p" }, say: { $table: { row: "`key:`", col: "Purpose" } }, trace: [{ lines, text: "x", say: "first" }] } };
+  const why = { ...base, id: "w", use: "kinetic.codeToExplanation", args: { code: { $src: "p" }, say: "Read it.", points: [{ lines, text: "x" }] } };
+  const beats = d => checkMarkdown(page(d, SECTION), { kinetic: K }).directives[0].config.beats.map(b => b.say);
+  assert.deepEqual(beats(trace), ["A unique name for this slot.", "first"]);
+  assert.equal(beats(why)[0], "Read it.");
+});
+
 test("ignores directives inside fenced code", () => {
   const r = checkMarkdown(fence("markdown", `<!-- cracktro:scene {"v": 2} -->`));
   assert.equal(r.directives.length, 0);

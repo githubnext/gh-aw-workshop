@@ -28,8 +28,8 @@
     codeToArchitecture: { need: ["code", "nodes", "steps"], keys: ["label", "code", "nodes", "edges", "direction", "steps", "sizes"] },
     inputToOutput: { need: ["input", "output"], keys: ["label", "input", "output", "via", "say", "steps"], say: 1 },
     beforeToAfter: { need: ["before", "after"], keys: ["label", "title", "before", "after", "say", "compare"] },
-    codeToExplanation: { need: ["code", "points"], keys: ["label", "code", "points", "sizes", "title"] },
-    codeToTrace: { need: ["code", "trace"], keys: ["label", "code", "trace", "sizes", "title"] },
+    codeToExplanation: { need: ["code", "points"], keys: ["label", "code", "points", "sizes", "title", "say"], say: 0 },
+    codeToTrace: { need: ["code", "trace"], keys: ["label", "code", "trace", "sizes", "title", "say"], say: 0 },
   };
   const REGISTRY = ["kinetic.scene", "kinetic.diagram", ...Object.keys(PRESETS).map(p => `kinetic.${p}`)];
 

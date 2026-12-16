@@ -37,6 +37,40 @@ For each task below, decide whether it calls for an **agentic workflow** or a **
 > [!TIP]
 > Want to go deeper? [Side Quest: Agentic Workflows Deep Dive](side-quest-05-02-aw-deep-dive.md) covers more exercises, example output, the two-file structure, and concept checks.
 
+<!-- cracktro:scene {
+  "v": 1,
+  "id": "brief-three-answers",
+  "use": "kinetic.codeToTrace",
+  "kicker": "One sentence, three answers",
+  "title": {"$heading": true},
+  "notes": {
+    "summary": "A one-sentence task brief answers three questions: when the agent runs, what it reads and what it posts.",
+    "say": "This is Task B from the first exercise: the agent reads live data and judges it.",
+    "cue": "Ask a learner to read their brief aloud and point at each of the three answers."
+  },
+  "sources": {
+    "brief": {"$fence": {}}
+  },
+  "args": {
+    "code": {"title": "Task brief", "src": {"$src": "brief"}},
+    "title": "One run",
+    "say": {"$para": {"nth": 2}},
+    "trace": [
+      {"lines": {"$lines": {"in": "brief", "match": "^Each Monday"}},
+       "t": "", "kind": "info", "text": "Wakes on Monday morning (cadence)",
+       "say": "Cadence: the brief says when the agent wakes up."},
+      {"lines": {"$lines": {"in": "brief", "match": "^Each Monday"}},
+       "t": "", "kind": "tool", "text": "Reads last week's PRs (data source)",
+       "say": "Data source: the brief says what the agent reads."},
+      {"lines": {"$lines": {"in": "brief", "match": "^identify"}},
+       "t": "", "kind": "agent", "text": "Picks the three most-reviewed",
+       "say": "No fixed script picks these three. The agent judges."},
+      {"lines": {"$lines": {"in": "brief", "match": "^identify", "through": "Digest"}},
+       "t": "", "kind": "ok", "text": "Posts Weekly PR Digest (output format)",
+       "say": "Output format: the brief says what the agent posts when it's done."}
+    ]
+  }
+} -->
 ## Try it: write a one-sentence task brief
 
 Pick any routine task you do today that involves reading some data and writing a summary — a daily standup note, a weekly inbox digest, or a triage of support tickets. Write a one-sentence task brief for an agent to do it automatically.
@@ -58,6 +92,8 @@ as an issue with the title "Weekly PR Digest".
 
 > [!TIP]
 > Struggling to think of a task? Browse the [gh-aw issue-ops pattern](https://github.github.com/gh-aw/patterns/issue-ops/) for inspiration. You will write a real version of your brief in Step 7. **Still unsure?** Pause here and work through [Side Quest: Agentic Workflows Deep Dive](side-quest-05-02-aw-deep-dive.md). It gives you more classification practice, a vocabulary check, and a sample `.md` / `.lock.yml` pair before you continue to Step 6. **Have an idea but not the words?** The [gh-aw wizard](https://githubnext.github.io/gh-aw-wizard/) turns a few answers about your idea into a generator prompt you can paste into your AI agent later.
+
+<!-- /cracktro:scene -->
 
 ## :white_check_mark: Checkpoint
 
