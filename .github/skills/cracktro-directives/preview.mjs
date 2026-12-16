@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Renders every cracktro:scene directive in the deck and checks each step at projector size:
 // the slide registers, no console warning or page error, no visible text below the 28px floor,
-// and nothing spills out of the slide or out of a clipping box. Writes one screenshot per step.
+// nothing spills out of the slide or out of a clipping box, and no two diagram nodes touch. Writes one screenshot per step.
 // It serves the repository itself on a free loopback port and always stops the server before it exits.
 // Usage: node .github/skills/cracktro-directives/preview.mjs [--out dir] [--min px] [workshop/<page>.md | <scene-id>]...
 import { copyFileSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync } from "node:fs";
@@ -98,6 +98,18 @@ function measure({ id, min }) {
     if (cs.visibility === "hidden" || !el.getClientRects().length) continue;
     if (!/hidden|clip|auto|scroll/.test(cs.overflowX + cs.overflowY) || !el.textContent.trim()) continue;
     if (el.scrollWidth > el.clientWidth + 2 || el.scrollHeight > el.clientHeight + 2) issues.push(`clipped (${el.scrollWidth}x${el.scrollHeight} in ${el.clientWidth}x${el.clientHeight}): ${name(el)}`);
+  }
+  // Diagram nodes closer than `gap` px (or overlapping) read as one box on a projector.
+  const gap = 8;
+  for (const list of s.el.querySelectorAll(".kn-nodes")) {
+    const nodes = [...list.querySelectorAll(":scope > .kn-node")]
+      .filter(n => !n.classList.contains("kn-off") && getComputedStyle(n).visibility !== "hidden")
+      .map(n => ({ n, r: n.getBoundingClientRect() }));
+    for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
+      const a = nodes[i].r, b = nodes[j].r;
+      const dx = Math.max(b.left - a.right, a.left - b.right), dy = Math.max(b.top - a.bottom, a.top - b.bottom);
+      if (Math.max(dx, dy) < gap) issues.push(`nodes ${Math.max(dx, dy) < 0 ? "overlap" : `${Math.round(Math.max(dx, dy))}px apart`} (< ${gap}px): ${name(nodes[i].n)} / ${name(nodes[j].n)}`);
+    }
   }
   return { smallest: smallest === Infinity ? null : smallest, issues: [...new Set(issues)] };
 }
