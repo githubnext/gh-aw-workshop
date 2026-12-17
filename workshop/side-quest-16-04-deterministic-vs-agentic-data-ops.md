@@ -23,6 +23,8 @@ Use this quick test:
 
 You do not need one mode for the whole workflow. Most production workflows are hybrid.
 
+You can optionally explore [DeterministicOps](https://github.github.com/gh-aw/cracktro/#deterministic-ops) in the interactive presentation (cracktro) to see how repeated data-gathering prompts can become deterministic steps.
+
 ---
 
 ## Data-ops examples

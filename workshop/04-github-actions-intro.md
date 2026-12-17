@@ -67,6 +67,8 @@ You can also bring a **[self-hosted runner](https://github.github.com/gh-aw/refe
 
 </details>
 
+You can optionally explore [GitHub Actions, in five steps](https://github.github.com/gh-aw/cracktro/#actions-basics) in the interactive presentation (cracktro) to see triggers, jobs, runners, and steps in one view.
+
 ## Why This Matters for Agentic Workflows
 
 Traditional workflows execute a fixed script path. [Agentic workflows](https://github.github.com/gh-aw/introduction/overview/) still use the **same Actions foundation** — same triggers, same runner, same [permissions](https://github.github.com/gh-aw/reference/permissions/) model — but add an AI agent that reads your repository, reasons about it, and writes back through guardrailed outputs.

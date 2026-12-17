@@ -103,6 +103,8 @@ runs-on: ubuntu-latest
 
 The only change needed is the value of `runs-on:`.
 
+You can optionally explore [Every job runs on your runners, and the compiler enforces it](https://github.github.com/gh-aw/cracktro/#operator-owned-infrastructure) in the interactive presentation (cracktro) to see how `runs-on` moves the agent job and how the compiler can require self-hosted runners.
+
 ## :pencil2: Exercise: Update your frontmatter
 
 Update your workflow's `runs-on:` field to point at your self-hosted runner.

@@ -40,6 +40,8 @@ When your workflow repeats the same small job for many items, keep the parent ag
 
 A sub-agent is just a helper you define inside the same workflow file. In this step, you only need one syntax rule: start the helper with a level-2 heading that begins with `## agent:` and a backtick-wrapped name. Put the helper brief under that heading. If you want, add a short frontmatter block with fields such as `description` or `model`. Then call that helper by name from the parent workflow brief.
 
+You can optionally explore [Inlined Skills & Agents](https://github.github.com/gh-aw/cracktro/#inlined-skills-and-agents) in the interactive presentation (cracktro) to see focused work delegated to smaller-model agents.
+
 > :thinking: **Predict:** Look at your current workflow. Which instruction repeats once per issue, pull request, or file? Keep that answer in mind for the next section.
 >
 > [!TIP]
