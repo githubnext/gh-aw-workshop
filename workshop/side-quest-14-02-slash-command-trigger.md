@@ -19,6 +19,8 @@ Add a `/triage` slash command to an agentic workflow. When you comment `/triage`
 
 `slash_command:` starts a run when a comment or issue body begins with `/triage`. The command must be the **first word**. The `events:` field limits where the command works. Here, it works only on issues and issue comments, so it stays out of pull requests.
 
+You can optionally explore [Slash commands compile into guarded triggers](https://github.github.com/gh-aw/cracktro/#repo-commands) in the interactive presentation (cracktro) to see how one `slash_command:` line becomes real issue and comment triggers with a first-word guard.
+
 ### Create the triage workflow
 
 In your GitHub Copilot app session for the practice repository, ask the agent to create the workflow:

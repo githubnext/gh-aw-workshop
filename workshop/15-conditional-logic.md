@@ -160,6 +160,8 @@ This condition is embedded into the generated lock file during [compilation](htt
 
 <!-- /cracktro:scene -->
 
+You can optionally explore [Don’t Run the Agent](https://github.github.com/gh-aw/cracktro/#dont-run-the-agent) in the interactive presentation (cracktro) to see how cheap deterministic gates run first and skip the agent when there is nothing to do.
+
 ### Go further: chain conditions for a weekend skip
 
 Now that the commit-count condition is in place, you can extend the workflow to also skip on weekends. This exercise reinforces how to combine multiple conditions in a single `if:` expression.
