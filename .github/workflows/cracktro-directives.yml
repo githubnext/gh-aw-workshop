@@ -32,8 +32,8 @@ jobs:
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
-          CRACKTRO_SHA: 8e5bea7ec6202763ea0cfe58d048930533f1676e # v0.5.8, same pin as deploy-pages.yml
-        run: gh skill install githubnext/cracktro cracktro --pin "$CRACKTRO_SHA" --agent github-copilot --scope project
+          CRACKTRO_VERSION: v0.6.0 # same release as deploy-pages.yml
+        run: gh skill install githubnext/cracktro "skills/cracktro@$CRACKTRO_VERSION" --agent universal --force </dev/null
 
       - name: Test the checker
         run: node --test .github/skills/cracktro-directives/check.test.mjs

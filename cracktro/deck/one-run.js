@@ -1,19 +1,79 @@
 // #one-run: see slides.md for its summary and captions.
 window.CracktroDeck.slide({
   id: "one-run",
-  build: ({ h, aw, D, WF, SHORT, ev, markOf, svgEl, meas, steps, notes }) => {
+  build: ({ h, aw, WF, SHORT, svgEl, meas, steps, notes }) => {
     const a = WF["workshop-author"];
-    const x = D.excerpts.oneNode;
     const y = 120;
     const m = [
       aw.arrows("gwR"),
-      aw.box({ id: "r-trig", x: 90, y, icon: "calendar", cls: "gw-at1", evidence: ev("workshop-author: trigger", a.path, a.on, "Every 6 hours, unless an open workshop PR is already waiting for review.", [markOf(a.on, /schedule/), markOf(a.on, /skip-if-match/)]) }),
+      aw.box({
+        id: "r-trig", x: 90, y, icon: "calendar", cls: "gw-at1",
+        evidence: {
+          kind: "yaml",
+          title: "workshop-author: trigger",
+          file: ".github/workflows/workshop-author.md",
+          first: 4,
+          lines: [
+            "on:",
+            "  schedule: every 6 hours",
+            "  workflow_dispatch:",
+            "    inputs:",
+            "      focus:",
+            "        description: \"Optional: topic hint for the next step (e.g. 'codespace path', 'prerequisites'), or 'status' to list workshop progress\"",
+            "        required: false",
+            "        type: string",
+            "  skip-if-match: \"is:pr is:open label:workshop\"",
+          ],
+          mark: [5, 12],
+          note: "Every 6 hours, unless an open workshop PR is already waiting for review.",
+          href: "https://github.com/githubnext/gh-aw-workshop/blob/1f4a5b34f8a94cf3921df1ddebd55c4754c251b8/.github/workflows/workshop-author.md?plain=1#L4-L12",
+        },
+      }),
       aw.wire({ d: `M145 ${y} L330 ${y}`, color: "b", prefix: "gwR" }),
-      aw.agent({ id: "r-agent", x: 390, y, w: 210, label: "read-only", cls: "gw-at2", evidence: ev("workshop-author: one node per run", a.path, x, "The prompt limits each run to a single new workshop node.", x.first, "markdown") }),
+      aw.agent({
+        id: "r-agent", x: 390, y, w: 210, label: "read-only", cls: "gw-at2",
+        evidence: {
+          kind: "markdown",
+          title: "workshop-author: one node per run",
+          file: ".github/workflows/workshop-author.md",
+          first: 83,
+          lines: [
+            "# Workshop Author",
+            "",
+            "You are an expert workshop author and instructional designer specialising in developer education. Your mission is to **add exactly one new node per execution** — never more — to a hands-on workshop called **\"Learning GitHub Agentic Workflows\"**.",
+          ],
+          mark: [85],
+          note: "The prompt limits each run to a single new workshop node.",
+          href: "https://github.com/githubnext/gh-aw-workshop/blob/1f4a5b34f8a94cf3921df1ddebd55c4754c251b8/.github/workflows/workshop-author.md?plain=1#L83-L85",
+        },
+      }),
       aw.wire({ d: `M640 ${y} L790 ${y}`, color: "p", prefix: "gwR" }),
       aw.box({ id: "r-threat", x: 850, y, icon: "shieldCheck", cls: "gw-at3", tooltip: { title: "Threat detection", text: "A separate job checks the agent's proposed outputs before anything is written." } }),
       aw.wire({ d: `M905 ${y} L1090 ${y}`, color: "p", prefix: "gwR" }),
-      aw.box({ id: "r-pr", x: 1150, y, icon: "pr", cls: "gw-at4", evidence: ev("workshop-author: safe output", a.path, a.safe, "A draft pull request limited to workshop Markdown, closed after a day if nobody merges it.", [markOf(a.safe, /draft/), markOf(a.safe, /allowed-files/), markOf(a.safe, /expires/)]) }),
+      aw.box({
+        id: "r-pr", x: 1150, y, icon: "pr", cls: "gw-at4",
+        evidence: {
+          kind: "yaml",
+          title: "workshop-author: safe output",
+          file: ".github/workflows/workshop-author.md",
+          first: 30,
+          lines: [
+            "      policy: request-review",
+            "      exclude:",
+            "        - \"README.md\"",
+            "    allowed-files:",
+            "      - \"README.md\"",
+            "      - \"readme.md\"",
+            "      - \"workshop/*.md\"",
+            "      - \"workshop/**/*.md\"",
+            "    if-no-changes: warn",
+            "    expires: 1d",
+          ],
+          mark: [36, 39],
+          note: "The safe output limits changes to workshop Markdown and expires in one day.",
+          href: "https://github.com/githubnext/gh-aw-workshop/blob/1f4a5b34f8a94cf3921df1ddebd55c4754c251b8/.github/workflows/workshop-author.md?plain=1#L30-L39",
+        },
+      }),
       aw.wire({ d: `M1205 ${y} L1390 ${y}`, color: "b", prefix: "gwR" }),
       aw.maintainer({ x: 1450, y, w: 190, label: "Maintainer", cls: "gw-at5" }),
     ];
