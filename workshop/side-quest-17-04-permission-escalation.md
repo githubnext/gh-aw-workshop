@@ -20,7 +20,7 @@ Permission escalation means the agent ends up with **more authority than the tas
 
 Picture a workflow with one job: read open issues, read recent commits, and write a daily summary.
 
-Now picture that same workflow allowing the agent to open a pull request touching any file. A malicious issue body or a [prompt injection](https://github.github.com/gh-aw/introduction/architecture/#threat-model) could push the agent to edit `README.md` or change workflow files. You never asked for that.
+Now picture that same workflow allowing the agent to open a [pull request](https://github.github.com/gh-aw/reference/safe-outputs-pull-requests/#pull-request-creation-create-pull-request) touching any file. A malicious issue body or a [prompt injection](https://github.github.com/gh-aw/introduction/architecture/#threat-model) could push the agent to edit `README.md` or change workflow files. You never asked for that.
 
 That is the problem. The workflow author requested one level of authority. The configuration exposed a wider one.
 
@@ -30,7 +30,7 @@ That is the problem. The workflow author requested one level of authority. The c
 
 A classic CI/CD pipeline runs a fixed script. If the script says "run tests," it runs tests. It does not invent extra steps.
 
-An [agentic workflow](https://github.github.com/gh-aw/introduction/overview/) is different. You set boundaries up front. But the agent decides at runtime which tools to call and whether to use a write surface. Every extra permission is extra risk. If the task only needs read access, any open write path increases the [blast radius](https://github.github.com/gh-aw/introduction/architecture/#threat-model) of a misdirected agent.
+An [agentic workflow](https://github.github.com/gh-aw/introduction/overview/) is different. You set boundaries up front. But the agent decides at runtime which [tools](https://github.github.com/gh-aw/reference/tools/) to call and whether to use a write surface. Every extra permission is extra risk. If the task only needs read access, any open write path increases the [blast radius](https://github.github.com/gh-aw/introduction/architecture/#threat-model) of a misdirected agent.
 
 ---
 
@@ -45,6 +45,8 @@ gh-aw gives you three layers of least-privilege control:
 | `protected-files` in a write-enabled output | Which files need extra review before a change lands |
 
 For the full mental model behind these layers, read [Side Quest: Agentic Workflow Security Architecture (Explain Like You're 5)](side-quest-17-02-security-architecture.md).
+
+You can optionally explore [Untrusted in, sandboxed run, only declared writes out](https://github.github.com/gh-aw/cracktro/#safety-and-control) in the interactive presentation (cracktro).
 
 ---
 

@@ -2,7 +2,7 @@
 <!-- page-adventure: side-quest -->
 # Side Quest: Repository Poisoning via Agentic Write Access
 
-> _An agent granted `contents: write` can be tricked into committing backdoors or overwriting sensitive files — keeping the workflow read-only, and routing any genuine writes through a pull request, closes that door entirely._
+> _An agent granted `contents: write` can be tricked into committing backdoors or overwriting sensitive files — keeping the workflow read-only, and routing any genuine writes through a [pull request](https://github.github.com/gh-aw/reference/safe-outputs-pull-requests/#pull-request-creation-create-pull-request), closes that door entirely._
 
 ## :dart: Learning Objectives
 
@@ -45,6 +45,8 @@ Write access magnifies every read. If the agent can commit directly, a successfu
 ## How AW Defends Against It
 
 gh-aw gives you three layers to prevent repository poisoning.
+
+You can optionally explore [Every attack has to beat more than one wall](https://github.github.com/gh-aw/cracktro/#agentic-attacks) in the interactive presentation (cracktro).
 
 ### Declare [read-only permissions](https://github.github.com/gh-aw/reference/permissions/)
 
@@ -164,12 +166,12 @@ Open your workflow file from [Step 17](17-add-mcp-tools.md) and apply the follow
 1. Locate the `permissions:` block. If `contents: write` appears and your workflow does not commit files directly, change it to `contents: read`.
 2. If your workflow needs to propose changes, add a `safe-outputs: create-pull-request` block that includes an `allowed-files` list scoped to the paths your task should touch and a `protected-files.exclude` entry for `.github/workflows/**`.
 3. Add a `network.allowed-domains` block listing only the domains your workflow genuinely needs (for example `api.github.com`).
-4. Compile and run the workflow. Confirm the agent still completes its task without needing direct write access.
+4. [Compile](https://github.github.com/gh-aw/setup/cli/#compile) and run the workflow. Confirm the agent still completes its task without needing direct write access.
 
 <details>
 <summary>Expected outcome</summary>
 
-After hardening, your workflow frontmatter should contain no `contents: write`, no `toolsets: [everything]`, and at least one of the safe-output or network restrictions described above. The agent's output (issue comment, pull request, or summary) should be identical to before — only the write path changes.
+After hardening, your workflow frontmatter should contain no `contents: write`, no `toolsets: [everything]`, and at least one of the [safe-output](https://github.github.com/gh-aw/reference/safe-outputs/) or network restrictions described above. The agent's output (issue comment, pull request, or summary) should be identical to before — only the write path changes.
 
 </details>
 

@@ -67,6 +67,8 @@ Adopt these habits when you work with MCP servers:
 
 gh-aw helps by making you declare `tools:` explicitly, limit [network](https://github.github.com/gh-aw/reference/network/) destinations with `network.allowed`, and narrow what the workflow can write with `permissions:` and `safe-outputs`.
 
+You can optionally explore [MCP through the gateway](https://github.github.com/gh-aw/cracktro/#mcp-through-the-gateway) in the interactive presentation (cracktro).
+
 ## :white_check_mark: Checkpoint
 
 - [ ] I can describe the MCP supply chain risk in one sentence

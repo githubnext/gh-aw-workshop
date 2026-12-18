@@ -32,6 +32,8 @@ Classic CI pipelines emit predictable script output. Agentic workflows read free
 
 gh-aw keeps the agent read-only and limits which follow-up writes [`safe-outputs`](https://github.github.com/gh-aw/reference/safe-outputs/) may apply (see [Agentic Workflow Security Architecture (Explain Like You're 5)](side-quest-17-02-security-architecture.md) for the full security model).
 
+You can optionally explore [Safe outputs](https://github.github.com/gh-aw/cracktro/#safe-outputs) in the interactive presentation (cracktro).
+
 - **Explicit output surfaces via `safe-outputs`**
   The `safe-outputs` block declares every write action the workflow may apply. If a surface is not declared, the safe-output job cannot post to it.
 
@@ -44,7 +46,7 @@ safe-outputs:
 ---
 ```
 
-  This allows one comment, and only on an issue or pull request that already carries the `daily-status` label.
+  This allows one comment, and only on an issue or pull request that already carries the `daily-status` [label](https://github.github.com/gh-aw/reference/safe-outputs/#labels-assignments-reviews).
 
 - **Label scoping on comment targets**
   `required-labels:` scopes where the workflow may post. A workflow that reserves `daily-status` for one thread cannot be redirected to another unlabeled thread.

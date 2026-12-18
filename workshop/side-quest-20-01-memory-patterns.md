@@ -12,6 +12,8 @@
 
 `gh-aw` gives you two primitives for persisting state between workflow runs. They behave differently, store data in different places, and suit different use cases. This side quest walks through both in detail so you can pick the right one for your workflow — and know how to switch if your needs change.
 
+You can optionally explore [Agent memory](https://github.github.com/gh-aw/cracktro/#agent-memory) in the interactive presentation (cracktro).
+
 ---
 
 ## Why Memory Matters
@@ -81,7 +83,7 @@ tools:
 | `key:` | A unique name for this memory slot. Prefix it with your workflow name to avoid collisions if you have multiple workflows in the same repository. |
 | `ttl: 7d` | How long to keep cached data without a refresh. After 7 days of no runs the cache expires and the agent starts fresh. Common values: `1d`, `7d`, `30d`. |
 
-### `cache-memory` task brief example
+### `cache-memory` [task brief](https://github.github.com/gh-aw/reference/markdown/) example
 
 See the task brief example in [Make Your Workflow Remember Across Runs](20-persistent-memory.md) for a complete illustration of this pattern.
 

@@ -40,7 +40,7 @@ Run it from GitHub Actions.
 
 This block has three problems:
 
-- the agent name is invalid
+- the [agent name](https://github.github.com/gh-aw/reference/inline-sub-agents/#name-constraints) is invalid
 - the `engine` [frontmatter field](https://github.github.com/gh-aw/reference/frontmatter/) does not belong in a sub-agent
 - the block is in the wrong place
 

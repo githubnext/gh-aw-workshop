@@ -1,12 +1,14 @@
 <!-- page-journey: all -->
 <!-- page-adventure: side-quest -->
-# Side Quest: How A/B Experiment Round-Robin Assignment Works
+# Side Quest: How [A/B Experiment](https://github.github.com/gh-aw/reference/experiments/) Round-Robin Assignment Works
 
 > _Optional: take this detour if you want a deeper walkthrough of the [round-robin](https://github.github.com/gh-aw/experimental/experiments/#statistical-balancing) mechanism behind `experiments:`, then return to [Step 23](23-ab-experiments.md)._
 
 ## :dart: What You'll Do
 
-You'll look under the hood of `experiments:` assignment and learn exactly what gh-aw does on every run, so you can predict which variant comes next and read the `experiment` [artifact](https://github.github.com/gh-aw/reference/artifacts/#quick-reference) with confidence.
+You'll look under the hood of `experiments:` assignment and learn exactly what gh-aw does on every run, so you can predict which [variant](https://github.github.com/gh-aw/reference/experiments/#using-variants-in-the-prompt) comes next and read the `experiment` [artifact](https://github.github.com/gh-aw/reference/artifacts/#quick-reference) with confidence.
+
+You can optionally explore [A/B test the agent. Guardrails can veto the winner.](https://github.github.com/gh-aw/cracktro/#experiments-graders-and-evals) in the interactive presentation (cracktro).
 
 ## Understand how the [round-robin](https://github.github.com/gh-aw/experimental/experiments/#statistical-balancing) works
 
@@ -22,7 +24,7 @@ On each run, gh-aw:
 2. Picks the variant with the lowest invocation count (ties are broken by first-in-array order).
 3. Saves the updated counts.
 4. Uploads the `experiment` [artifact](https://github.github.com/gh-aw/reference/artifacts/).
-5. Injects the selected variant into your template conditionals.
+5. Injects the selected variant into your [template conditionals](https://github.github.com/gh-aw/reference/templating/#conditional-markdown).
 
 ## Predict assignment order
 

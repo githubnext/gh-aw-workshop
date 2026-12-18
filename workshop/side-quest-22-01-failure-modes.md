@@ -1,6 +1,6 @@
 <!-- page-journey: all -->
 <!-- page-adventure: advanced -->
-# Side Quest: Recognizing Common Agentic Workflow Failure Modes
+# Side Quest: Recognizing Common [Agentic Workflow](https://github.github.com/gh-aw/introduction/overview/) Failure Modes
 
 > _Before you can fix a broken run, you need a name for what went wrong — this primer gives you four._
 
@@ -23,10 +23,12 @@ Agentic workflows can fail for several reasons:
 |---|---|---|
 | **Empty data** | No open issues to summarise | Agent produces a vague or empty report |
 | **Tool error** | GitHub API rate-limit hit mid-run | Agent stops mid-task without writing output |
-| **Timeout** | Complex reasoning takes too long | Workflow job is cancelled by Actions |
+| **[Timeout](https://github.github.com/gh-aw/reference/frontmatter/#run-configuration-run-name-runs-on-runs-on-slim-timeout-minutes)** | Complex reasoning takes too long | Workflow job is cancelled by Actions |
 | **Prompt drift** | Instructions are ambiguous | Agent takes an unexpected code path |
 
 Recognising these patterns helps you write instructions that stay on track — most workflow bugs are one of these four things, not something exotic.
+
+You can optionally explore [It’s ok to say no(op)](https://github.github.com/gh-aw/cracktro/#its-ok-to-noop) in the interactive presentation (cracktro).
 
 The diagram below shows how these failure modes map to three mitigations: a defensive brief, a `timeout-minutes` setting, and a fallback [safe-output](https://github.github.com/gh-aw/reference/safe-outputs/).
 

@@ -13,12 +13,14 @@
 
 `gh aw audit` generates a Markdown report that covers:
 
-- **Run metadata** — workflow name, trigger, engine, and model
+- **Run metadata** — workflow name, [trigger](https://github.github.com/gh-aw/reference/triggers/), [engine](https://github.github.com/gh-aw/reference/engines/), and model
 - **Agent AIC** — total [AI Credits](https://github.github.com/gh-aw/reference/cost-management/#ai-credits-aic) consumed by the agent turn
 - **Threat-detection AIC (⌖ AIC)** — credits consumed by the [firewall](https://github.github.com/gh-aw/reference/sandbox/#awf-agent-workflow-firewall)'s threat-detection model, reported separately from agent inference
 - **[MCP tool calls](https://github.github.com/gh-aw/guides/mcps/)** — each tool the agent invoked, with any errors
-- **[Threat detection](https://github.github.com/gh-aw/reference/threat-detection/#how-it-works) verdict** — whether prompt injection, secret leak, or malicious patch was detected
+- **[Threat detection](https://github.github.com/gh-aw/reference/threat-detection/#how-it-works) verdict** — whether [prompt injection](https://github.github.com/gh-aw/reference/threat-detection/), secret leak, or malicious patch was detected
 - **[Safe outputs](https://github.github.com/gh-aw/reference/safe-outputs/)** — every safe-output declaration the agent emitted
+
+You can optionally explore [Every engine writes one record that audit, graders and agents all read](https://github.github.com/gh-aw/cracktro/#unified-agent-session) in the interactive presentation (cracktro).
 
 ## Artifact files explained
 
@@ -50,7 +52,7 @@ The **⌖ AIC** column in `gh aw logs` output shows credits consumed by the thre
 
 ## Adding a blocked domain to [network.allowed](https://github.github.com/gh-aw/reference/network/#configuration)
 
-If the firewall blocked a domain your workflow needs, add it to `network.allowed` in your workflow frontmatter and recompile:
+If the firewall blocked a domain your workflow needs, add it to `network.allowed` in your workflow [frontmatter](https://github.github.com/gh-aw/reference/frontmatter/) and recompile:
 
 ```markdown
 ---
