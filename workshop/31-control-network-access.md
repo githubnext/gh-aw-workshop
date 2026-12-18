@@ -86,7 +86,7 @@ You'll add a `network:` section to one of your workflows so the agent can reach 
 
 ## :clipboard: Before You Start
 
-- A compiled workflow from [Step 7](07-your-first-workflow.md) in your Codespace
+- A compiled workflow from [Step 7](07-your-first-workflow.md) in your practice repository
 - Familiarity with reading a run summary from [Step 8b](08b-interpret-your-run.md)
 
 ## Steps
@@ -97,16 +97,10 @@ Agentic workflows run behind a [firewall](https://github.github.com/gh-aw/refere
 
 ### Ask your agent to add an allowlist
 
-Start your AI agent in the Codespace terminal:
-
-```bash
-gh copilot
-```
-
-Then pass it this prompt:
+In your GitHub Copilot app session for the practice repository, ask:
 
 ```prompt
-/agentic-workflows Update my daily-status workflow so it can only reach github.com and api.github.com, and nothing else.
+Use the `agentic-workflows` skill to update my daily-status workflow so it can only reach github.com and api.github.com, and nothing else.
 ```
 
 ### Review the frontmatter

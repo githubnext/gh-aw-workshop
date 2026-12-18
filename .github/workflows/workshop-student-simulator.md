@@ -241,7 +241,7 @@ Read `/tmp/gh-aw/cache-memory/profiles.json` to load the student profiles. Each 
 - `background` — role background: `no-coding` (no software development background) | `web-dev` (frontend/full-stack web developer) | `backend-dev` (backend/systems developer) | `devops` (DevOps engineer/SRE) | `data-science` (data scientist/ML engineer) | `enterprise-dev` (enterprise developer using GHE/GHES with self-hosted runners) | `enterprise-devops` (senior DevOps/platform engineer managing self-hosted runner fleets) | `program-manager` (program/product manager evaluating agentic workflows)
 - `goal` — `personal-learning` | `work-project` | `team-evaluation` | `teaching-others`
 - `ui_preferred` — `true` if the student prefers using the GitHub web UI over the terminal; `false` if they prefer the CLI
-- `tool` — preferred agentic tool entry point: `cli` (uses the `gh aw` CLI extension in a terminal) | `vscode` (uses VS Code with the GitHub Copilot extension) | `CCA` (prefers GitHub Copilot Cloud Agent, but follows the workshop's required Codespace route for core activities)
+- `tool` — preferred agentic tool entry point: `cli` (uses the `gh aw` CLI extension in a terminal) | `vscode` (uses VS Code with the GitHub Copilot extension) | `CCA` (prefers GitHub Copilot Cloud Agent, but follows the workshop's required Copilot app route for core activities)
 - `runs` — number of prior simulation runs (accumulated across days)
 - `successes` — number of prior successful completions
 
@@ -259,7 +259,7 @@ For each student in the generated cohort, simulate their experience step-by-step
 2. Build a candidate set from the five highest-dropout steps and the five lowest-scoring curriculum steps.
 3. Semantically score and rank every candidate using the `stateReadiness`, `pathClarity`, and `recoverySupport` dimensions defined below, then select the three highest-risk steps for detailed analysis.
 4. Inspect every workshop page mapped to each selected step, plus the preceding activities that produce its required state, before writing `/tmp/gh-aw/agent/sim/data/agent-step-insights.json`.
-5. A simulated step may map to several pages; do not treat a file limit as a step limit. For example, inspect the learner's Step 7 Codespace authoring pages and the shared Step 7d model-access activity before adjusting Step 8.
+5. A simulated step may map to several pages; do not treat a file limit as a step limit. For example, inspect the learner's Step 7 app-session authoring pages and the shared Step 7d workflow-billing activity before adjusting Step 8.
 
 Evaluate content assumptions semantically instead of inferring state from keyword counts. Use one focused yes/no question per assumption, answer only `YES`, `NO`, or `UNKNOWN`, and cite `file:line` evidence. Copy each step's `contentHash` from the baseline output into `evaluatedContentHash`. The simulator ignores evaluations when that hash does not match the current mapped page content, so page edits require fresh evaluations.
 
@@ -319,7 +319,7 @@ Use this JSON shape:
   - `workflow_published_terminal`
   - `copilot_centralized_billing_configured`
   - `copilot_personal_billing_configured`
-- Evaluate the Codespace terminal path using its instructions and checkpoint. A nearby keyword or optional suggestion is not enough.
+- Evaluate the GitHub Copilot app setup path using its instructions and checkpoint. A nearby keyword or optional suggestion is not enough.
 - For `workflow_published_*`, confirm that both the source `.md` and generated `.lock.yml` reach the repository's default branch.
 - For each billing assumption, confirm the content selects that billing method, applies its matching permission or secret configuration, recompiles after changes, and commits the resulting source and lock files.
 - Use `UNKNOWN` when the mapped pages do not provide enough evidence. `UNKNOWN` does not update state.
@@ -410,7 +410,7 @@ For each student whose `successRate` < 1.0, note:
 - Likely reason (based on profile **and** content): derive from the student's `level`, `background`, `personality`, `tool`, and `ui_preferred` in relation to `stepContentById[step]`. Use `failureCategoriesByStep` as the source of truth for the top reason; do **not** infer failure reasons from lexical signals such as `authDemand` or introduce side-quest credentials into the baseline analysis.
 
 **Edge cases to flag:**
-- `ui_preferred: true` students adapting to the required Codespace terminal
+- `ui_preferred: true` students adapting to local Git and GitHub CLI setup while using the app's interactive repository session
 - Codespaces learners choosing the optional CLI trigger path and hitting `actions:write` friction
 - Enterprise/proxy environments adding friction to setup steps; do not recommend restoring a parallel browser-only core route
 - Browser-driven steps (Actions tab) require no local Copilot credentials; only flag auth problems when `failureCategoriesByStep` confirms that runtime failure after the model-access activity
@@ -418,7 +418,7 @@ For each student whose `successRate` < 1.0, note:
 
 For students whose `successRate` < 0.50, also enrich the pain-point description from the student profile:
 - **`level` / `background` / `goal`**: match assumed knowledge, domain fit, and motivation; `team-evaluation` exits early, `teaching-others` persists
-- **`tool` / `ui_preferred`**: assess whether the step clearly signals the required Codespace terminal transition
+- **`tool` / `ui_preferred`**: assess whether the step clearly signals the required local app session and CLI setup
 - **`personality` / prior runs**: `methodical` reads carefully, `confused` needs guidance, `impatient` skips; higher prior `successes` predicts better outcomes
 
 ### Aggregate and analyse results

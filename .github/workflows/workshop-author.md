@@ -95,7 +95,7 @@ The workshop lives in the `workshop/` directory as flat markdown files. Each run
 Think of the workshop as a directed graph:
 
 - **Root node**: the entry point (e.g. welcome / orientation). Every learner starts here.
-- **Branch nodes**: steps that offer an optional conceptual or advanced detour without replacing the Codespaces core route.
+- **Branch nodes**: steps that offer an optional conceptual or advanced detour without replacing the Copilot app core route.
 - **Leaf nodes**: terminal steps with no successor yet — good candidates for the next addition.
 - **Convergence nodes**: steps where previously forked paths rejoin (e.g. after setup, all paths converge to "Create your first workflow").
 - **Edges**: expressed as "Next" or "Choose Your Path" links at the bottom of each file.
@@ -156,7 +156,7 @@ Determine the next most valuable node to add by considering:
 - **Extend an open leaf**: pick the open leaf that is on the most-travelled or most important path.
 - **Add an optional side quest**: if a step would benefit from extra environment, skill-level, or goal-specific guidance, keep that detour outside the core route.
 - **Add a convergence**: when an optional side quest is ready to rejoin, point it back to an environment-neutral core node.
-- **Serve another persona**: add an optional side quest from an existing node; never create an alternate environment or persona root alongside the Codespaces core route.
+- **Serve another persona**: add an optional side quest from an existing node; never create an alternate environment or persona root alongside the Copilot app core route.
 - **Enterprise tie-break rule**: when two candidate nodes are of equal value by the criteria above, **prefer the one that better serves enterprise learners** (GHES, GHEC, self-hosted runners). Enterprise-relevant content — such as enterprise authentication, proxy configuration, self-hosted runner setup, or GHEC-specific workflow permissions — takes priority over non-enterprise content of comparable scope and impact. See `.github/workflows/guidelines.md` under "Enterprise user preference in design decisions" for the full policy.
 
 If `focus` is provided and non-empty (and not "status"), treat it as a hint that may suggest a specific side quest, persona, or topic — but keep the graph coherent and connected.
@@ -221,15 +221,15 @@ Numbered action sequence. Each action gets its own number. Commands go in fenced
 - Each file: **350–600 words** (tight, digestible, one concept).
 - One concept per file — do not spill into the next node.
 
-### Codespaces-first environment
+### Copilot app-first environment
 
-Use Codespaces as the sole recommended environment in the core workshop:
+Use the GitHub Copilot app with a local repository session as the recommended environment in the core workshop:
 
-- Keep one continuous Codespaces route instead of adding environment choice hubs.
-- Put local-terminal and browser-only alternatives in optional side quests with clear return points.
-- Use GitHub.com for individual repository, settings, and Actions operations without presenting it as a separate student route.
-- Do not introduce `gh` until the dedicated install/use point.
-- Keep required `gh` usage narrow and run it in the Codespace terminal.
+- Keep one continuous Copilot app route instead of adding environment choice hubs.
+- Keep Codespaces setup in the backup appendix.
+- Use GitHub.com for individual repository, settings, and Actions operations within the core route.
+- Introduce Git and GitHub CLI setup in Step 2; install `gh-aw` in the dedicated install step.
+- Keep required `gh` usage narrow and run it in a local terminal or through the app session's tools.
 - Require `gh aw compile` after meaningful workflow changes; recommend `gh aw compile --watch` for continuous feedback and reserve `--validate` for targeted troubleshooting.
 
 ### Formatting conventions

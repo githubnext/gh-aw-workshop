@@ -1,29 +1,29 @@
 # Shared Workshop Authoring Guidelines
 
-Use these rules across workshop authoring/editing workflows to keep the tutorial beginner-friendly and centered on one consistent Codespaces journey.
+Use these rules across workshop authoring/editing workflows to keep the tutorial beginner-friendly and centered on one consistent GitHub Copilot app journey.
 
 ## Workshop delivery assumptions
 
-These guidelines assume the standard delivery context for GitHub- and Microsoft-organized workshops: learners arrive through the **golden-ticket provisioning system**, which creates a temporary workshop org and handles all billing. Write all core workshop content against these baseline assumptions:
+These guidelines assume learners use the **GitHub Copilot app** with a local repository session as the core path. GitHub- and Microsoft-organized workshops may also use the **Golden Ticket** provisioning system, which creates a temporary workshop org and handles billing. Write all core workshop content against these baseline assumptions:
 
-- **Codespace is already open.** Learners start from a pre-launched Codespace inside their provisioned practice repository. Do not add environment-creation steps (local Git setup, SSH key generation, manual Codespace creation) to the core route.
-- **Copilot CLI is the primary AI surface.** Use `gh copilot` (Copilot CLI in the Codespace terminal) as the default agent surface for every AI-assisted task in the core workshop. Side quests may cover Copilot Chat, IDE extensions, or other surfaces as alternatives.
+- **Copilot app is the primary AI surface.** Use an interactive GitHub Copilot app session connected to the learner's practice repository for every AI-assisted task in the core workshop.
+- **Local command-line tools are required.** Learners install Git and the GitHub CLI in the setup step, then use the app's local session and their computer's terminal for `gh` and `git` commands. Keep Codespaces as a backup appendix, not the core environment.
 - **Org provisioning and billing:** See [Golden-Ticket Workshop Surfaces](#golden-ticket-workshop-surfaces) for the maintained provisioning and billing guidance.
-- **Practice repository is pre-created.** Each learner's practice repository exists before they begin. Learners never fork, clone, or create it manually during a golden-ticket workshop session.
+- **Practice repository:** Learners create a practice repository during setup unless their instructor or Golden Ticket has already provisioned one.
 
-## Codespaces-first tooling progression
+## App-first tooling progression
 
-- Use Codespaces as the sole recommended environment in the core workshop.
-- Do not require `gh` installation/authentication in early shared steps unless a command in that same step truly requires it.
-- Delay `gh` setup and `gh-aw` install requirements until the latest practical point (typically the dedicated install step or later).
-- Keep `gh` command volume focused, then run required CLI commands in the Codespace terminal.
-- Put local-terminal and browser-only alternatives in clearly labeled side quests instead of branching the core journey.
+- Use the GitHub Copilot app with a local repository session as the recommended environment in the core workshop.
+- Introduce Git and the GitHub CLI in the app setup step; require `gh auth login` only when a command needs authenticated CLI access.
+- Install Git and the GitHub CLI in the app setup step, but delay the `gh-aw` extension requirement until the dedicated install step.
+- Keep `gh` command volume focused, then run required CLI commands in a local terminal or through the app session's tools.
+- Keep Codespaces setup in the clearly labeled backup appendix.
 
-## Codespaces-first instruction design
+## App-first instruction design
 
-- Keep the core route in Codespaces, even when an individual action opens the repository, settings, or Actions page on GitHub.com.
-- Do not describe a GitHub.com action as a separate browser-only student route.
-- Keep required terminal instructions concise and explicit.
+- Keep the core route in the GitHub Copilot app, even when an individual action opens the repository, settings, or Actions page on GitHub.com.
+- Treat the app session as the authoring surface and the GitHub Actions run as a separate production workflow execution.
+- Keep required local terminal instructions concise and explicit.
 - For workflow dispatch, always teach GitHub Actions UI dispatch first; mention CLI dispatch only as an advanced option.
 
 ## Prerequisite discipline
@@ -34,29 +34,28 @@ These guidelines assume the standard delivery context for GitHub- and Microsoft-
 
 ## Learner empathy
 
-- Assume many learners are new to terminal workflows.
+- Assume many learners are new to local terminal workflows.
 - Keep command-heavy content narrow, purposeful, and optional when possible.
-- When terminal use is unavoidable, point learners to Codespaces as a low-friction bridge.
+- When a learner cannot install local tools or needs a hosted environment, point them to the Codespaces backup appendix.
 
 ## AI agent guidance
 
-- Prefer the **AI agent that runs your agentic workflows** (such as Copilot, Claude, or Codex) as the recommended prompt surface for all agentic workflow tasks. In the core workshop, "Copilot" always means **Copilot CLI (`gh copilot`) in the terminal already open in the learner's Codespace**, not a GitHub.com prompt surface and not an IDE extension. Using the same agent locally during authoring and testing gives learners behavior that matches production — unlike Copilot Chat (Agent Mode) in an IDE, which runs in a different harness and may behave differently. Side quests may introduce alternative surfaces, but never the core route.
+- Use an interactive **GitHub Copilot app** session connected to the practice repository as the prompt surface for core workflow-authoring tasks. Do not require `gh copilot`; the app supports repository agent skills such as `.github/skills/agentic-workflows/`.
 - When a learner is using their AI agent, tell them what prompt to pass; do **not** present shell commands as though they run inside the agent chat.
-- If a learner needs to start Copilot from the terminal, explicitly separate the launch command (for example `gh copilot`) from the prompt they should paste next.
 - Use `prompt` as the fenced code block language for prompts passed to an AI agent so the rendered workshop clearly distinguishes agent input from terminal commands and other code.
-- When the task is to create, edit, debug, or upgrade an agentic workflow, always route learners through their AI agent with the `/agentic-workflows` skill.
-- Do **not** recommend manual workflow editing as the primary instruction path; use the AI agent + `/agentic-workflows` prompts instead.
-- If a step still requires separate terminal work (for example `gh aw init` or `gh aw compile`), clearly separate the terminal action from the agent prompt so learners know which surface to use for each action.
-- Keep every prompt shown in a workshop page **simple: a single clear sentence** that a human would write in one shot. Avoid multi-part instructions, bullet-formatted prompts, or over-engineered phrasing inside the prompt block itself. If the task is complex, let the `/agentic-workflows` skill handle decomposition — the learner's input stays short and natural.
+- When the task is to create, edit, debug, or upgrade an agentic workflow, route learners through the app agent with the `agentic-workflows` skill.
+- Do **not** recommend manual workflow editing as the primary instruction path; tell learners to ask the app agent to use the `agentic-workflows` skill.
+- If a step still requires separate terminal work (for example `gh aw init` or `gh aw compile`), clearly separate the command-line action from the app prompt so learners know which surface to use for each action.
+- Keep every prompt shown in a workshop page **simple: a single clear sentence** that a human would write in one shot. Avoid multi-part instructions, bullet-formatted prompts, or over-engineered phrasing inside the prompt block itself. If the task is complex, let the `agentic-workflows` skill handle decomposition — the learner's input stays short and natural.
 
 ## Golden-Ticket Workshop Surfaces
 
-- The golden-ticket workshop is the fully preconfigured beginner path: Copilot, repository setup, and Codespaces bootstrapping are prepared ahead of time.
+- The golden-ticket workshop is the fully preconfigured beginner path: Copilot access and repository setup are prepared ahead of time.
 - **Org provisioning and billing are handled by the golden-ticket system.** For GitHub- and Microsoft-organized workshops, the provisioning tooling creates a temporary workshop org, assigns Copilot seats to all participants, and covers billing for the duration. Do not add billing setup, payment method configuration, Copilot seat assignment, or org creation instructions to any core workshop step — those are prerequisites the golden-ticket system satisfies before learners open the first page.
 - Some workshop content is intentionally reused in golden-ticket workshop surfaces such as an org profile README and a learner-repository Codespaces launcher.
 - The maintained golden-ticket workshop assets live on the `golden-ticket-workshop` branch under `.github/participant-template/` plus `.github/workflows/create-participants-repo.yml`. During org provisioning, that branch is copied into the provisioned org's `.github-private` repository.
 - When you change workshop onboarding language that should also appear in those golden-ticket surfaces, update the marked source blocks in `workshop/00-welcome.md` and have the responsible agent check whether the `golden-ticket-workshop` branch also needs a corresponding update.
-- When an agent edits onboarding, setup, Codespaces, or early navigation content on `main`, it should explicitly assess downstream impact on `golden-ticket-workshop` and either update the affected branch assets or state why no branch change is needed.
+- When an agent edits onboarding, setup, app usage, or early navigation content on `main`, it should explicitly assess downstream impact on `golden-ticket-workshop` and either update the affected branch assets or state why no branch change is needed.
 - Treat `workshop/00-welcome.md` as the source only for intentionally shared workshop framing and onboarding copy, not for page structure.
 - Treat the golden-ticket participant `README.md` as a separate launcher artifact for the preconfigured beginner experience, not as a structural mirror of `workshop/00-welcome.md`.
 - Keep the ending call-to-action intentionally different: `workshop/00-welcome.md` should continue learners into the next workshop step, while the golden-ticket participant `README.md` should direct them into the precreated repository and Codespaces flow.
@@ -271,9 +270,9 @@ Multi-line callout (summary + body):
 > </details>
 ```
 
-## Step ordering: environment before tools, credentials before running
+## Step ordering: app setup before tools, credentials before running
 
-- Do not instruct learners to install `gh` or `gh-aw` before the recommended Codespace is open. Local installation belongs in a side quest and must still come after local environment setup.
+- Do not instruct learners to install `gh-aw` before the dedicated install step. Git, GitHub CLI, and Copilot app setup belong in Step 2.
 - Always guide learners to trigger manual workflow runs from the GitHub Actions web UI.
 - If a step includes `gh aw run`, present it as an optional advanced path only and place credential setup (`gh auth login`) before the CLI-trigger instructions. Learners can verify their Copilot access is included in their authentication by running `gh auth status` and confirming the `github.com` token includes the `read:org` scope or that a Copilot subscription is active under their account (covered in [Install the gh-aw CLI Extension](../../workshop/06-install-gh-aw.md)).
 
@@ -287,16 +286,15 @@ Multi-line callout (summary + body):
 
 - Do **not** list Node.js as a prerequisite or required tool anywhere in the workshop.
 - Do **not** include `node --version` checks or Node.js install steps in any activity or setup step.
-- Node.js is incidentally present in Codespaces but learners must never be told they need to install or verify it.
+- Node.js may be available in some environments but learners must never be told they need to install or verify it.
 - If a step currently references Node.js, remove that reference and update any associated checkpoint items.
 
-## Core route and environment side quests
+## Core route and environment appendix
 
-- Keep one uninterrupted Codespaces route through the core curriculum; do not add environment choice hubs.
-- Put local-terminal or browser-only alternatives in `side-quest-NN-MM-<slug>.md` files and label them optional.
-- Give each environment side quest a clear return point to the core workshop.
-- Keep shared terminal steps environment-neutral when local side-quest learners rejoin them.
-- Treat GitHub.com pages as action surfaces within the Codespaces journey, not as separate student paths.
+- Keep one uninterrupted GitHub Copilot app route through the core curriculum; do not add environment choice hubs.
+- Keep Codespaces setup in the backup appendix. Do not frame it as an equal or recommended alternative.
+- Keep shared terminal steps usable from the learner's local computer or the Codespaces appendix.
+- Treat GitHub.com pages as action surfaces within the app journey, not as separate student paths.
 - Guide learners to compile after each meaningful workflow change with `gh aw compile`. Recommend `gh aw compile --watch` as an optional continuous-feedback mode.
 
 ### Compile defaults
@@ -306,8 +304,8 @@ Multi-line callout (summary + body):
 
 ### Compile checkpoints
 
-- In the core Codespaces route, place a compile checkpoint after each meaningful addition to the workflow file.
-- A browser-only side quest may delegate compilation to an agent, but must say who compiles and commits the lock file.
+- In the core app route, place a compile checkpoint after each meaningful addition to the workflow file.
+- An app-agent prompt may delegate compilation to the skill, but must make clear that the learner reviews and commits the source and lock file.
 
 ## Git staging: always use `git add .`
 
@@ -332,7 +330,7 @@ When two workshop design choices are of equal or comparable value, **favor the o
 - **Path prioritization**: when two candidate nodes or improvements are comparable in scope and impact, choose the one that closes a gap for enterprise learners first.
 - **Default examples**: when selecting a code example, URL, or configuration snippet and multiple options are valid, prefer one that works in both github.com and enterprise environments (for example, avoid hardcoded `github.com` URLs where an enterprise base URL would be needed).
 - **Credential and network guidance**: when documenting authentication, token, or network steps, include enterprise-specific notes (SSO, SAML, proxy configuration) alongside the standard path — even when they are not the primary path.
-- **Tie-breaking for individual actions**: when both GitHub.com and Codespace terminal instructions work within the core route, prefer the approach that is reliable in enterprise environments.
+- **Tie-breaking for individual actions**: when both GitHub.com and local terminal instructions work within the core route, prefer the approach that is reliable in enterprise environments.
 - **Side-quest and branch selection**: when choosing which optional content to add next, enterprise-relevant topics (self-hosted runners, GHES configuration, enterprise authentication) take precedence over non-enterprise topics of equal priority.
 
 This rule does not override clearly superior choices for all learners. It is a tie-breaker, not an absolute reorder of priorities.
@@ -360,10 +358,10 @@ The workshop docs are rendered with GFM emoji support: `:emoji_name:` shortcodes
 
 Before finalizing workshop edits, quickly confirm that:
 
-- The core route remains Codespaces-only; environment alternatives remain side quests.
-- Early steps do not require `gh` before it is truly needed.
+- The core route uses the GitHub Copilot app and local tools; Codespaces remains a backup appendix.
+- Step 2 installs Git and the GitHub CLI; `gh-aw` installation remains at the dedicated install step.
 - Node.js is not listed as a prerequisite.
-- All AI-assisted tasks in the core route use Copilot CLI (`gh copilot`) — not Copilot Chat on GitHub.com or IDE extensions.
+- All AI-assisted tasks in the core route use the GitHub Copilot app and its repository session.
 - No core step contains billing setup, payment method configuration, Copilot seat assignment, or org creation instructions (those are handled by the golden-ticket provisioning system).
 - The responsible agent has checked whether any onboarding or setup changes also require updates on the `golden-ticket-workshop` branch.
 
@@ -470,13 +468,8 @@ Rules:
 Example patterns:
 
 ```markdown
-<!-- journey: codespace -->
-> [!TIP]
-> Using a Codespace? Continue to [Step 2a](02a-setup-codespace.md).
-<!-- /journey -->
-
-<!-- journey: local -->
-**Next:** [Set Up Your Local Terminal](side-quest-02-01-local-terminal.md)
+<!-- journey: all -->
+**Next:** [Set Up the GitHub Copilot App](02a-setup-copilot-app.md)
 <!-- /journey -->
 ```
 
@@ -487,14 +480,14 @@ Example patterns:
 | `terminal` | Any terminal user — Codespace or local |
 | `codespace` | Codespace-specific instructions (subset of `terminal`) |
 | `local` | Local terminal-specific instructions (subset of `terminal`) |
-| `copilot` | Copilot-specific instructions, usually Copilot CLI users |
+| `copilot` | Copilot-specific instructions, usually GitHub Copilot app users |
 
 Rules for assigning `journey`:
 
 - Use `all` for shared hub pages and conceptual introductions that every learner reads.
-- Use `terminal` for pages where the primary instructions require a shell (Codespace or local). Use `codespace` or `local` only when the content is specific to one of those environments and would not apply to the other.
+- Use `terminal` for pages where the primary instructions require a shell (local or Codespaces appendix). Use `codespace` or `local` only when the content is specific to one of those environments and would not apply to the other.
 - Use `ui` for pages written exclusively for learners who stay in the GitHub browser UI.
-- Use `copilot` for pages that target a Copilot-specific surface, usually Copilot CLI and only exceptionally the Copilot app, CCA, or another dedicated Copilot environment.
+- Use `copilot` for pages that target a Copilot-specific surface, usually the GitHub Copilot app, Copilot CLI, or Copilot Cloud Agent.
 
 ### `adventure` — content category
 
@@ -523,7 +516,9 @@ Describes the role the page plays in the overall workshop structure.
 | `10b-*`, `11b-*` | `all` or split by sub-path | `scenario-b` |
 | `10c-*`, `11c-*` | `all` or split by sub-path | `scenario-c` |
 | `11d-*` | `copilot` | `scenario-d` |
-| `02a-*`, `06a-*` | `codespace` | `setup` |
+| `02a-*` | `all` | `setup` |
+| `appendix-codespaces.md` | `all` | `setup` |
+| `06a-*` | `codespace` | `setup` |
 | `side-quest-NN-MM-<slug>.md` | varies (see below) | `side-quest` |
 
 Side quest `journey` assignment:
@@ -532,7 +527,7 @@ Side quest `journey` assignment:
 - `local` — content is specific to the optional local terminal route (e.g., `side-quest-02-01-local-terminal.md`).
 - `codespace` — content addresses a Codespaces-specific error or configuration (e.g., `side-quest-08-01-codespaces-actions-write.md`).
 - `ui` — content is only applicable to a browser-only side quest (e.g., `side-quest-06-03c-copilot-github-token-ui-only.md`).
-- `copilot` — content is specific to a Copilot-focused environment such as Copilot CLI or Copilot CCA (e.g., `side-quest-06-02-cca-codespace.md`).
+- `copilot` — content is specific to a Copilot-focused environment such as the GitHub Copilot app, Copilot CLI, or Copilot CCA (e.g., `side-quest-06-02-cca-codespace.md`).
 - `all` — conceptual, reference, or debugging content relevant regardless of environment (the majority of side quests).
 
 ## Checkpoint checklist size limit

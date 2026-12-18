@@ -108,7 +108,7 @@ Then:
 3. Make a single focused change set (for example: add one missing step file, improve one existing step, or update workshop navigation).
 4. Keep tone aligned with GitHub Skills: short, direct, supportive, and action-oriented.
 5. Keep content practical and learner-first, with clear outcomes and checkpoints.
-6. **Protect the Codespaces-first route**: look for environment choice hubs, local-terminal or browser-only instructions leaking into the core route, and `gh` requirements introduced before the dedicated install step. Move environment alternatives into side quests.
+6. **Protect the Copilot app-first route**: keep the app and local tools as the recommended core path, ensure Git and GitHub CLI setup appears in Step 2 and `gh-aw` installation remains in its dedicated step, and keep Codespaces in the backup appendix.
 
 If `focus` input is provided, prioritize that area while keeping the workshop coherent.
 

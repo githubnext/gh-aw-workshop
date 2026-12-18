@@ -59,10 +59,10 @@ For this deduplication use case, `cache-memory` is the right choice.
 
 ### Add `cache-memory` to your frontmatter
 
-In your Codespace terminal, run `gh copilot` and send this prompt:
+In your GitHub Copilot app session for the practice repository, ask:
 
 ```prompt
-/agentic-workflows update .github/workflows/daily-status.md to add `cache-memory`
+Use the `agentic-workflows` skill to update .github/workflows/daily-status.md with `cache-memory`
 under the `tools:` key in the frontmatter, with key `daily-status-seen-issues` and
 ttl `7d`, and update the task brief to read and write that memory slot for deduplication.
 ```

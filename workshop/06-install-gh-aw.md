@@ -10,12 +10,12 @@
 
 ## :dart: What You'll Do
 
-You'll verify the `gh` CLI is authenticated, install the `gh-aw` extension, and run one quick diagnostic to confirm your Codespace terminal is ready for [agentic workflow](https://github.github.com/gh-aw/introduction/overview/) setup.
+You'll verify the `gh` CLI is authenticated, install the `gh-aw` extension, and run one quick diagnostic to confirm your local environment is ready for [agentic workflow](https://github.github.com/gh-aw/introduction/overview/) setup.
 
 ## :clipboard: Before You Start
 
 - You've completed [What Are Agentic Workflows?](05-agentic-workflows-intro.md)
-- You have a Codespace terminal open (from [Set Up a Codespace](02a-setup-codespace.md))
+- You have a terminal available on the computer connected to the [GitHub Copilot app](02a-setup-copilot-app.md)
 
 Run this to confirm `gh` is authenticated before continuing:
 
@@ -23,7 +23,7 @@ Run this to confirm `gh` is authenticated before continuing:
 gh auth status
 ```
 
-Expected output: `Logged in to github.com as <your-username>`. If you see an error, return to [Verify your Codespace is ready](02a-setup-codespace.md#verify-your-codespace-is-ready).
+Expected output: `Logged in to github.com as <your-username>`. If you see an error, return to [Set Up the GitHub Copilot App](02a-setup-copilot-app.md#verify-the-command-line-tools).
 
 ## Install from terminal
 
@@ -44,7 +44,7 @@ gh aw --version
 You should see output like `gh-aw version 0.81.6`.
 
 > [!NOTE]
-> Outside of Codespaces, you can also install with `gh extension install github/gh-aw`. In org-owned Codespaces the GitHub token is scoped to the org and cannot access the extension marketplace, so the curl script is the reliable path.
+> If the install script cannot access GitHub, try `gh extension install github/gh-aw`. Some organization-owned Codespaces scope the GitHub token to the organization and cannot access the extension marketplace; the install script is the reliable path there.
 
 Need more help? See [Side Quest: Install gh-aw Troubleshooting](side-quest-06-01-install-troubleshooting.md).
 

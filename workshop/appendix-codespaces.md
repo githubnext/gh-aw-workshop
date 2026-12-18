@@ -1,11 +1,13 @@
-<!-- page-journey: codespace -->
+<!-- page-journey: all -->
 <!-- page-adventure: setup -->
-# Set Up a Codespace
+# Appendix: Set Up Codespaces
+
+Use this backup setup if you cannot use the GitHub Copilot app's local session or prefer a hosted development environment. The rest of the workshop uses the same repository and commands.
 
 ## :clipboard: Before You Start
 
 - [ ] You have a GitHub account with access to GitHub Codespaces
-- [ ] Your account can create public repositories (free tier works)
+- [ ] You can access a practice repository
 - [ ] You want a browser-based terminal and do not need to install tools locally
 
 > [!TIP]
@@ -13,12 +15,7 @@
 
 ## :dart: What You'll Do
 
-You'll launch a GitHub Codespace for this workshop, open the built-in terminal, and land in a ready-to-use environment for the next step.
-
-Codespaces is the recommended environment for this workshop and the path used throughout the core steps.
-
-> [!TIP]
-> Install the [GitHub Copilot app](https://github.com/features/ai/github-app) and sign in with the same GitHub account you use for your Codespace, so you can start agent sessions and review pull requests on your practice repository.
+You'll launch a GitHub Codespace for your practice repository and open its built-in terminal. Use this environment whenever the main steps say to run a command in your local terminal.
 
 ## Steps
 
@@ -26,12 +23,13 @@ These steps take about 5 minutes. If you get stuck on any command, [Side Quest: 
 
 ### New repository
 
-1. Create your own public repository at [github.com/new](https://github.com/new):
-   - Choose yourself as owner.
-   - Visibility **Private**, it's good to learn on our own. We can make it public later if we want to share our work.
-   - Name it `my-agentic-workflows`.
-   - Check **Add a README file**.
-   - Click **Create repository**.
+If you already created or received a practice repository, use it. Otherwise, create one at [github.com/new](https://github.com/new):
+
+- Choose yourself as owner.
+- Choose **Private** or **Public**.
+- Name it `my-agentic-workflows`.
+- Check **Add a README file**.
+- Click **Create repository**.
 
 ### Open the Codespace
 
@@ -145,6 +143,6 @@ github.com
 - [ ] `gh auth status` confirms you are logged in to `github.com`
 - [ ] The Codespace is attached to your `my-agentic-workflows` practice repository
 
-<!-- journey: codespace -->
+<!-- journey: all -->
 **Next:** [GitHub Actions Intro](04-github-actions-intro.md)
 <!-- /journey -->

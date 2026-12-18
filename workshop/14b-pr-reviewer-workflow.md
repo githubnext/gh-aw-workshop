@@ -86,7 +86,7 @@ By the end, you'll have a reviewer that runs when a draft becomes ready, can be 
 
 - You have a working workflow from [Refine, Test, and Improve Your Workflow](09-agentic-editing.md).
 - You have pushed the files created by `gh aw init`, including `.github/skills/agentic-workflows/`.
-- The `gh aw` command works in your Codespace terminal.
+- The `gh aw` command works in a terminal available to your GitHub Copilot app session.
 
 ## Understand the Agent and Skill Split
 
@@ -114,7 +114,7 @@ The agent can change how it investigates a pull request without changing the sta
 Open your AI agent in the practice repository and pass this prompt:
 
 ```prompt
-/agentic-workflows Create a PR reviewer workflow at .github/workflows/pr-reviewer.md with an inline pr-reviewer agent and pr-review-standards skill, triggering on pull_request ready_for_review and the /review slash command.
+Use the `agentic-workflows` skill to create a PR reviewer workflow at .github/workflows/pr-reviewer.md with an inline pr-reviewer agent and pr-review-standards skill, triggering on pull_request ready_for_review and the /review slash command.
 ```
 
 Review the agent's diff before accepting it. The source should contain one parent brief plus both inline blocks near the bottom of the file.
@@ -179,7 +179,7 @@ The exact wording may differ. Confirm that the responsibilities stay separated: 
 
 ## Compile and Push
 
-In your Codespace terminal, run:
+In a terminal available to your GitHub Copilot app session, run:
 
 ```bash
 gh aw compile
@@ -206,7 +206,7 @@ To test the manual path, add a `/review` comment to the pull request. After push
 
 ## Improve One Layer
 
-Choose one change and send it through `/agentic-workflows`:
+Choose one change and ask the app agent to use the `agentic-workflows` skill:
 
 - Update the **skill** if the review standard needs to change across every review.
 - Update the **agent** if its investigation or returned evidence needs to change.
@@ -215,14 +215,14 @@ Choose one change and send it through `/agentic-workflows`:
 For example:
 
 ```prompt
-/agentic-workflows Update the pr-review-standards skill in .github/workflows/pr-reviewer.md to distinguish blocking findings from non-blocking observations.
+Use the `agentic-workflows` skill to update the pr-review-standards skill in .github/workflows/pr-reviewer.md to distinguish blocking findings from non-blocking observations.
 ```
 
 Run `/review` again and compare the new result with the first review. Once you have run a few variations, use the [Observe and Reduce Token Costs](side-quest-13-04-token-optimization.md) side quest to measure the AIC impact of each change and identify the highest-value optimizations.
 
 ## :white_check_mark: Checkpoint
 
-- [ ] You created `.github/workflows/pr-reviewer.md` through your AI agent and `/agentic-workflows`
+- [ ] You created `.github/workflows/pr-reviewer.md` through the GitHub Copilot app and `agentic-workflows` skill
 - [ ] The workflow contains a `pr-reviewer` inline agent and a `pr-review-standards` inline skill
 - [ ] The parent brief calls the reviewer, and the reviewer applies the skill
 - [ ] The agent job has read-only repository and pull request [permissions](https://github.github.com/gh-aw/reference/permissions/)

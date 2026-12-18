@@ -20,12 +20,12 @@ _The fastest path to a better workflow is a tight loop: describe what you want, 
     "edit": {"$fence": {"lang": "prompt", "nth": 2}},
     "debug": {"$fence": {"lang": "prompt", "nth": 3}},
     "optimize": {"$fence": {"lang": "prompt", "nth": 4}},
-    "commit": {"$fence": {"lang": "bash", "nth": 3}}
+    "commit": {"$fence": {"lang": "bash", "nth": 2}}
   },
   "args": {
     "layout": {"cols": [{"stack": ["prompt", "loop"], "sizes": [2, 3]}]},
     "panels": {
-      "prompt": {"kind": "code", "title": "Copilot CLI", "src": {"$src": "ask"}},
+      "prompt": {"kind": "code", "title": "GitHub Copilot app", "src": {"$src": "ask"}},
       "loop": {
         "kind": "diagram",
         "title": "Refine loop",
@@ -95,19 +95,13 @@ By the end of this step, your workflow will produce more useful output, and you'
 
 The `agentic-workflows` skill is a Copilot skill installed in your practice repository. It acts as a dispatcher: when you describe a workflow task in plain English and mention the skill by name, it routes your request to the right editing, debugging, or optimizing prompt and makes changes directly in your repository.
 
-You invoke it in Copilot CLI in your Codespace terminal:
-
-```bash
-gh copilot
-```
-
-Then send:
+Use it in an interactive session in the GitHub Copilot app:
 
 ```prompt
-/agentic-workflows [your request here]
+Use the `agentic-workflows` skill to [your request here]
 ```
 
-The skill recognizes three core task types — **Edit**, **Debug**, and **Optimize** — and routes your request to the matching prompt. If you are working locally or in a Codespace without a Copilot session, the terminal path in each section below shows the equivalent manual change.
+The skill recognizes three core task types — **Edit**, **Debug**, and **Optimize** — and routes your request to the matching prompt. Review each proposed diff before accepting it.
 
 > [!TIP]
 > **Optional Side Quest:** Want the full task-type table with example trigger phrases, plus practice scenarios for matching a request to the right task type? Work through [Side Quest: How the `agentic-workflows` Skill Dispatcher Works](side-quest-10-03-skill-dispatcher.md), then come back here.
@@ -129,10 +123,10 @@ Pick only one problem for this round. Small, isolated changes make it much easie
 
 After reviewing the run output, you may have noticed the agent's comment was generic. You'll now make the brief more specific so the agent explains _why_ the most-reacted issue matters, not just which one it is.
 
-In your Codespace terminal, run `gh copilot` and paste:
+In your GitHub Copilot app session for the practice repository, ask:
 
 ```prompt
-/agentic-workflows update .github/workflows/daily-report-status.md
+Use the `agentic-workflows` skill to update .github/workflows/daily-report-status.md
 so that the agent adds one sentence explaining why resolving the most-reacted issue
 would benefit the team. Keep the existing [safe-output](https://github.github.com/gh-aw/reference/safe-outputs/) constraint (at most one comment).
 ```
@@ -164,10 +158,10 @@ git push
 
 If your run from Step 8 finished but the output was empty, vague, or missing entirely, use the skill to diagnose the most likely cause and propose a fix.
 
-In your Codespace terminal, run `gh copilot`, then paste this prompt, replacing the bracketed text with what you actually observed:
+In your GitHub Copilot app session, ask this prompt, replacing the bracketed text with what you actually observed:
 
 ```prompt
-/agentic-workflows debug .github/workflows/daily-report-status.md.
+Use the `agentic-workflows` skill to debug .github/workflows/daily-report-status.md.
 The last run [describe the problem — for example: "posted a comment but left the
 summary blank" or "finished without posting anything"].
 Suggest the most likely cause and propose one change to the workflow brief to fix it.
@@ -193,10 +187,10 @@ Recompile and push the change.
 
 Once the workflow produces correct output, you can reduce how much [AI Credit](https://github.github.com/gh-aw/reference/cost-management/#ai-credits-aic) it uses per run. This matters especially for workflows that run on a [schedule](https://github.github.com/gh-aw/reference/triggers/#scheduled-triggers-schedule).
 
-In your Codespace terminal, run `gh copilot`, then paste:
+In your GitHub Copilot app session, ask:
 
 ```prompt
-/agentic-workflows optimize .github/workflows/daily-report-status.md
+Use the `agentic-workflows` skill to optimize .github/workflows/daily-report-status.md
 to reduce token usage. Apply only changes that do not change the workflow's outcome.
 ```
 

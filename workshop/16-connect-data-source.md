@@ -104,10 +104,10 @@ Think of it as a handoff. First, the workflow gathers facts in a predictable way
 
 ### Fetch commit history
 
-In your Copilot CLI session in the terminal, paste:
+In your GitHub Copilot app session for the practice repository, ask:
 
 ```prompt
-/agentic-workflows update .github/workflows/daily-status.md to add two shell steps
+Use the `agentic-workflows` skill to update .github/workflows/daily-status.md with two shell steps
 that fetch (1) the recent commit log from the last 24 hours with step id `recent`
 and (2) all open issues with step id `issues`, and update the AI prompt to inject
 those step outputs into the summary.

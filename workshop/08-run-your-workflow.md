@@ -10,7 +10,7 @@ You'll trigger the `daily-report-status` workflow from Step 7, watch it start in
 
 ## :clipboard: Before You Start
 
-- Completed [Confirm Model Access](07d-confirm-model-access.md)
+- Completed [Configure Copilot Access for Agentic Workflows](07d-confirm-model-access.md)
 - `daily-report-status.md` and `daily-report-status.lock.yml` are committed to `.github/workflows/` on `main`
 - Your practice repository has at least one open issue (create one in the **Issues** tab if not)
 
@@ -38,7 +38,7 @@ git commit -m "chore: sync lock file" && git push
 | Organization centralized billing | Yes |
 | Personal billing | No — and `COPILOT_GITHUB_TOKEN` is set in **Settings → Secrets → Actions** |
 
-Any mismatch means returning to [Confirm Model Access](07d-confirm-model-access.md) to fix the configuration and recompile.
+Any mismatch means returning to [Configure Copilot Access for Agentic Workflows](07d-confirm-model-access.md) to fix the configuration and recompile.
 
 <!-- cracktro:scene {
   "v": 1,
@@ -116,11 +116,11 @@ Any mismatch means returning to [Confirm Model Access](07d-confirm-model-access.
 
 Start from the Actions tab because it works for every learner, even if your terminal token does not have permission to trigger workflows.
 
-If you prefer the terminal, you can use [`gh aw run daily-report-status`](https://github.github.com/gh-aw/setup/cli/#run) as an advanced option. If that command fails in Codespaces, use the Actions tab instead or follow [Side Quest: Fix Codespaces `actions:write` Errors](side-quest-08-01-codespaces-actions-write.md).
+If you prefer the terminal, you can use [`gh aw run daily-report-status`](https://github.github.com/gh-aw/setup/cli/#run) as an advanced option. If the command fails because your GitHub CLI token lacks permission to trigger workflows, use the Actions tab instead. [Side Quest: Fix Codespaces `actions:write` Errors](side-quest-08-01-codespaces-actions-write.md) covers the Codespaces-specific version of this issue.
 
 ### Before you click Run
 
-- [ ] I completed [Confirm Model Access](07d-confirm-model-access.md) and my chosen billing method (organization centralized billing or `COPILOT_GITHUB_TOKEN`) is active
+- [ ] I completed [Configure Copilot Access for Agentic Workflows](07d-confirm-model-access.md) and my chosen billing method (organization centralized billing or `COPILOT_GITHUB_TOKEN`) is active
 - [ ] **Daily Report Status** appears in the **Actions** sidebar
 - [ ] I have at least one open issue in my practice repository
 

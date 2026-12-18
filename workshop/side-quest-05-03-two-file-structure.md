@@ -72,7 +72,7 @@ permissions:
   issues: read
 ```
 
-**Try it:** Run `gh aw compile` in your Codespace terminal and open the generated `.lock.yml`. Find the `cron:` value and compare it to `schedule: daily` in your `.md` source.
+**Try it:** Run `gh aw compile` in your local terminal and open the generated `.lock.yml`. Find the `cron:` value and compare it to `schedule: daily` in your `.md` source.
 
 ## Check your vocabulary
 

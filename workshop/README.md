@@ -10,14 +10,14 @@ You can optionally explore the [GitHub Agentic Workflows interactive presentatio
 |---|------|
 | 0 | [Welcome — What We'll Build](00-welcome.md) |
 | 1 | [What You Need Before We Start](01-prerequisites.md) |
-| 2 | [Set Up a Codespace](02a-setup-codespace.md) |
+| 2 | [Set Up the GitHub Copilot App](02a-setup-copilot-app.md) |
 | 4 | [What Are GitHub Actions?](04-github-actions-intro.md) |
 | 5 | [What Are Agentic Workflows?](05-agentic-workflows-intro.md) |
 | 5b | [How Agentic Workflows Stay Safe](05b-agentic-workflows-security.md) |
 | 5c | [Practice: Recognize Agentic Workflows](05c-agentic-workflows-practice.md) |
 | 6 | [Install the gh-aw CLI Extension](06-install-gh-aw.md) |
 | 7 | [Write Your First Agentic Workflow](07-your-first-workflow.md) |
-| 7d | [Confirm Model Access](07d-confirm-model-access.md) |
+| 7d | [Configure Copilot Access for Agentic Workflows](07d-confirm-model-access.md) |
 | 8 | [Run and Watch Your Workflow](08-run-your-workflow.md) |
 | 8b | [Interpret Your First Run](08b-interpret-your-run.md) |
 | 9 | [Refine, Test, and Improve Your Workflow](09-agentic-editing.md) |
@@ -62,16 +62,17 @@ After Part 1, use the [`gh cao`](https://github.com/githubnext/gh-cao) extension
 - [Agentic Workflows for GitHub Actions Power Users](side-quest-05-01-actions-power-user.md) — one-page cheat sheet for what changes vs what stays the same in agentic workflows; branches from [Step 5](05-agentic-workflows-intro.md).
 - [Agentic Workflows Deep Dive](side-quest-05-02-aw-deep-dive.md) — classification exercises, example agent output, the two-file structure, and concept checks; branches from [Step 5](05-agentic-workflows-intro.md).
 - [Terminal Basics](side-quest-01-01-terminal-basics.md) — optional primer that branches from [Step 1](01-prerequisites.md).
-- [Set Up Your Local Terminal](side-quest-02-01-local-terminal.md) — optional alternative for experienced terminal users who want to work on their own machine instead of in the recommended Codespace.
-- [Enterprise Setup Considerations](side-quest-enterprise-setup.md) — required reading for GHES users and useful for any managed enterprise environment; common return points include [Step 1](01-prerequisites.md), [Step 2](02a-setup-codespace.md), the [Local Terminal side quest](side-quest-02-01-local-terminal.md), and [Step 5](05-agentic-workflows-intro.md).
+- [Set Up Your Local Terminal](side-quest-02-01-local-terminal.md) — optional terminal primer for learners who want to run the workshop commands directly.
+- [Enterprise Setup Considerations](side-quest-enterprise-setup.md) — required reading for GHES users and useful for any managed enterprise environment; common return points include [Step 1](01-prerequisites.md), [Step 2](02a-setup-copilot-app.md), the [Codespaces backup appendix](appendix-codespaces.md), and [Step 5](05-agentic-workflows-intro.md).
 - [Environment Reference](side-quest-01-02-environment-reference.md) — glossary of workshop environments and tool terms with official docs links; branches from [Step 1](01-prerequisites.md).
 - [Permission Errors](side-quest-01-03-permission-errors.md) — troubleshooting guide for `permission denied` errors encountered during terminal-based steps; branches from [Step 1](01-prerequisites.md).
 - [Conceptual Screenshots of Workshop Tools](side-quest-01-04-conceptual-screenshots.md) — simplified visuals of each environment, tool, and model option; branches from [Environment Reference](side-quest-01-02-environment-reference.md).
 - [Install `gh-aw` Troubleshooting](side-quest-06-01-install-troubleshooting.md) — optional install troubleshooting reference that branches from [Step 6](06-install-gh-aw.md).
-- [Use `gh-aw` with the GitHub Copilot Cloud Agent](side-quest-06-02-cca-codespace.md) — how to open a terminal inside the Copilot Cloud Agent Codespace so `gh-aw` CLI commands work; branches from [Step 6](06-install-gh-aw.md).
+- [Use `gh-aw` with the GitHub Copilot Cloud Agent](side-quest-06-02-cca-codespace.md) — optional guide to running `gh-aw` commands from a Copilot Cloud Agent Codespace; branches from [Step 6](06-install-gh-aw.md).
 - [Install `gh-aw` in a Local Terminal](side-quest-06-04-install-local.md) — optional alternative for learners who completed the local terminal setup side quest and want to continue on their own machine.
 - [Using `gh aw compile` to Catch Errors Early](side-quest-07-01-compile-workflow.md) — quick reference for `gh aw compile`, `--validate`, `--watch`, and common compile errors; branches from [Step 7](07-your-first-workflow.md) or [Step 9](09-agentic-editing.md).
 - [Fix Codespaces `actions:write` Errors When Running `gh aw run`](side-quest-08-01-codespaces-actions-write.md) — troubleshooting guide for Codespaces workflow-trigger permission errors with an Actions-tab option and advanced recovery steps; branches from [Step 8](08-run-your-workflow.md).
+- [Appendix: Set Up Codespaces](appendix-codespaces.md) — backup hosted environment setup for learners who cannot use the Copilot app's local session.
 - [Diagnosing Common Agent Output Patterns](side-quest-09-01-debug-output.md) — expanded troubleshooting guide for the five most common log patterns; branches from [Step 9](08b-interpret-your-run.md).
 - [Pattern: Long `[plan]` Chains](side-quest-09-01a-pattern-long-plan-chain.md) — how to spot a planning loop and rewrite your workflow brief so the agent starts with an explicit first tool call; branches from [Diagnosing Common Agent Output Patterns](side-quest-09-01-debug-output.md).
 - [Pattern: Empty `[result]` Data](side-quest-09-01b-pattern-empty-results.md) — how to diagnose empty tool responses and decide whether the root cause is missing read scope, over-filtering, or truly empty repository data; branches from [Diagnosing Common Agent Output Patterns](side-quest-09-01-debug-output.md).

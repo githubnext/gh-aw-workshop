@@ -98,10 +98,10 @@ The approach breaks into three parts:
 
 ### Add a commit-count step
 
-In your Copilot CLI session in the terminal, paste:
+In your GitHub Copilot app session for the practice repository, ask:
 
 ```prompt
-/agentic-workflows update .github/workflows/daily-status.md to add a shell step
+Use the `agentic-workflows` skill to update .github/workflows/daily-status.md with a shell step
 that counts commits from the last 24 hours and writes the result to $GITHUB_OUTPUT
 as `commit_count`, with step id `recent`.
 ```
