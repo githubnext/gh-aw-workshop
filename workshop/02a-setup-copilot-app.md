@@ -27,32 +27,37 @@ If your instructor or Golden Ticket provisioned a practice repository for you, u
 
 ## Connect the repository in the app
 
-1. [Download and install the GitHub Copilot app](https://github.com/features/ai/github-app), then sign in with the GitHub account that owns your practice repository.
+1. [Download and install the GitHub Copilot app](https://github.com/features/ai/github-app), then sign in with the GitHub account that has write access to your practice repository.
 2. In the app, next to **Sessions**, click **+** and choose **Add GitHub repository**.
-3. Select `my-agentic-workflows` and wait for the app to connect it.
+3. Select `my-agentic-workflows` or your provisioned repository and wait for the app to connect it.
 4. Start a session in that repository. Choose **Interactive** mode, **This computer** as the environment, and **Current checkout** as the workspace.
 
 The app's local session uses the tools installed on your computer. When the app asks whether Git or GitHub CLI credentials are available to the session, allow access so the workshop commands can authenticate to your repository.
 
 ## Verify the command-line tools
 
-Open a terminal on your computer and run:
+Ask the agent for the location of the checkout:
+
+```prompt
+Run git rev-parse --show-toplevel and show me the full path to this repository.
+```
+
+Open a terminal on your computer in that folder. Keep it open for later steps so your commands and the app use the same files. Run:
 
 ```bash
 git --version
 gh --version
-gh auth login
 gh auth status
 ```
 
-Complete the browser sign-in requested by `gh auth login`. Confirm `gh auth status` shows that you are logged in to `github.com`. If you already authenticated the CLI, you can skip `gh auth login`.
+The app and GitHub CLI sign in separately. If you're not signed in to the CLI, run `gh auth login` and follow the browser prompts. Confirm `gh auth status` shows the account you used in the app.
 
-The GitHub Copilot app sign-in and GitHub CLI sign-in are separate. The CLI login is needed for compiling workflows and pushing changes from your local session.
+Run `gh repo view --json nameWithOwner` and check that the owner and repository name match your practice repository before making changes.
 
 ## :white_check_mark: Checkpoint
 
 - [ ] The GitHub Copilot app is installed and signed in
-- [ ] `my-agentic-workflows` is connected to the app
+- [ ] My terminal and the app use the same practice repository checkout
 - [ ] I started an **Interactive** session using **This computer** and **Current checkout**
 - [ ] `git --version` and `gh --version` return version numbers
 - [ ] `gh auth status` confirms I am logged in to `github.com`

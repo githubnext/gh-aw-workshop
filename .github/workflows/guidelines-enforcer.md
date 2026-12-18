@@ -184,7 +184,7 @@ For each file in `target_files`:
 2. Check it against every applicable rule in `.github/workflows/guidelines.md`. Key checks:
    - **No numbered headers inside files**: headings like `### 1. Open the Codespace` are violations; `### Open the Codespace` is correct. Number ordering belongs in lists, filenames, tables, and checkpoints — not in heading text.
    - **Alert callout rules**: single-line callouts must not use `<details>`; multi-line callouts must use `<details>` with a `<summary>`. Alert level must be capped at `[!NOTE]`/`[!TIP]` for regular content — only escalate when the rule allows it.
-   - **Tooling progression**: `gh` setup must not appear before the dedicated install step; no Node.js prerequisites anywhere.
+   - **Tooling progression**: set up Git and `gh` in Step 2, but leave `gh-aw` installation until Step 6; no Node.js prerequisites anywhere.
    - **Step ordering**: environment setup must precede tool install; credential setup must precede CLI usage.
    - **Schedule syntax** (agentic workflow `.md` files only): no raw cron syntax; use fuzzy expressions such as `schedule: daily`.
    - **App-first design**: keep the GitHub Copilot app and local tools as the recommended core route; Codespaces belongs in the backup appendix.

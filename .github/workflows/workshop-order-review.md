@@ -89,6 +89,8 @@ steps:
 
       def activity_metadata(path: pathlib.Path):
           stem = path.stem
+          if stem == 'appendix-codespaces':
+              return {'label': stem, 'sort_key': (2, 1, 'b', 0)}
           side_quest_match = re.match(r'^side-quest-(\d{2})-(\d{2})-', stem)
           if side_quest_match:
               step = int(side_quest_match.group(1))
@@ -208,17 +210,18 @@ steps:
 
           provides = []
           lower_name = path.name.lower()
-          if 'setup-codespace' in lower_name or 'side-quest-02-01-local-terminal' in lower_name:
+          practice_setup = lower_name in ('02a-setup-copilot-app.md', 'appendix-codespaces.md')
+          if practice_setup or 'side-quest-02-01-local-terminal' in lower_name:
               provides.append('environment_ready')
           if any(cmd.startswith('gh --version') for cmd in commands) and (
-              'setup-' in lower_name
+              practice_setup or 'setup-' in lower_name
               or 'install-gh-aw' in lower_name
               or 'side-quest-02-01-local-terminal' in lower_name
           ):
               provides.append('gh_installed')
           if any('gh auth login' in cmd for cmd in commands):
               provides.append('gh_authenticated')
-          if any(re.search(r'\b(?:gh repo create|git init)\b', cmd) for cmd in commands):
+          if practice_setup or any(re.search(r'\b(?:gh repo create|git init)\b', cmd) for cmd in commands):
               provides.append('practice_repo_ready')
           if any('gh extension install' in cmd and 'gh-aw' in cmd for cmd in commands):
               provides.append('gh_aw_installed')
