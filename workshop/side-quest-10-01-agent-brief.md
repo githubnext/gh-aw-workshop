@@ -11,7 +11,7 @@ Build your brief in a scratch file in five steps. By the end, you'll have a dail
 ## :clipboard: Before You Start
 
 - You've completed [Reading Workflow Output](08b-interpret-your-run.md)
-- You have a practice repository created during [Codespace setup](02a-setup-codespace.md) or the optional [Local Terminal side quest](side-quest-02-01-local-terminal.md)
+- You have a practice repository created during [Set Up the GitHub Copilot App](02a-setup-copilot-app.md) or the [Codespaces backup appendix](appendix-codespaces.md)
 
 ---
 

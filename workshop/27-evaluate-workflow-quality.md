@@ -65,10 +65,10 @@ You'll add an `evals:` block to your workflow, define binary quality questions, 
 
 ### Add an `evals:` block with the skill
 
-In your Copilot CLI session in the terminal, paste:
+In your GitHub Copilot app session for the practice repository, ask:
 
 ```prompt
-/agentic-workflows add three binary eval questions to daily-status.md: one checking that a status issue was created, one checking the output includes a summary of repository activity, and one checking that no writes happened outside declared safe outputs.
+Use the `agentic-workflows` skill to add three binary eval questions to daily-status.md: one checking that a status issue was created, one checking the output includes a summary of repository activity, and one checking that no writes happened outside declared safe outputs.
 ```
 
 The skill adds the `evals:` block to your frontmatter, compiles the [lock file](https://github.github.com/gh-aw/reference/compilation-process/), and shows you the diff.
@@ -132,10 +132,10 @@ Example record:
 
 When you update your prompt or tools, rerun the workflow and compare answers across runs. A question that flips from `YES` to `NO` is a fast signal that quality regressed and needs investigation.
 
-To refine your questions, return to Copilot CLI and describe what you observed:
+To refine your questions, return to the GitHub Copilot app session and describe what you observed:
 
 ```prompt
-/agentic-workflows the eval question "includes_summary" is too broad — update it to check that the output includes at least one open issue or pull request from the last 24 hours.
+Use the `agentic-workflows` skill to update the eval question "includes_summary": it is too broad — check that the output includes at least one open issue or pull request from the last 24 hours.
 ```
 
 > [!TIP]

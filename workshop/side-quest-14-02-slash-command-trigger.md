@@ -21,13 +21,13 @@ Add a `/triage` slash command to an agentic workflow. When you comment `/triage`
 
 ### Create the triage workflow
 
-1. In your Codespace terminal, ask your agent to create the workflow:
+In your GitHub Copilot app session for the practice repository, ask the agent to create the workflow:
 
 ```prompt
 /agentic-workflows Create .github/workflows/triage.md. Trigger on the /triage slash command in issues and issue comments. Add one allowed label and one comment to the issue. Use read-only permissions.
 ```
 
-2. Check that the frontmatter matches this example. Your agent's version may differ slightly.
+Check that the frontmatter matches this example. Your agent's version may differ slightly.
 
 ```yaml
 ---
@@ -47,9 +47,9 @@ safe-outputs:
 ---
 ```
 
-3. Check that the Markdown body below the closing `---` tells the agent to read the issue, pick exactly one label from the allowed list, and write a two-sentence comment that explains the choice.
+Check that the Markdown body below the closing `---` tells the agent to read the issue, pick exactly one label from the allowed list, and write a two-sentence comment that explains the choice.
 
-4. Compile and push the workflow:
+Compile and push the workflow:
 
 ```bash
 gh aw compile

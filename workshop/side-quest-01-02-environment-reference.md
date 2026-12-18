@@ -14,34 +14,34 @@ When you're ready to verify your tools are working, see the [Checkpoint](#white_
 
 ## Environment and tool glossary
 
-Knowing which name maps to which role helps you follow workshop instructions without stopping to wonder what "the terminal" or "Codespaces" means in context.
+Knowing which name maps to which role helps you follow workshop instructions without stopping to wonder what "the terminal" or "Copilot app" means in context.
 
 | Term | What it means in this workshop | When you use it | Official documentation |
 |------|------|------|------|
-| **GitHub Codespaces** | Your cloud development environment when you choose the browser-based setup path. Pre-launched in golden-ticket workshops. | Steps 2–14: writing, compiling, and running workflows | [GitHub Codespaces docs](https://docs.github.com/en/codespaces) |
+| **GitHub Copilot app** | The desktop app where you connect your repository, start an agent session, and review code changes. | Steps 2 onward: authoring and refining workflows | [GitHub Copilot app docs](https://docs.github.com/en/copilot/get-started/quickstart-copilot-app) |
+| **GitHub Codespaces** | A hosted cloud development environment used as a backup when you cannot use a local app session. | Optional setup in the [Codespaces appendix](appendix-codespaces.md) | [GitHub Codespaces docs](https://docs.github.com/en/codespaces) |
 | **Visual Studio Code (VS Code)** | The editor experience inside Codespaces (and optionally on your local machine). | Editing workflow files and reading output | [Visual Studio Code docs](https://code.visualstudio.com/docs) |
 | **Terminal (command line)** | The shell where you run workshop commands (`gh`, `gh aw`, `git`, and more). | Any step that shows a `bash` code block | [GitHub CLI manual](https://cli.github.com/manual/) |
-| **GitHub CLI (`gh`)** | GitHub's official CLI, required for this workshop. Pre-installed in the Codespace. | Starting at Step 6 (install the extension) | [GitHub CLI docs](https://cli.github.com/manual/) |
+| **GitHub CLI (`gh`)** | GitHub's official CLI, required for this workshop. Install it on your computer or use the Codespaces appendix. | Starting at Step 6 (install the extension) | [GitHub CLI docs](https://cli.github.com/manual/) |
 | **`gh-aw` CLI extension** | The GitHub Agentic Workflows extension you install and use in the terminal to compile workflow files. | Step 6 onward | [Install `gh-aw`](https://github.com/github/gh-aw#readme) |
-| **GitHub Copilot CLI** | Copilot in the terminal for AI-assisted command and development help. The primary AI surface in this workshop. | Any step that shows a `prompt` code block | [GitHub Copilot CLI docs](https://docs.github.com/en/copilot/concepts/agents/copilot-cli/about-copilot-cli) |
+| **GitHub Copilot CLI** | An optional terminal-based Copilot experience. The main workshop uses the Copilot app instead. | Optional; see the [Copilot CLI docs](https://docs.github.com/en/copilot/concepts/agents/copilot-cli/about-copilot-cli) | [GitHub Copilot CLI docs](https://docs.github.com/en/copilot/concepts/agents/copilot-cli/about-copilot-cli) |
 
 <details>
-<summary>Optional: Copilot app and other model options</summary>
+<summary>Optional: Copilot CLI and other model options</summary>
 
 | Term | What it means in this workshop | When you use it | Official documentation |
 |------|------|------|------|
-| **GitHub Copilot app** | The GitHub Copilot desktop and web application where you can open repositories, start agent sessions, steer coding tasks, and manage pull requests. | Optional; side quests cover this surface | [GitHub Copilot app](https://github.com/features/ai/github-app) |
 | **Claude** | Anthropic's AI model family available in some GitHub Copilot and agentic workflow contexts. | Steps that use a non-default model | [Claude documentation](https://docs.anthropic.com/) |
 | **OpenAI Codex** | OpenAI coding model family that can be used in coding and agent workflows. | Steps that use a non-default model | [OpenAI Codex CLI repository](https://github.com/openai/codex#readme) |
 
 </details>
 
 > [!NOTE]
-> **GitHub Enterprise (GHES/GHEC) users**: the same tools and commands apply in enterprise environments. Your Codespace URL and GitHub URLs will use your enterprise hostname instead of `github.com`. If your enterprise uses a self-hosted runner, the `gh aw compile` command still runs locally in your Codespace — see [Step 6](06-install-gh-aw.md) for any environment-specific install notes.
+> **GitHub Enterprise (GHES/GHEC) users**: the same tools and commands apply in enterprise environments. Use your enterprise hostname for GitHub URLs and confirm your organization allows the GitHub Copilot app. If your enterprise uses a self-hosted runner, the `gh aw compile` command still runs locally — see [Step 6](06-install-gh-aw.md) for environment-specific install notes.
 
 ### :white_check_mark: Verify your tools are ready
 
-Open a terminal in your Codespace and run:
+Open a terminal on your computer, or in your Codespace if you chose the appendix, and run:
 
 ```bash
 gh --version
@@ -58,7 +58,7 @@ github.com
   ✓ Logged in to github.com account <your-username>
 ```
 
-If any command fails, see [Set Up a Codespace](02a-setup-codespace.md).
+If any command fails, see [Set Up the GitHub Copilot App](02a-setup-copilot-app.md) or the [Codespaces backup appendix](appendix-codespaces.md).
 
 > [!NOTE]
 > `gh aw --version` only works after you complete [Install the gh-aw CLI Extension](06-install-gh-aw.md). Skip that check until you reach Step 6.
@@ -72,13 +72,13 @@ gh extension list
 
 `gh aw --version` prints a version, and `gh extension list` includes a line starting with `github/gh-aw`.
 
-Finally, confirm you are inside a Codespace:
+If you are using the Codespaces appendix, confirm the environment:
 
 ```bash
 echo $CODESPACES
 ```
 
-It prints `true` in a Codespace and nothing on a local machine.
+It prints `true` in Codespaces and nothing on your local computer.
 
 ## Conceptual screenshots
 
@@ -92,7 +92,7 @@ Want to see what each environment and tool looks like? Open [Conceptual Screensh
 - [ ] You ran `git --version` in your terminal and it returned a version number
 - [ ] If you've completed [Install the `gh-aw` CLI Extension](06-install-gh-aw.md): `gh aw --version` returns a version and `gh extension list` includes `gh-aw`
 - [ ] You ran `gh auth status` and it shows you are logged in
-- [ ] You ran `echo $CODESPACES` and it printed `true`
+- [ ] If you chose the Codespaces appendix, `echo $CODESPACES` printed `true`
 - [ ] You know where to find official docs for each tool
 - [ ] (Enterprise users) You know which URLs in workshop instructions map to your enterprise hostname
 

@@ -58,13 +58,7 @@ If you select **Add** and confirm, CAO installs the item in the local control ch
 
 ### Ask your agent about the evidence
 
-You can also ask your AI agent to interpret what you see. Open another Codespace terminal so the dashboard keeps running, then start Copilot:
-
-```bash
-gh copilot
-```
-
-Then paste this prompt:
+You can also ask your GitHub Copilot app agent to interpret what you see. Keep the dashboard running in its terminal, then send this prompt in your practice-repository session:
 
 ```prompt
 Use gh aw logs to summarize how my agentic workflows ran this week and point out any failures.

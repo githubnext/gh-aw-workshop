@@ -22,26 +22,20 @@ You can optionally explore [Turn Intent to Workflows](https://github.github.com/
 - The `gh aw` command works in your terminal
 - You already ran `gh aw init` and pushed `.github/skills/agentic-workflows/`
 
-**Verify Copilot access before you begin.**
+**Verify Copilot app access and the repository skill before you begin.**
 
-1. In the terminal that is already open in your Codespace, run:
-
-```bash
-gh copilot
-```
-
-1. In Copilot CLI, send this prompt:
+In your GitHub Copilot app session for this repository, send this prompt:
 
 ```prompt
-/agentic-workflows what trigger does a scheduled workflow use?
+Use the `agentic-workflows` skill in this repository. What trigger does a scheduled workflow use?
 ```
 
-Confirm you receive a reply. Any response means Copilot CLI and the `agentic-workflows` skill are accessible.
+Confirm the reply identifies a schedule trigger. This verifies that the app session can read the repository skill.
 
 > [!IMPORTANT]
-> If you see an error instead of a reply, do not continue. Fix the access issue first — model-access errors will cause Step 8 to fail. Check [github.com/settings/copilot](https://github.com/settings/copilot), then see [Confirm Model Access](07d-confirm-model-access.md) for detailed troubleshooting.
+> If the app cannot start a session or read the skill, do not continue. Check [github.com/settings/copilot](https://github.com/settings/copilot) and your organization's GitHub Copilot app policy. Workflow billing is configured separately in [Step 7d](07d-confirm-model-access.md).
 
-- [ ] I opened Copilot CLI in the terminal and received a reply to the test prompt
+- [ ] I sent the test prompt in the GitHub Copilot app and received the expected answer
 
 <!-- cracktro:scene {
   "v": 1,
@@ -81,12 +75,12 @@ Confirm you receive a reply. Any response means Copilot CLI and the `agentic-wor
 ## Create your first workflow
 
 > [!NOTE]
-> Use the **AI agent that runs your agentic workflows** (Copilot, Claude, Codex, or whichever you configured) for all agentic workflow tasks in this workshop. Using the same agent locally gives you behavior that matches production — Copilot Chat (Agent Mode) runs in a different harness and may produce different results.
+> Use the **GitHub Copilot app** to author workflow files. The app's agent is your coding assistant; each agentic workflow runs separately in GitHub Actions, where its engine, permissions, and billing are configured in the workflow.
 
-In your AI agent, run this prompt:
+In your GitHub Copilot app session for the practice repository, send this prompt:
 
 ```prompt
-/agentic-workflows Create a daily-report-status workflow with:
+Use the `agentic-workflows` skill to create a daily-report-status workflow with:
 - name: Daily Report Status
 - triggers: daily schedule and workflow_dispatch
 - permissions: contents read, issues read, copilot-requests write
@@ -153,7 +147,7 @@ For follow-up edits, keep using an agent with the `agentic-workflows` skill and 
 
 ## :white_check_mark: Checkpoint
 
-- [ ] Copilot access was confirmed in Copilot CLI before starting (test prompt received a reply)
+- [ ] Copilot app access and the repository skill were confirmed before starting
 - [ ] `.github/workflows/daily-report-status.md` exists and contains an `on: schedule:` trigger in the [frontmatter](https://github.github.com/gh-aw/reference/frontmatter/)
 - [ ] The file includes `permissions` with `copilot-requests: write`
 - [ ] `gh aw compile` exits with no errors and produces `daily-report-status.lock.yml`
@@ -162,5 +156,5 @@ For follow-up edits, keep using an agent with the `agentic-workflows` skill and 
 - [ ] You are ready to choose the workflow's billing and authentication method
 
 <!-- journey: all -->
-**Next:** [Confirm Model Access](07d-confirm-model-access.md)
+**Next:** [Configure Copilot Access for Agentic Workflows](07d-confirm-model-access.md)
 <!-- /journey -->

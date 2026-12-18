@@ -43,16 +43,10 @@ MCP (Model Context Protocol) connects external tool servers to the agent so it c
 
 ### Add an MCP server to your workflow
 
-In the terminal that is already open in your Codespace, run:
-
-```bash
-gh copilot
-```
-
-In Copilot CLI, send this prompt:
+In your GitHub Copilot app session for the practice repository, ask:
 
 ```prompt
-/agentic-workflows update .github/workflows/daily-status.md to add a `tools:` block
+Use the `agentic-workflows` skill to update .github/workflows/daily-status.md with a `tools:` block
 with `github: mode: gh-proxy, toolsets: [default]` to the frontmatter, and update
 the task brief to tell the agent to use GitHub tools to fetch the last 5 commits and
 all open issues labelled `bug`, then write a daily summary and post it as a new issue.

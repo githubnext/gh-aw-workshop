@@ -24,10 +24,10 @@ Agentic workflows most often fail in one of four ways: empty data, tool errors, 
 
 ### Apply all three changes with the skill
 
-In your Copilot CLI session in the terminal, paste:
+In your GitHub Copilot app session for the practice repository, ask:
 
 ```prompt
-/agentic-workflows make daily-status.md resilient: add a fallback brief for empty data, set timeout-minutes to 10, and include a fallback message on the safe-output call.
+Use the `agentic-workflows` skill to make daily-status.md resilient: add a fallback brief for empty data, set timeout-minutes to 10, and include a fallback message on the safe-output call.
 ```
 
 The skill applies all three changes and recompiles the [lock file](https://github.github.com/gh-aw/reference/compilation-process/). Review the diff before committing.

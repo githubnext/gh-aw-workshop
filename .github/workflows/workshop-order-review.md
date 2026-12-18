@@ -81,7 +81,7 @@ steps:
       }
 
       capability_help = {
-          'environment_ready': 'an opened Codespace or local terminal session',
+          'environment_ready': 'a GitHub Copilot app session with local tools ready, or the Codespaces backup environment',
           'gh_installed': 'the GitHub CLI installed in the current environment',
           'gh_authenticated': 'an authenticated gh CLI session',
           'practice_repo_ready': 'the learner inside their practice repository',
@@ -377,7 +377,7 @@ steps:
                   'title': entry['title'],
                   'capability': 'environment_ready',
                   'required_before': provider_file.get('environment_ready'),
-                  'reason': 'This shared step contains terminal commands before either setup path opens a Codespace or local terminal workflow step.',
+                  'reason': 'This shared step contains terminal commands before the Copilot app setup or Codespaces backup appendix prepares the environment.',
                   'evidence': entry['requires']['environment_ready'][:3],
                   'related_files': [entry['file'], provider_file.get('environment_ready')],
               })
@@ -616,7 +616,7 @@ You are a specialized reviewer for the workshop content in `workshop/*.md`.
 Your focus is **instruction ordering**: map the full workshop page graph, list its ordering constraints, and detect cases where learners are told to do something before the workshop has prepared the required environment, tool, authentication, or repository state.
 
 Examples of the kinds of problems to flag:
-- asking learners to check for Git or `gh` before they have opened the right terminal or Codespace path
+- asking learners to check for Git or `gh` before the Copilot app setup or Codespaces backup appendix
 - asking learners to create or clone a project before the setup path is complete
 - using `gh aw` commands before the extension or repository setup exists
 - prerequisite sections that point to the wrong earlier step for the commands that follow

@@ -11,7 +11,7 @@ Learn how the `agentic-workflows` Copilot skill routes your plain-English reques
 ## :clipboard: Before You Start
 
 - You have `.github/skills/agentic-workflows/` in your practice repository (created during [Step 7](07-your-first-workflow.md)).
-- You can open Copilot CLI with `gh copilot` in your Codespace terminal.
+- You can open an interactive session for your practice repository in the GitHub Copilot app.
 
 ## Steps
 
@@ -19,16 +19,10 @@ Learn how the `agentic-workflows` Copilot skill routes your plain-English reques
 
 The `agentic-workflows` skill acts as a dispatcher: when you describe a workflow task in plain English and mention the skill by name, it routes your request to the right editing, debugging, or optimizing prompt and makes changes directly in your repository.
 
-You invoke it in Copilot CLI in your Codespace terminal:
-
-```bash
-gh copilot
-```
-
-Then send:
+In your GitHub Copilot app session for the practice repository, ask:
 
 ```prompt
-/agentic-workflows [your request here]
+Use the `agentic-workflows` skill to [your request here]
 ```
 
 ### Learn the three task types
@@ -76,7 +70,7 @@ For each scenario below, decide which task type (Edit, Debug, or Optimize) fits 
 
 ### Try writing your own trigger phrase
 
-Pick one real observation about your own workflow (from a recent run) and write a one-sentence trigger phrase using the task-type table above. Send it to the skill in Copilot CLI and review the diff it proposes before accepting.
+Pick one real observation about your own workflow (from a recent run) and write a one-sentence trigger phrase using the task-type table above. Send it to the skill in the GitHub Copilot app and review the diff it proposes before accepting.
 
 ## :white_check_mark: Checkpoint
 

@@ -30,7 +30,7 @@ const BACKGROUND_FACTORS = {
 const STEP_FILE_ALIASES = {
   "00-welcome": ["00-welcome.md"],
   "01-prerequisites": ["01-prerequisites.md"],
-  "02-setup": ["02a-setup-codespace.md"],
+  "02-setup": ["02a-setup-copilot-app.md"],
   "04-actions-intro": ["04-github-actions-intro.md"],
   "05-agentic-intro": ["05-agentic-workflows-intro.md"],
   "05c-agentic-practice": ["05c-agentic-workflows-practice.md"],
@@ -59,7 +59,9 @@ const STEP_FILE_ALIASES = {
   "26-manage-costs-and-budgets": ["26-manage-costs-and-budgets.md"],
   "27-evaluate-workflow-quality": ["27-evaluate-workflow-quality.md"],
   "28-orchestrate-workflows": ["28-orchestrate-workflows.md"],
-  "29-skills-and-domain-knowledge": ["29-skills-and-domain-knowledge.md"]
+  "29-skills-and-domain-knowledge": ["29-skills-and-domain-knowledge.md"],
+  "30-preview-with-staged-mode": ["30-preview-with-staged-mode.md"],
+  "31-control-network-access": ["31-control-network-access.md"]
 };
 
 const STEP_IDS = [
@@ -91,7 +93,9 @@ const STEP_IDS = [
   "26-manage-costs-and-budgets",
   "27-evaluate-workflow-quality",
   "28-orchestrate-workflows",
-  "29-skills-and-domain-knowledge"
+  "29-skills-and-domain-knowledge",
+  "30-preview-with-staged-mode",
+  "31-control-network-access"
 ];
 
 const STEP_SIGNAL_KEYS = [
@@ -104,7 +108,7 @@ const STEP_SIGNAL_KEYS = [
   "enterpriseDemand"
 ];
 
-const CODESPACE_ONLY_CORE_STEPS = new Set([
+const APP_LOCAL_SESSION_CORE_STEPS = new Set([
   "06-install-gh-aw",
   "07-first-workflow"
 ]);
@@ -171,7 +175,7 @@ function ensurePlainObject(value) {
 }
 
 function prefersBrowserPath(state, context) {
-  if (CODESPACE_ONLY_CORE_STEPS.has(context.stepId)) return false;
+  if (APP_LOCAL_SESSION_CORE_STEPS.has(context.stepId)) return false;
   const learner = learnerProfile(state);
   return (
     learner.uiPreferred === true ||
@@ -611,13 +615,13 @@ function buildTransitions() {
       const readiness = contentReadinessCheck(state, context, {
         salt: 29,
         category: "setup-friction",
-        failedAssumption: "The learner cannot launch the Codespace and reach a ready-to-use terminal environment.",
-        remediation: "Clarify the Codespace launch, readiness checks, and Codespaces-specific recovery steps.",
+        failedAssumption: "The learner cannot connect the practice repository in the GitHub Copilot app or prepare the local command-line tools.",
+        remediation: "Clarify app sign-in, repository connection, Git and GitHub CLI installation, and the Codespaces backup path.",
         emphasis: { bias: 0.3, terminalWeight: 0.16, complexityWeight: 0.12 }
       });
       if (!readiness.ok) return readiness;
       const next = markPracticeRepoCreatedAndVerified(state);
-      next.workspace.context = "codespaces";
+      next.workspace.context = "local";
       if (!next.installed.gh) {
         next.installed.gh = "2.58.0";
       }
@@ -690,7 +694,7 @@ function buildTransitions() {
     "06-install-gh-aw": (state, context) => {
       const envCheck = ensure(
         state.flags.environmentReady,
-        "gh-aw cannot be installed before the Codespace setup is complete",
+        "gh-aw cannot be installed before the GitHub Copilot app setup is complete",
         "environment-not-ready",
         "Complete the setup step (02-setup) before installing the gh-aw extension."
       );
@@ -708,7 +712,7 @@ function buildTransitions() {
         salt: 97,
         category: "extension-install-friction",
         failedAssumption: "The learner hits install friction around authentication, token scope, or path switching and does not recover.",
-        remediation: "Keep the 403 fallback, Codespace detour, and auth pre-flight more visible before the install command.",
+        remediation: "Keep the install fallback, Codespaces appendix, and authentication pre-flight visible before the install command.",
         emphasis: { bias: 0.14, terminalWeight: 0.16, authWeight: 0.1, complexityWeight: 0.12 }
       });
       if (!readiness.ok) return readiness;
@@ -754,7 +758,7 @@ function buildTransitions() {
         salt: 113,
         category: "workflow-authoring-friction",
         failedAssumption: "The learner struggles to translate the tutorial into a valid first workflow file.",
-        remediation: "Reduce frontmatter editing load and make the Codespace authoring and compile steps easier to follow.",
+        remediation: "Reduce frontmatter editing load and make the Copilot app authoring and compile steps easier to follow.",
         emphasis: { bias: 0.14, terminalWeight: 0.16, conceptWeight: 0.12, complexityWeight: 0.12 }
       });
       if (!readiness.ok) return readiness;
@@ -1115,6 +1119,26 @@ function buildTransitions() {
           return next;
         },
         learningGains: { agentic: 0.05, confidence: 0.03 }
+      }),
+    "30-preview-with-staged-mode": (state, context) =>
+      advancedLessonStep(state, context, {
+        requiresRun: true,
+        salt: 353,
+        category: "staged-output-friction",
+        failedAssumption: "The learner struggles to preview a workflow's proposed writes before enabling them.",
+        remediation: "Show how staged mode previews safe outputs and where to review the generated changes.",
+        emphasis: { bias: 0.02, conceptWeight: 0.1, complexityWeight: 0.05 },
+        learningGains: { agentic: 0.04, troubleshooting: 0.03, confidence: 0.02 }
+      }),
+    "31-control-network-access": (state, context) =>
+      advancedLessonStep(state, context, {
+        requiresRun: true,
+        salt: 359,
+        category: "network-access-friction",
+        failedAssumption: "The learner is unsure how to scope network access or interpret blocked-request evidence.",
+        remediation: "Keep the allowlist change and the resulting audit evidence together in the network-access exercise.",
+        emphasis: { bias: 0.02, conceptWeight: 0.1, enterpriseWeight: 0.06 },
+        learningGains: { agentic: 0.04, troubleshooting: 0.04, confidence: 0.02 }
       })
   };
 }

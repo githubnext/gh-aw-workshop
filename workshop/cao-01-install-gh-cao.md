@@ -72,7 +72,7 @@
 
 ## :dart: What You'll Do
 
-Install the [`gh cao`](https://github.com/githubnext/gh-cao) GitHub CLI extension and confirm that your terminal is ready to open a local Central Agentic Ops (CAO) dashboard. By the end, `gh cao --help` runs in your Codespace and your container engine is ready.
+Install the [`gh cao`](https://github.com/githubnext/gh-cao) GitHub CLI extension and confirm that your terminal is ready to open a local Central Agentic Ops (CAO) dashboard. By the end, `gh cao --help` runs on your computer and your container engine is ready.
 
 Central Agentic Ops brings GitHub Agentic Workflow runs, costs, and outcomes into one place. You start by monitoring from a local dashboard; you do not need a cloud deployment or new credentials.
 
@@ -82,14 +82,14 @@ Central Agentic Ops brings GitHub Agentic Workflow runs, costs, and outcomes int
 ## :clipboard: Before You Start
 
 - You completed [Install the gh-aw CLI Extension](06-install-gh-aw.md), so `gh` is installed and authenticated.
-- Your practice repository is checked out in your Codespace and you can write to it. You will use it as the **control repository**, the checkout where CAO keeps its local policy.
+- Your practice repository is checked out on your computer and you can write to it. You will use it as the **control repository**, the checkout where CAO keeps its local policy.
 - At least one agentic workflow in your practice repository has run (see [Run and Watch Your Workflow](08-run-your-workflow.md)). This gives you evidence to inspect.
 
 ## Steps
 
 ### Check your GitHub CLI sign-in
 
-The dashboard reads workflow evidence with your own `gh` identity, so it can only show repositories you can already read. In the Codespace terminal, run:
+The dashboard reads workflow evidence with your own `gh` identity, so it can only show repositories you can already read. In a terminal on your computer, run:
 
 ```bash
 gh auth status

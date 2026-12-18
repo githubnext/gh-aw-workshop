@@ -81,8 +81,8 @@ To switch engines later, see:
 - [ ] I chose a billing path and completed all configuration steps
 - [ ] `daily-report-status.md` reflects the chosen method
 - [ ] `daily-report-status.lock.yml` is recompiled and committed to `main`
-- [ ] I am ready to return to [Confirm Model Access](07d-confirm-model-access.md)
+- [ ] I am ready to return to [Configure Copilot Access for Agentic Workflows](07d-confirm-model-access.md)
 
 <!-- journey: all -->
-**Return to:** [Confirm Model Access](07d-confirm-model-access.md)
+**Return to:** [Configure Copilot Access for Agentic Workflows](07d-confirm-model-access.md)
 <!-- /journey -->

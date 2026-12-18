@@ -18,16 +18,23 @@ test("journey step file mappings match current workshop page setup", () => {
   const mappedFiles = Object.values(journey.stepFilesById).flat();
   const currentWorkshopFiles = fs
     .readdirSync(workshopDir)
-    .filter((file) => file.endsWith(".md") && file !== "README.md" && !file.startsWith("side-quest"))
+    .filter(
+      (file) =>
+        file.endsWith(".md") &&
+        file !== "README.md" &&
+        !file.startsWith("side-quest") &&
+        !file.startsWith("appendix-") &&
+        !file.startsWith("cao-")
+    )
     .sort();
 
   assert.equal(new Set(mappedFiles).size, mappedFiles.length, "Workshop pages must not be mapped twice");
   assert.deepEqual([...mappedFiles].sort(), currentWorkshopFiles);
-  assert.deepEqual(journey.stepFilesById["02-setup"], ["02a-setup-codespace.md"]);
+  assert.deepEqual(journey.stepFilesById["02-setup"], ["02a-setup-copilot-app.md"]);
   assert.deepEqual(journey.stepFilesById["06-install-gh-aw"], ["06-install-gh-aw.md"]);
 });
 
-test("Codespaces setup normalizes the learner workspace", () => {
+test("Copilot app setup normalizes the learner workspace", () => {
   const student = {
     id: 2,
     level: "github-basic",
@@ -51,7 +58,7 @@ test("Codespaces setup normalizes the learner workspace", () => {
   });
 
   assert.equal(result.ok, true);
-  assert.equal(result.state.workspace.context, "codespaces");
+  assert.equal(result.state.workspace.context, "local");
   assert.equal(result.state.auth.isLoggedIn, true);
   assert.equal(result.state.auth.hasGithubSession, true);
   assert.ok(result.state.installed.gh);

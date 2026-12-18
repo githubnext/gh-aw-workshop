@@ -14,7 +14,7 @@ Check each statement:
 - [ ] I know how to read command output and spot errors.
 - [ ] I feel comfortable troubleshooting local install or proxy issues.
 
-If any answer is No, switch to [Set Up a Codespace](02a-setup-codespace.md) for a faster setup with no local installs.
+If any answer is No, use [Appendix: Set Up Codespaces](appendix-codespaces.md) for a hosted environment, or follow [Set Up the GitHub Copilot App](02a-setup-copilot-app.md) for the main workshop path.
 
 _Working locally means you'll use the tools and shell you already know — let's get them ready in a few quick steps._
 
