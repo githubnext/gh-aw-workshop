@@ -26,6 +26,8 @@ MCP (Model Context Protocol) connects external tool servers to the agent so it c
    <img alt="MCP agent loop: task brief enters the agent, which reasons and makes tool calls to GitHub via MCP, receives results, and produces final output" src="images/17-mcp-agent-loop-light.svg">
 </picture>
 
+You can optionally explore [MCP through the gateway](https://github.github.com/gh-aw/cracktro/#mcp-through-the-gateway) in the interactive presentation (cracktro) to see how the sandboxed agent reaches MCP servers only through the gateway on the host.
+
 > [!TIP]
 > <details>
 > <summary><b>Optional Side Quests:</b></summary>

@@ -127,6 +127,8 @@ cannot write, delete, or push even if an attacker crafts an instruction to do so
 
 No single layer is sufficient on its own. Together they make a successful exfiltration attempt extremely difficult.
 
+You can optionally explore [Nothing to steal](https://github.github.com/gh-aw/cracktro/#zero-secret-agents) in the interactive presentation (cracktro) to see why the agent's sandbox holds no API key or GitHub token, and how the egress firewall blocks unlisted hosts.
+
 ---
 
 ## What you can do as a workflow author
