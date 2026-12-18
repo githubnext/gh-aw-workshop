@@ -12,7 +12,7 @@ list instead.
 The Cracktro skill is local tooling and is not committed. To update this deck,
 ask your coding agent to follow these steps from the repository root:
 
-### Read the current pin
+### Read the current release
 
 Read `release` from `.github/cracktro.md` front matter. Missing: stop; ask the user.
 
@@ -44,9 +44,11 @@ stop and report; don't silently change methods or tags.
 
 Read `.agents/skills/cracktro/SKILL.md`, then `.github/cracktro.md`.
 Follow `.agents/skills/cracktro/update.md` step by step, with
-`release` as the current pin and `tag_name` as the target to review. After
-updating, also bump `CRACKTRO_SHA` in `.github/workflows/deploy-pages.yml` to the
-release commit; the Pages build installs the skill at that pinned commit.
+`release` as the current version and `tag_name` as the target to review. After
+updating, set `release` in `.github/cracktro.md` and `CRACKTRO_VERSION` in both
+`.github/workflows/deploy-pages.yml` and `.github/workflows/cracktro-directives.yml`
+to the same verified release tag. Keep the immutable release tag as the pin;
+do not use `CRACKTRO_SHA`, a commit SHA, or `--pin`.
 
 ## Slides
 

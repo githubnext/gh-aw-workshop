@@ -17,7 +17,16 @@ window.CracktroDeck.slide({
             h("div", { class: "gw-stat" }, h("b", { class: "ok" }, fmt(r.success)), h("span", {}, "succeeded")),
             h("div", { class: "gw-stat" }, h("b", { class: "bad" }, fmt(r.failure)), h("span", {}, "failed")),
             h("div", { class: "gw-stat" }, h("b", {}, `${pct(r.success, r.total)}%`), h("span", {}, "success rate")))),
-        h("div", { class: "meas" }, h("b", {}, "MEASURED"), h("span", {}, `${WINDOW} · one square per run, grouped by outcome, not by time`), window.CracktroDeck.evidence(onEv(builder)))),
+        h("div", { class: "meas" }, h("b", {}, "MEASURED"), h("span", {}, `${WINDOW} · one square per run, grouped by outcome, not by time`), window.CracktroDeck.evidence({
+          kind: "yaml",
+          title: "workshop-builder: hourly schedule",
+          file: ".github/workflows/workshop-builder.md",
+          first: 9,
+          lines: ["on:", "  schedule: hourly", "  workflow_dispatch:"],
+          mark: [10],
+          note: "The builder wakes every hour and can also be started manually.",
+          href: "https://github.com/githubnext/gh-aw-workshop/blob/1f4a5b34f8a94cf3921df1ddebd55c4754c251b8/.github/workflows/workshop-builder.md?plain=1#L9-L11",
+        }))),
       enter() { heat.classList.remove("on"); void heat.offsetWidth; heat.classList.add("on"); },
       still() { heat.classList.add("on"); },
     };
