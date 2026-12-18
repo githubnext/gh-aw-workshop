@@ -15,7 +15,7 @@ You'll verify the `gh` CLI is authenticated, install the `gh-aw` extension, and 
 ## :clipboard: Before You Start
 
 - You've completed [What Are Agentic Workflows?](05-agentic-workflows-intro.md)
-- You have a terminal available on the computer connected to the [GitHub Copilot app](02a-setup-copilot-app.md)
+- Your terminal is at the root of the practice repository you opened in the [GitHub Copilot app](02a-setup-copilot-app.md) or the [Codespaces appendix](appendix-codespaces.md)
 
 Run this to confirm `gh` is authenticated before continuing:
 

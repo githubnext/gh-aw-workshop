@@ -134,6 +134,10 @@ github.com
 
 <!-- /cracktro:scene -->
 
+### Use Copilot in your Codespace
+
+Open **Chat** in the Codespace editor, sign in with your Copilot account if prompted, and select **Agent** mode. Whenever a step says to send a prompt in the Copilot app, send it here instead. Use the built-in terminal for commands so both tools work in the same checkout.
+
 ## :white_check_mark: Checkpoint
 
 - [ ] You confirmed your GitHub plan includes Codespaces access (free tier includes 60 hours/month)
@@ -141,7 +145,7 @@ github.com
 - [ ] The built-in terminal is open in your Codespace
 - [ ] `gh --version` returns version 2.40.0 or newer
 - [ ] `gh auth status` confirms you are logged in to `github.com`
-- [ ] The Codespace is attached to your `my-agentic-workflows` practice repository
+- [ ] Copilot Chat and the terminal are open in the same practice repository
 
 <!-- journey: all -->
 **Next:** [GitHub Actions Intro](04-github-actions-intro.md)

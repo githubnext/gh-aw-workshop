@@ -22,20 +22,20 @@ You can optionally explore [Turn Intent to Workflows](https://github.github.com/
 - The `gh aw` command works in your terminal
 - You already ran `gh aw init` and pushed `.github/skills/agentic-workflows/`
 
-**Verify Copilot app access and the repository skill before you begin.**
+**Verify Copilot access and the repository skill before you begin.**
 
-In your GitHub Copilot app session for this repository, send this prompt:
+In the GitHub Copilot app, run `/skills reload` to pick up the skill you installed in Step 6. If you followed the [Codespaces appendix](appendix-codespaces.md), open a new agent chat in your Codespace instead. Send this prompt:
 
 ```prompt
-Use the `agentic-workflows` skill in this repository. What trigger does a scheduled workflow use?
+Read .github/skills/agentic-workflows/SKILL.md and tell me which guidance file it recommends for creating a workflow.
 ```
 
-Confirm the reply identifies a schedule trigger. This verifies that the app session can read the repository skill.
+Confirm the reply identifies `create-agentic-workflow.md`. If the skill file is missing, check the repository folder and repeat the initialization in [Step 6](06-install-gh-aw.md).
 
 > [!IMPORTANT]
 > If the app cannot start a session or read the skill, do not continue. Check [github.com/settings/copilot](https://github.com/settings/copilot) and your organization's GitHub Copilot app policy. Workflow billing is configured separately in [Step 7d](07d-confirm-model-access.md).
 
-- [ ] I sent the test prompt in the GitHub Copilot app and received the expected answer
+- [ ] Copilot identified the workflow creation guide in my repository skill
 
 <!-- cracktro:scene {
   "v": 1,
@@ -147,7 +147,7 @@ For follow-up edits, keep using an agent with the `agentic-workflows` skill and 
 
 ## :white_check_mark: Checkpoint
 
-- [ ] Copilot app access and the repository skill were confirmed before starting
+- [ ] I confirmed Copilot can read the repository skill
 - [ ] `.github/workflows/daily-report-status.md` exists and contains an `on: schedule:` trigger in the [frontmatter](https://github.github.com/gh-aw/reference/frontmatter/)
 - [ ] The file includes `permissions` with `copilot-requests: write`
 - [ ] `gh aw compile` exits with no errors and produces `daily-report-status.lock.yml`
