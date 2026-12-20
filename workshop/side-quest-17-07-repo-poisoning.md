@@ -36,9 +36,7 @@ The embedded YAML block in that issue body would define a job that exfiltrates `
 
 ## Why This Matters for [Agentic Workflows](https://github.github.com/gh-aw/introduction/overview/#what-are-agentic-workflows)
 
-Classic CI/CD runs deterministic scripts. An [agentic workflow](https://github.github.com/gh-aw/introduction/overview/#what-are-agentic-workflows) reads freeform repository content — issue bodies, PR descriptions, file text — and decides at runtime what to do. That reasoning loop makes it vulnerable to **content-driven manipulation**: the attack payload lives in repository data, not in workflow code.
-
-Write access magnifies every read. If the agent can commit directly, a successful content injection skips human review entirely. The poisoned file lands on the default branch before anyone notices.
+Classic CI/CD runs deterministic scripts. An [agentic workflow](https://github.github.com/gh-aw/introduction/overview/#what-are-agentic-workflows) reads freeform repository content, such as issue bodies and file text, and decides at runtime what to do. That makes it vulnerable to **content-driven manipulation**: the attack payload lives in repository data, not in workflow code. Write access magnifies this. If the agent can commit directly, a successful injection skips human review, and the poisoned file can land on the default branch before anyone notices.
 
 ---
 
@@ -92,19 +90,10 @@ safe-outputs:
 ---
 ```
 
-The agent can propose changes to `docs/` files via a pull request, but it cannot touch `.github/workflows/` or `README.md` without triggering an explicit reviewer request — and it can never commit directly to any branch.
+The agent can propose changes only through a pull request. It can never commit directly to a branch, and it cannot touch `.github/workflows/` or `README.md` without triggering an explicit reviewer request. Two settings control this:
 
-### Restrict which paths can change
-
-`protected-files` within a `create-pull-request` output declares the files that require extra human scrutiny:
-
-| Field | What it does |
-|---|---|
-| `allowed-files` | Limits the PR to specific path patterns; anything outside is blocked |
-| `protected-files.exclude` | Within allowed paths, flags listed files for mandatory review |
-| `protected-files.policy` | Sets the review requirement: `request_review` pauses the PR for a human |
-
-Even if an injected prompt convinces the agent to propose a change to a workflow file, the `protected-files` policy blocks an automatic merge and surfaces the attempt for human review.
+- **`allowed-files`** limits the PR to the listed path patterns; anything outside them is blocked.
+- **`protected-files`** flags the paths in `exclude` for mandatory review. With `policy: request_review`, an injected change to a workflow file blocks an automatic merge and surfaces for a human.
 
 ### Limit network destinations
 
@@ -118,7 +107,7 @@ network:
 ---
 ```
 
-Even if an attacker crafts a payload that reaches a file write, their exfiltration URL will be unreachable. The agent cannot open a connection to a domain not on the allow list.
+Even if a payload reaches a file write, the agent cannot open a connection to a domain that is not on the allow list, so the attacker's exfiltration URL is unreachable.
 
 ---
 
@@ -169,7 +158,9 @@ Open your workflow file from [Step 17](17-add-mcp-tools.md) and apply the follow
 <details>
 <summary>Expected outcome</summary>
 
-After hardening, your workflow frontmatter should contain no `contents: write`, no `toolsets: [everything]`, and at least one of the safe-output or network restrictions described above. The agent's output (issue comment, pull request, or summary) should be identical to before — only the write path changes.
+- Your frontmatter has no `contents: write` and no `toolsets: [everything]`.
+- It includes at least one safe-output or network restriction from above.
+- The agent's output (issue comment, pull request, or summary) is the same as before. Only the write path changes.
 
 </details>
 
