@@ -2,7 +2,7 @@
 <!-- page-adventure: side-quest -->
 # Side Quest: Enterprise Setup Considerations
 
-> _Required for GHES users before attempting to create or run [agentic workflows](https://github.github.com/gh-aw/introduction/overview/). Also useful if you are running any setup step in a managed enterprise environment — complete this guide, then return to your current step._
+> _Required for [GHES](https://github.github.com/gh-aw/reference/enterprise-configuration/#github-enterprise-server-ghes-compatibility) users before attempting to create or run [agentic workflows](https://github.github.com/gh-aw/introduction/overview/). Also useful if you are running any setup step in a managed enterprise environment — complete this guide, then return to your current step._
 
 ## :clipboard: Before You Start
 
@@ -11,6 +11,8 @@
 - You have started [Prerequisites](01-prerequisites.md) or an early setup step that directed you here.
 
 Use this side quest if your environment differs from standard `github.com` defaults.
+
+You can optionally explore [Enterprise](https://github.github.com/gh-aw/cracktro/#enterprise) in the interactive presentation (cracktro).
 
 ## Confirm GHES version and agentic workflow support
 
@@ -58,9 +60,9 @@ If your enterprise requires [self-hosted runners](https://github.github.com/gh-a
 
 - A runner is registered and online for your repository or org.
 - The runner allows workflow jobs from your repository.
-- If your network uses an outbound proxy, proxy settings are configured for runner jobs.
-- Network egress allows access to required endpoints such as `github.com`, `api.github.com`, `raw.githubusercontent.com`, and any model or [MCP](https://github.github.com/gh-aw/guides/mcps/) endpoints your workflow uses.
-- Required secrets and [permissions](https://github.github.com/gh-aw/reference/permissions/) are configured for runner-based execution.
+- If your network uses an [outbound proxy](https://github.github.com/gh-aw/reference/self-hosted-runners/#runner-http-proxy-settings), proxy settings are configured for runner jobs.
+- [Network egress](https://github.github.com/gh-aw/reference/network/) allows access to required endpoints such as `github.com`, `api.github.com`, `raw.githubusercontent.com`, and any model or [MCP](https://github.github.com/gh-aw/guides/mcps/) endpoints your workflow uses.
+- Required [secrets](https://github.github.com/gh-aw/reference/auth/#github-actions-secrets-for-ai-engines) and [permissions](https://github.github.com/gh-aw/reference/permissions/) are configured for runner-based execution.
 
 If you do not have this access yet, ask your admin to provide a ready-to-use runner target before you build and run workflows.
 

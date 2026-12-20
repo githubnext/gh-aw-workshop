@@ -6,7 +6,7 @@
 
 ## :dart: What You'll Do
 
-Compare three strategies for connecting a `SKILL.md` to a workflow prompt — **hint**, **fusion**, and **inline** — and practice writing each one. By the end, you'll be able to pick the right strategy for a given task and context budget.
+Compare three strategies for connecting a `SKILL.md` to a workflow prompt — **hint**, **fusion**, and **[inline](https://github.github.com/gh-aw/reference/cost-management/#use-inline-skills-to-reduce-context)** — and practice writing each one. By the end, you'll be able to pick the right strategy for a given task and [context budget](https://github.github.com/gh-aw/reference/cost-management/#limit-context-size).
 
 ## :clipboard: Before You Start
 
@@ -45,7 +45,7 @@ content and apply the guidance it provides.
 
 ## Fusion: reference the exact fragment you need
 
-Use **fusion** when you know exactly which skill section the agent needs and want to keep the prompt compact. A fusion comment references only the relevant fragment — never the whole file — so the compiler pulls in just that piece at compile time.
+Use **fusion** when you know exactly which skill section the agent needs and want to keep the prompt compact. A fusion comment references only the relevant fragment — never the whole file — so the [compiler](https://github.github.com/gh-aw/reference/compilation-process/) pulls in just that piece at compile time.
 
 ```markdown
 <!-- gh-skill-fusion: .github/skills/issue-triage/SKILL.md#issue-triage -->
@@ -65,6 +65,8 @@ details.
 ## Inline: embed the skill in the workflow file itself
 
 Use **inline** skills when the skill is small, specific to a single workflow, and you don't need it anywhere else. Embed the fragment directly in the workflow file under a `## skill: \`name\`` heading — gh-aw extracts it to the right location at setup time, so you don't maintain a separate `SKILL.md` file at all.
+
+You can optionally explore [Inlined Skills & Agents](https://github.github.com/gh-aw/cracktro/#inlined-skills-and-agents) in the interactive presentation (cracktro).
 
 ```markdown
 ## skill: `issue-triage`

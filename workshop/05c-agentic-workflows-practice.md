@@ -6,7 +6,7 @@
 
 - You've read [What Are Agentic Workflows?](05-agentic-workflows-intro.md)
 
-These exercises help you apply what you just learned — deciding when to use an agentic workflow and drafting your first task brief.
+These exercises help you apply what you just learned — deciding when to use an [agentic workflow](https://github.github.com/gh-aw/introduction/overview/#what-is-an-agentic-workflow) and drafting your first [task brief](https://github.github.com/gh-aw/reference/markdown/).
 
 ## Try it: agentic or standard?
 
@@ -77,6 +77,8 @@ Pick any routine task you do today that involves reading some data and writing a
 
 Your brief should answer all three of these: *what data should the agent read (data source), what should it post when it's done (output format), and when or how often should it run (cadence)?*
 
+You can optionally explore [Turn Intent to Workflows](https://github.github.com/gh-aw/cracktro/#turn-intent-to-workflow) in the interactive presentation (cracktro).
+
 Example:
 
 ```
@@ -99,7 +101,7 @@ as an issue with the title "Weekly PR Digest".
 
 - [ ] I can decide whether a task calls for an agentic or a standard Actions workflow
 - [ ] I have drafted a task brief that covers all three criteria: data source, output format, and cadence
-- [ ] I can describe the three parts of an agentic workflow: [trigger](https://github.github.com/gh-aw/reference/triggers/) → agent → safe output
+- [ ] I can describe the three parts of an agentic workflow: [trigger](https://github.github.com/gh-aw/reference/triggers/) → agent → [safe output](https://github.github.com/gh-aw/reference/safe-outputs/)
 
 <!-- journey: all -->
 **Next:** [Install the gh-aw CLI Extension](06-install-gh-aw.md)

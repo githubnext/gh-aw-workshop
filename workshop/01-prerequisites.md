@@ -53,7 +53,7 @@ Open [github.com/settings/copilot](https://github.com/settings/copilot) and conf
 This workshop uses GitHub Copilot end-to-end, so you do not need to configure any external provider API keys.
 
 > [!TIP]
-> [Agentic Workflows](https://github.github.com/gh-aw/introduction/overview/) supports multiple agent and model providers (for example, [Anthropic](https://github.github.com/gh-aw/reference/engines/#available-coding-agents) Claude Code, OpenAI Codex, and Google Gemini), but this workshop uses GitHub Copilot so you can stay focused on workflow concepts.
+> [Agentic Workflows](https://github.github.com/gh-aw/introduction/overview/) supports multiple agent and model providers (for example, [Anthropic](https://github.github.com/gh-aw/reference/engines/#available-coding-agents) [Claude Code](https://github.github.com/gh-aw/reference/engines/claude/), [OpenAI Codex](https://github.github.com/gh-aw/reference/engines/codex/), and [Google Gemini](https://github.github.com/gh-aw/reference/engines/gemini/)), but this workshop uses GitHub Copilot so you can stay focused on workflow concepts.
 
 <!-- /cracktro:scene -->
 

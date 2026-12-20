@@ -5,7 +5,7 @@
 <details>
 <summary><b>Already know [GitHub Actions](https://github.github.com/gh-aw/guides/github-actions-primer/)?</b> Confirm these three statements and skip ahead:</summary>
 
-- You know workflows live in `.github/workflows/` as YAML files
+- You know workflows live in `.github/workflows/` as [YAML](https://github.github.com/gh-aw/guides/github-actions-primer/#yaml-workflows) files
 - You can read `on`, `jobs`, and `steps` keys in a workflow file
 - You know each step runs on a GitHub-hosted runner
 
@@ -16,7 +16,7 @@
 
 ## :dart: What You'll Do
 
-You'll do a fast refresher on the Actions primitives used in this workshop: [triggers](https://github.github.com/gh-aw/reference/triggers/), jobs, steps, and workflow files. After this step, you'll be able to read any classic GitHub Actions workflow file.
+You'll do a fast refresher on the Actions primitives used in this workshop: [triggers](https://github.github.com/gh-aw/reference/triggers/), [jobs](https://github.github.com/gh-aw/guides/github-actions-primer/#jobs), [steps](https://github.github.com/gh-aw/guides/github-actions-primer/#steps), and workflow files. After this step, you'll be able to read any classic GitHub Actions workflow file.
 
 ## :clipboard: Before You Start
 
