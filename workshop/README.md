@@ -34,6 +34,7 @@ You can optionally explore the [GitHub Agentic Workflows interactive presentatio
 | 18 | [Share and Reuse Your Agentic Workflows](18-share-and-reuse.md) |
 | 19 | [Build a Research-Driven Next Training Node](19-research-driven-training-node.md) |
 | 20 | [Make Your Workflow Remember Across Runs](20-persistent-memory.md) |
+| 20b | [Keep a Structured History with the Ledger](20b-structured-ledger.md) |
 | 21 | [Split Complex Workflows with Inline Sub-Agents](21-inline-sub-agents.md) |
 | 22 | [Make Your Workflows Resilient to Failure](22-error-handling-and-resilience.md) |
 | 23 | [Test Your Prompt Ideas with A/B Experiments](23-ab-experiments.md) |

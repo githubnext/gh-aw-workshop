@@ -205,6 +205,6 @@ git push
 - [ ] After opening a new issue and running again, only the new issue is reported
 
 <!-- journey: all -->
-**Next:** [Split Complex Workflows with Inline Sub-Agents](21-inline-sub-agents.md)
+**Next:** [Keep a Structured History with the Ledger](20b-structured-ledger.md)
 <!-- /journey -->
 
