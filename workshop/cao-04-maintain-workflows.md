@@ -4,6 +4,45 @@
 
 > _Keep the gh-aw compiler and your workflow sources current, one reviewed pull request at a time._
 
+<!-- cracktro:scene {
+  "v": 1,
+  "id": "cao-maintenance-flow",
+  "use": "kinetic.diagram",
+  "kicker": "Central Agentic Ops",
+  "title": {"$heading": {"level": 1}},
+  "notes": {
+    "summary": {"$para": {"nth": 1}},
+    "say": "Choose the command that matches the source, then review exactly what it proposes.",
+    "cue": "Step through upgrade, update, review, and merge."
+  },
+  "args": {
+    "nodes": [
+      {"id": "inventory", "label": "Inventory", "sub": "refresh status", "at": [0, 0]},
+      {"id": "upgrade", "label": "Upgrade", "sub": "repository", "at": [1, 0]},
+      {"id": "update", "label": "Update", "sub": "workflow", "at": [1, 1]},
+      {"id": "command", "label": "Confirmed command", "sub": "one target", "at": [2, 0.5]},
+      {"id": "pull-request", "label": "Pull request", "sub": "review changes", "at": [3, 0.5]},
+      {"id": "merge", "label": "Merge", "sub": "after checks", "at": [4, 0.5]}
+    ],
+    "edges": [
+      ["inventory", "upgrade"],
+      ["inventory", "update"],
+      ["upgrade", "command"],
+      ["update", "command"],
+      ["command", "pull-request"],
+      ["pull-request", "merge"]
+    ],
+    "steps": [
+      {"node": "inventory", "say": "Sync inventory before judging whether maintenance is available or whether evidence is missing."},
+      {"node": "upgrade", "say": "Use Upgrade for repository tooling, action versions, codemods, and recompilation of every lock file."},
+      {"node": "update", "say": "Use Update only for one workflow installed from a shared source; workflows you wrote have no upstream source."},
+      {"node": "command", "say": "Read the confirmation dialog and verify the exact command and repository before you run it."},
+      {"node": "pull-request", "say": "Follow the command output to a pull request and review workflow sources, lock files, and tooling."},
+      {"node": "merge", "say": "Merge only when you are satisfied; the next refresh should reflect the new compiler version."}
+    ]
+  }
+} -->
+
 ## :dart: What You'll Do
 
 Use the **Updates** pages in your local Central Agentic Ops dashboard to inspect maintenance status and optionally run an upgrade. If there are changes, you review the resulting pull request; otherwise, the command reports that nothing needed to change.

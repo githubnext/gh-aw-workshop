@@ -4,6 +4,41 @@
 
 > _Read the dashboard as a set of questions: is work moving, what did it produce, and where should you look next?_
 
+<!-- cracktro:scene {
+  "v": 1,
+  "id": "cao-observe-evidence",
+  "use": "kinetic.diagram",
+  "kicker": "Central Agentic Ops",
+  "title": {"$heading": {"level": 1}},
+  "notes": {
+    "summary": {"$para": {"nth": 1}},
+    "say": "Move from a healthy-looking total to the run, workflow, and evidence state behind it.",
+    "cue": "Trace one weak result to its evidence."
+  },
+  "args": {
+    "nodes": [
+      {"id": "overview", "label": "Overview", "sub": "work moving?", "at": [0, 0]},
+      {"id": "rhythm", "label": "Weekly rhythm", "sub": "run volume", "at": [1, 0]},
+      {"id": "runs", "label": "Runs", "sub": "artifacts", "at": [2, 0]},
+      {"id": "workflows", "label": "Workflows", "sub": "run streak", "at": [3, 0]},
+      {"id": "status", "label": "Evidence status", "sub": "empty to stale", "at": [4, 0]}
+    ],
+    "edges": [
+      ["overview", "rhythm"],
+      ["rhythm", "runs"],
+      ["runs", "workflows"],
+      ["workflows", "status"]
+    ],
+    "steps": [
+      {"node": "overview", "say": {"$table": {"row": "**Status header**", "col": "What it tells you"}}},
+      {"node": "rhythm", "say": {"$table": {"row": "**Weekly rhythm**", "col": "What it tells you"}}},
+      {"node": "runs", "say": "Open a recent run to see status, duration, tool calls, firewall domains, and retained outputs."},
+      {"node": "workflows", "say": "A workflow streak reveals whether a factory-health failure is one-off or a pattern."},
+      {"node": "status", "say": "Missing evidence is not a healthy zero: check Empty, Unavailable, Partial, or Stale before drawing a conclusion."}
+    ]
+  }
+} -->
+
 ## :dart: What You'll Do
 
 Use the Central Agentic Ops dashboard to observe the agentic workflows that already run in your repository. You read the **Overview**, drill into runs and workflows, and learn to tell missing evidence apart from a healthy result. By the end, you can investigate what your agents did this week and recognize when the evidence is incomplete.
