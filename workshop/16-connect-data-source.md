@@ -89,7 +89,7 @@ You'll extend your daily-status workflow to fetch open issues from your reposito
 
 ### Understand the data-flow pattern
 
-[gh-aw workflows](https://github.github.com/gh-aw/introduction/overview/) run inside GitHub Actions, so your workflow can fetch live repository data before the AI writes anything. In this step, use shell steps to collect data and a later prompt section to turn that data into a summary.
+[gh-aw workflows](https://github.github.com/gh-aw/introduction/overview/) run inside [GitHub Actions](https://github.github.com/gh-aw/guides/github-actions-primer/), so your workflow can fetch live repository data before the AI writes anything. In this step, use shell steps to collect data and a later prompt section to turn that data into a summary.
 
 Think of it as a handoff. First, the workflow gathers facts in a predictable way. Then, the prompt reads those saved results and asks the AI to explain what matters.
 
@@ -113,7 +113,7 @@ and (2) all open issues with step id `issues`, and update the AI prompt to injec
 those step outputs into the summary.
 ```
 
-The skill adds both steps and updates the task brief. Review the diff before committing.
+The [skill](https://github.github.com/gh-aw/reference/custom-agent-for-aw/#using-the-skill-files-for-agentic-workflows) adds both steps and updates the task brief. Review the diff before committing.
 
 <details>
 <summary>:pencil2: Manual edit path</summary>
@@ -189,7 +189,9 @@ Write a concise, friendly update — two short paragraphs.
 Highlight anything that looks urgent in the issue list.
 ```
 
-GitHub resolves the step-output expressions before the AI sees the prompt, so the model receives plain text instead of workflow syntax.
+GitHub resolves the step-output [expressions](https://github.github.com/gh-aw/reference/templating/#github-actions-expressions) before the AI sees the prompt, so the model receives plain text instead of workflow syntax.
+
+You can optionally explore [Move repeated fetches into steps](https://github.github.com/gh-aw/cracktro/#deterministic-ops) in the interactive presentation (cracktro).
 
 :thinking: Pause and predict: If the `commit_log` output is empty, does the prompt still make sense to the AI? What one-line change would make the instruction more robust?
 
@@ -199,7 +201,7 @@ GitHub resolves the step-output expressions before the AI sees the prompt, so th
 
 ### [Compile](https://github.github.com/gh-aw/reference/compilation-process/), push, and test
 
-The `/agentic-workflows` skill recompiles the lock file automatically. If you edited the workflow manually, run `gh aw compile` first, then push:
+The `/agentic-workflows` skill recompiles the [lock file](https://github.github.com/gh-aw/reference/glossary/#workflow-lock-file-lockyml) automatically. If you edited the workflow manually, run `gh aw compile` first, then push:
 
 ```bash
 git add .

@@ -199,13 +199,13 @@ The skill applies techniques such as removing redundant instructions, consolidat
 <details>
 <summary>:desktop_computer: Terminal path</summary>
 
-Review the Markdown body of your workflow and remove any sentences that repeat the same constraint or restate something already enforced by frontmatter (for example, "post only one comment" if `safe-outputs` already limits you to one comment). Recompile after each removal so you can verify nothing breaks.
+Review the Markdown body of your workflow and remove any sentences that repeat the same constraint or restate something already enforced by [frontmatter](https://github.github.com/gh-aw/reference/frontmatter/#frontmatter-elements) (for example, "post only one comment" if `safe-outputs` already limits you to one comment). Recompile after each removal so you can verify nothing breaks.
 
 </details>
 
 ## Commit Both Workflow Files
 
-Commit both the source workflow and the recompiled lock file:
+Commit both the source workflow and the recompiled [lock file](https://github.github.com/gh-aw/reference/glossary/#workflow-lock-file-lockyml):
 
 ```bash
 git add .

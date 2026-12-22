@@ -88,7 +88,7 @@ Here's a quick recap of the concepts you've touched. The diagram below shows how
 ### Go deeper
 
 > [!TIP]
-> When you start your next workflow, use the [gh-aw wizard](https://githubnext.github.io/gh-aw-wizard/) to generate the prompt: answer a few questions about the trigger, data, and output, then paste the generated prompt into your AI agent.
+> When you start your next workflow, use the [gh-aw wizard](https://githubnext.github.io/gh-aw-wizard/) to generate the prompt: answer a few questions about the trigger, data, and output, then paste the generated prompt into your [AI agent](https://github.github.com/gh-aw/reference/glossary/#ai-agent).
 
 - :arrow_right: [Make Your Workflow Smarter with Conditional Logic](15-conditional-logic.md) — add conditions so your workflow only runs when there is meaningful activity to report.
 - :arrow_right: [Connect a Live Data Source to Your Workflow](16-connect-data-source.md) — fetch live repository data and pass it into your AI prompt as workflow context.

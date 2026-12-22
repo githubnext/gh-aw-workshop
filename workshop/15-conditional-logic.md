@@ -6,7 +6,7 @@
 
 ## :dart: What You'll Do
 
-Add a conditional check to your daily-status workflow so it only posts a summary when there have been recent commits. You'll learn how to use shell commands to gather context, expose that context as step outputs, and wire it into an `if:` condition that short-circuits the agent job entirely on quiet days.
+Add a [conditional](https://github.github.com/gh-aw/reference/frontmatter/#conditional-execution-if) check to your daily-status workflow so it only posts a summary when there have been recent commits. You'll learn how to use shell commands to gather context, expose that context as step outputs, and wire it into an `if:` condition that short-circuits the agent job entirely on quiet days.
 
 ## :clipboard: Before You Start
 
@@ -85,6 +85,8 @@ Add a conditional check to your daily-status workflow so it only posts a summary
 
 Your daily-status workflow currently runs every weekday regardless of repository activity, which means it can produce empty or near-empty summaries like "No activity to report" on quiet days. Over time these hollow reports erode confidence in the tool because readers learn to ignore them. Conditional logic solves this by inspecting repository state in a [deterministic](https://github.github.com/gh-aw/patterns/deterministic-ops/) shell step before any AI processing begins, then skipping the agent job entirely when the precondition is not met.
 
+You can optionally explore [Don’t Run the Agent](https://github.github.com/gh-aw/cracktro/#dont-run-the-agent) in the interactive presentation (cracktro).
+
 The approach breaks into three parts:
 1. Run a shell command to count commits from the last 24 hours and write the result to `$GITHUB_OUTPUT`.
 2. Reference that output using the `steps` context expression `${{ steps.recent.outputs.commit_count }}`.
@@ -106,7 +108,7 @@ that counts commits from the last 24 hours and writes the result to $GITHUB_OUTP
 as `commit_count`, with step id `recent`.
 ```
 
-The skill adds this step to the frontmatter `steps:` block and recompiles the lock file.
+The skill adds this step to the frontmatter `steps:` block and recompiles the [lock file](https://github.github.com/gh-aw/reference/glossary/#workflow-lock-file-lockyml).
 
 <details>
 <summary>:pencil2: Manual edit path</summary>

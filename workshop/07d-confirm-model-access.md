@@ -4,13 +4,13 @@
 
 ## :clipboard: Before You Start
 
-Complete [Write Your First Agentic Workflow](07-your-first-workflow.md) first. Its source file and compiled lock file must be committed to your practice repository.
+Complete [Write Your First Agentic Workflow](07-your-first-workflow.md) first. Its source file and compiled [lock file](https://github.github.com/gh-aw/reference/glossary/#workflow-lock-file-lockyml) must be committed to your practice repository.
 
 ## :dart: What You'll Do
 
 You'll choose your [billing](https://github.github.com/gh-aw/reference/billing/) path for the agentic workflow and configure its source file before continuing to [Step 8](08-run-your-workflow.md).
 
-The Copilot app session you used in Step 7 is only for authoring. Its model access does not configure the engine or billing used by the workflow when it runs in GitHub Actions.
+The Copilot app session you used in Step 7 is only for authoring. Its model access does not configure the [engine](https://github.github.com/gh-aw/reference/engines/#built-in-ai-engines) or billing used by the workflow when it runs in [GitHub Actions](https://github.github.com/gh-aw/guides/github-actions-primer/).
 
 <!-- cracktro:scene {
   "v": 1,

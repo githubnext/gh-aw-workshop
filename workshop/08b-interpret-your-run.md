@@ -84,7 +84,7 @@ You'll read the live log from Step 8, find the workflow's output, and learn thre
 } -->
 ## Read the live log
 
-Open the completed **Daily Report Status** run from the **Actions** tab and click the job name. The log usually moves through a simple pattern: the agent thinks, calls a [tool](https://github.github.com/gh-aw/reference/tools/), receives a result, and finishes.
+Open the completed **Daily Report Status** run from the **Actions** tab and click the job name. The log usually moves through a simple pattern: the [agent](https://github.github.com/gh-aw/reference/glossary/#ai-agent) thinks, calls a [tool](https://github.github.com/gh-aw/reference/tools/), receives a result, and finishes.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/08b-agent-loop-dark.svg">
@@ -114,6 +114,8 @@ After the run finishes, scroll to the **Summary** section on the run page. This 
 
 Then verify the real output in your repository. For **Daily Report Status**, that usually means opening the issue the agent touched and confirming the comment or new issue is actually there. The GitHub change is the ground truth behind the [safe-output](https://github.github.com/gh-aw/reference/safe-outputs/) record.
 
+You can optionally explore [Safe outputs](https://github.github.com/gh-aw/cracktro/#safe-outputs) in the interactive presentation (cracktro).
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/08-run-summary-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="images/08-run-summary-light.svg">
@@ -132,7 +134,7 @@ If your run does not look right, work through these three checks in order before
 
 - **The workflow never appears in Actions** — confirm the workflow file is committed on `main`, then refresh. If you use the terminal path, run `gh aw compile` to catch [compile](https://github.github.com/gh-aw/reference/compilation-process/) errors.
 - **The log shows lots of thinking but no useful action** — your instructions may be too vague. Keep the run open, then refine the workflow body in a later step.
-- **The run finishes but nothing changed in GitHub** — make sure your repository has an open issue and that the workflow had permission to write.
+- **The run finishes but nothing changed in GitHub** — make sure your repository has an open issue and that the workflow had [permission](https://github.github.com/gh-aw/reference/permissions/#permission-scopes) to write.
 
 Knowing what a failed run looks like helps you spot permission issues at a glance, before you spend time re-reading the brief:
 

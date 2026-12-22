@@ -21,7 +21,7 @@ A stale or missing [lock file](https://github.github.com/gh-aw/reference/glossar
 **Lock file is present and current.** Open `.github/workflows/` in your repository on GitHub and confirm both files are there:
 
 - `daily-report-status.md` (source)
-- `daily-report-status.lock.yml` (compiled lock file)
+- `daily-report-status.lock.yml` (the [compiled](https://github.github.com/gh-aw/reference/compilation-process/#overview) lock file)
 
 If either file is missing, return to [Step 7](07-your-first-workflow.md) to complete the workflow creation steps. If the lock file is present but you are unsure it is current, recompile and push before continuing:
 
@@ -31,7 +31,7 @@ git add .
 git commit -m "chore: sync lock file" && git push
 ```
 
-**Billing configuration matches the lock file.** Open `daily-report-status.lock.yml` (or `daily-report-status.md`) and confirm the `permissions:` block matches the billing path you chose in Step 7d:
+**[Billing](https://github.github.com/gh-aw/reference/billing/) configuration matches the lock file.** Open `daily-report-status.lock.yml` (or `daily-report-status.md`) and confirm the `permissions:` block matches the billing path you chose in Step 7d:
 
 | Billing path | `copilot-requests: write` present |
 |---|---|

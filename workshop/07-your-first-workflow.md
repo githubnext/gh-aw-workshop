@@ -22,7 +22,7 @@ You can optionally explore [Turn Intent to Workflows](https://github.github.com/
 - The `gh aw` command works in your terminal
 - You already ran `gh aw init` and pushed `.github/skills/agentic-workflows/`
 
-**Verify Copilot access and the repository skill before you begin.**
+**Verify Copilot access and the repository [skill](https://github.github.com/gh-aw/reference/custom-agent-for-aw/#using-the-skill-files-for-agentic-workflows) before you begin.**
 
 In the GitHub Copilot app, run `/skills reload` to pick up the skill you installed in Step 6. If you followed the [Codespaces appendix](appendix-codespaces.md), open a new agent chat in your Codespace instead. Send this prompt:
 
