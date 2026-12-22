@@ -2,6 +2,41 @@
 <!-- page-adventure: setup -->
 # Set Up the GitHub Copilot App
 
+<!-- cracktro:scene {
+  "v": 1,
+  "id": "app-practice-repo",
+  "use": "kinetic.diagram",
+  "kicker": "Set up your workspace",
+  "title": {"$heading": {"level": 1}},
+  "notes": {
+    "summary": "A practice repository becomes one shared workspace for the app and the terminal.",
+    "say": "Five setup choices connect one local checkout to the app and the repository.",
+    "cue": "Step through the setup path."
+  },
+  "args": {
+    "nodes": [
+      {"id": "account", "label": "GitHub account", "sub": "write access", "at": [0, 0]},
+      {"id": "tools", "label": "Git + gh", "sub": "local tools", "at": [1, 1]},
+      {"id": "repository", "label": "Practice repo", "sub": "private or public", "at": [2, 0]},
+      {"id": "app", "label": "Copilot app", "sub": "interactive", "at": [3, 0]},
+      {"id": "checkout", "label": "Local checkout", "sub": "same folder", "at": [4, 0]}
+    ],
+    "edges": [
+      ["account", "tools"],
+      ["tools", "repository"],
+      ["repository", "app"],
+      ["app", "checkout"]
+    ],
+    "steps": [
+      {"node": "account", "say": "Start with a GitHub account that can write to the practice repository."},
+      {"node": "tools", "say": "Install Git and GitHub CLI locally before you authenticate and check versions."},
+      {"node": "repository", "say": "Use an instructor-provided repository or create your own private or public practice repository."},
+      {"node": "app", "say": "Sign in to the app, add the repository, and start an Interactive session on this computer."},
+      {"node": "checkout", "say": "Use Current checkout so the app and terminal open the same repository folder."}
+    ]
+  }
+} -->
+
 ## :clipboard: Before You Start
 
 - [ ] You have a GitHub account and an active Copilot plan
