@@ -40,37 +40,10 @@ Commit both workflow files.
 
 ### Add the experiment manually (alternative)
 
-If you prefer to edit directly, add this to the frontmatter in `.github/workflows/daily-status.md`:
+If you prefer to edit directly, add an `experiments:` block to the frontmatter of `.github/workflows/daily-status.md` and matching `{{#if}}` blocks to the prompt, then compile and commit.
 
-```markdown .github/workflows/daily-status.md
----
-experiments:
-  output_style: [concise, detailed]
----
-```
-
-Below the frontmatter, add conditional blocks that swap the prompt instructions based on the active variant:
-
-```markdown .github/workflows/daily-status.md
-Summarise the activity in ${{ github.repository }} since yesterday.
-
-{{#if experiments.output_style }}
-Write according to the output_style: ${{ experiments.output_style }}.
-- concise: maximum 5 bullet points, one sentence each.
-- detailed: structured report with sections: open issues, merged pull requests,
-  CI status, and a one-paragraph summary at the top.
-{{#endif}}
-
-Always call the [safe output](https://github.github.com/gh-aw/reference/safe-outputs/) tool — even if there is no activity.
-```
-
-Compile and commit:
-
-```bash
-gh aw compile daily-status
-git add .
-git commit -m "feat: add output_style A/B experiment to daily-status"
-```
+> [!TIP]
+> **Optional Side Quest:** Want to read and write the `experiments:` syntax by hand, line by line? Work through [Side Quest: Add an A/B Experiment by Hand](side-quest-23-02-manual-experiment-syntax.md), then come back here.
 
 ## Run and inspect the experiment
 
