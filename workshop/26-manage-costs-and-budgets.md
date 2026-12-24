@@ -11,7 +11,7 @@ You'll review your workflow's AI Credit consumption in the GitHub billing dashbo
 ## :clipboard: Before You Start
 
 - You have completed [Audit and Monitor Your Agentic Workflows](25-audit-and-observability.md).
-- You have run your workflow at least once and seen token usage data in `gh aw logs` output.
+- You have run your workflow at least once and seen [token usage](https://github.github.com/gh-aw/reference/artifacts/#accessing-token-usage-data) data in `gh aw logs` output.
 - _(Enterprise users)_ Your GitHub administrator has confirmed that Copilot Enterprise billing is enabled for your organisation.
 
 ## Steps

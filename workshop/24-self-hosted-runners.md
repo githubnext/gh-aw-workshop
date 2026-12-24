@@ -167,7 +167,7 @@ git push
 ```
 
 > [!TIP]
-> You can also use the `/agentic-workflows` Copilot skill to edit the workflow — it compiles and commits both files together, so you never end up with a stale [lock file](https://github.github.com/gh-aw/reference/compilation-process/).
+> You can also use the `/agentic-workflows` Copilot [skill](https://github.github.com/gh-aw/reference/custom-agent-for-aw/#using-the-skill-files-for-agentic-workflows) to edit the workflow — it compiles and commits both files together, so you never end up with a stale [lock file](https://github.github.com/gh-aw/reference/compilation-process/).
 
 ## :pencil2: Exercise: Verify the run lands on your runner
 

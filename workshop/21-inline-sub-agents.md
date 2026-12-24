@@ -105,7 +105,7 @@ one-sentence summary. Use model: small. Also update the parent brief to call
 this sub-agent once per open issue and compile the summaries into a numbered list.
 ```
 
-The skill appends the sub-agent block at the bottom of the file and updates the parent brief. Review the diff before committing.
+The [skill](https://github.github.com/gh-aw/reference/custom-agent-for-aw/#using-the-skill-files-for-agentic-workflows) appends the sub-agent block at the bottom of the file and updates the parent brief. Review the diff before committing.
 
 Here is the sub-agent syntax the skill will add:
 

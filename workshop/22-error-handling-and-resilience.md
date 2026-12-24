@@ -30,7 +30,7 @@ In your GitHub Copilot app session for the practice repository, ask:
 Use the `agentic-workflows` skill to make daily-status.md resilient: add a fallback brief for empty data, set timeout-minutes to 10, and include a fallback message on the safe-output call.
 ```
 
-The skill applies all three changes and recompiles the [lock file](https://github.github.com/gh-aw/reference/compilation-process/). Review the diff before committing.
+The [skill](https://github.github.com/gh-aw/reference/custom-agent-for-aw/#using-the-skill-files-for-agentic-workflows) applies all three changes and recompiles the [lock file](https://github.github.com/gh-aw/reference/compilation-process/). Review the diff before committing.
 
 <details>
 <summary>:pencil2: Manual edit path</summary>
@@ -130,6 +130,8 @@ If no meaningful changes were found, call noop with the message:
 ```
 
 This makes it easy to distinguish a healthy "quiet" run from a silent failure in the Actions run log.
+
+You can optionally explore [It’s ok to say no(op)](https://github.github.com/gh-aw/cracktro/#its-ok-to-noop) in the interactive presentation (cracktro).
 
 ### Commit and push your changes
 

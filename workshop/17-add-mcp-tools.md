@@ -20,6 +20,8 @@ You'll add an [MCP (Model Context Protocol)](https://github.github.com/gh-aw/gui
 
 MCP (Model Context Protocol) connects external tool servers to the agent so it can call structured operations — like listing issues or fetching commits — and weave the live results into its output. Without MCP, the agent only knows what you wrote in the brief; with MCP, it can go out and look things up itself.
 
+You can optionally explore [MCP through the gateway](https://github.github.com/gh-aw/cracktro/#mcp-through-the-gateway) in the interactive presentation (cracktro).
+
 <picture>
    <source media="(prefers-color-scheme: dark)" srcset="images/17-mcp-agent-loop-dark.svg">
    <source media="(prefers-color-scheme: light)" srcset="images/17-mcp-agent-loop-light.svg">
@@ -52,7 +54,7 @@ the task brief to tell the agent to use GitHub tools to fetch the last 5 commits
 all open issues labelled `bug`, then write a daily summary and post it as a new issue.
 ```
 
-The skill adds the `tools:` block and updates the brief. Review the diff before committing.
+The [skill](https://github.github.com/gh-aw/reference/custom-agent-for-aw/#using-the-skill-files-for-agentic-workflows) adds the `tools:` block and updates the brief. Review the diff before committing.
 
 Here is the `tools:` block the skill will add:
 
@@ -79,7 +81,7 @@ Open your daily-status workflow file (`.github/workflows/daily-status.md`) and f
 </details>
 
 > [!NOTE]
-> The `github` tool entry tells gh-aw to start the [GitHub MCP server](https://github.github.com/gh-aw/guides/mcps/) in proxy mode. The agent can then call GitHub tools — listing issues, fetching commits, reading file contents — scoped to the permissions you've declared above.
+> The `github` tool entry tells gh-aw to start the [GitHub MCP server](https://github.github.com/gh-aw/guides/mcps/) in proxy mode. The agent can then call [GitHub tools](https://github.github.com/gh-aw/reference/github-tools/) — listing issues, fetching commits, reading file contents — scoped to the permissions you've declared above.
 
 <!-- -->
 

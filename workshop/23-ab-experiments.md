@@ -19,7 +19,7 @@ You can optionally explore [Experiments, graders & evals](https://github.github.
 ## Add an experiment to your workflow
 
 > [!TIP]
-> Prefer asking an agent with the `/agentic-workflows` skill to add the experiment — terminal users can run `gh aw compile --watch` for continuous recompilation.
+> Prefer asking an agent with the `/agentic-workflows` [skill](https://github.github.com/gh-aw/reference/custom-agent-for-aw/#using-the-skill-files-for-agentic-workflows) to add the experiment — terminal users can run `gh aw compile --watch` for continuous recompilation.
 
 ### Choose one dimension to test
 
@@ -161,7 +161,7 @@ On each run, gh-aw picks the variant with the lowest invocation count so far (ti
 <!-- /cracktro:scene -->
 ## Analyse the results
 
-After enough runs (10+ per variant reduces variation), compare usefulness and token cost. When one variant wins, keep it as baseline. Remove the `experiments:` frontmatter field and recompile.
+After enough runs (10+ per variant reduces variation), compare usefulness and [token cost](https://github.github.com/gh-aw/reference/cost-management/#cost-components). When one variant wins, keep it as baseline. Remove the `experiments:` frontmatter field and recompile.
 
 > [!TIP]
 > Keep the experiment running until your target sample size. Removing `experiments:` early resets counts.

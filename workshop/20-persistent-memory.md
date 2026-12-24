@@ -67,7 +67,7 @@ under the `tools:` key in the frontmatter, with key `daily-status-seen-issues` a
 ttl `7d`, and update the task brief to read and write that memory slot for deduplication.
 ```
 
-The skill adds the frontmatter block and updates the brief. Review the diff before committing.
+The [skill](https://github.github.com/gh-aw/reference/custom-agent-for-aw/#using-the-skill-files-for-agentic-workflows) adds the frontmatter block and updates the brief. Review the diff before committing.
 
 <details>
 <summary>:pencil2: Manual editing path</summary>
@@ -163,7 +163,7 @@ have already reported on. On each run:
 
 ### [Compile](https://github.github.com/gh-aw/reference/compilation-process/), validate, and push
 
-The `/agentic-workflows` skill recompiles the lock file automatically. If you edited manually, run `gh aw compile` first to confirm the memory block is valid.
+The `/agentic-workflows` skill recompiles the [lock file](https://github.github.com/gh-aw/reference/compilation-process/) automatically. If you edited manually, run `gh aw compile` first to confirm the memory block is valid.
 
 Common mistakes include putting `cache-memory:` at the top level instead of nesting it under `tools:`, and omitting the `key:` field for `cache-memory`.
 
