@@ -204,6 +204,8 @@ To test the manual path, add a `/review` comment to the pull request. After push
 
 > **Optional Side Quest:** If no run starts, or the review does not cite changed lines or mention the `pr-review-standards` skill, work through [Side Quest: Troubleshoot Your PR Reviewer](side-quest-14-01-pr-reviewer-troubleshooting.md), then come back here.
 
+> **Optional Side Quest:** If several `/review` comments arrive close together and you want to control which runs finish, work through [Side Quest: Control Concurrency for Your PR Reviewer](side-quest-14-03-concurrency-control.md), then come back here.
+
 ## Improve One Layer
 
 Choose one change and ask the app agent to use the `agentic-workflows` skill:
