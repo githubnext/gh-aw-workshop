@@ -6,7 +6,7 @@
 
 ## :dart: What You'll Do
 
-Use the Central Agentic Ops dashboard to observe the agentic workflows that already run in your repository. You read the **Overview**, drill into runs and workflows, and learn to tell missing evidence apart from a healthy result. By the end, you can investigate what your agents did this week and recognize when the evidence is incomplete.
+Use the Central Agentic Ops dashboard to observe the [agentic workflows](https://github.github.com/gh-aw/introduction/overview/#what-is-an-agentic-workflow) that already run in your repository. You read the **Overview**, drill into runs and workflows, and learn to tell missing evidence apart from a healthy result. By the end, you can investigate what your agents did this week and recognize when the evidence is incomplete.
 
 ## :clipboard: Before You Start
 
@@ -31,7 +31,7 @@ Consider whether the weekly rhythm fits the activity you expect. The totals comb
 
 ### Drill into runs
 
-Open **Repositories** and select your practice repository. Open **Runs** and select a recent run to see its status, duration, and evidence from its artifacts, such as tool calls, firewall domains, and safe outputs, when available.
+Open **Repositories** and select your practice repository. Open **Runs** and select a recent run to see its status, duration, and evidence from its [artifacts](https://github.github.com/gh-aw/reference/artifacts/), such as tool calls, [firewall](https://github.github.com/gh-aw/reference/sandbox/#awf-agent-workflow-firewall) domains, and [safe outputs](https://github.github.com/gh-aw/reference/safe-outputs/), when available.
 
 For a deeper audit, compare a run with `gh aw logs` and `gh aw audit` in [Audit and Monitor Your Agentic Workflows](25-audit-and-observability.md). The dashboard brings available artifacts together across runs and repositories.
 
