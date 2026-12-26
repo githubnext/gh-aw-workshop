@@ -74,7 +74,9 @@
 
 Install the [`gh cao`](https://github.com/githubnext/gh-cao) GitHub CLI extension and confirm that your terminal is ready to open a local Central Agentic Ops (CAO) dashboard. By the end, `gh cao --help` runs on your computer and your container engine is ready.
 
-Central Agentic Ops brings GitHub Agentic Workflow runs, costs, and outcomes into one place. You start by monitoring from a local dashboard; you do not need a cloud deployment or new credentials.
+Central Agentic Ops brings GitHub [Agentic Workflow](https://github.github.com/gh-aw/introduction/overview/#what-is-an-agentic-workflow) runs, [costs](https://github.github.com/gh-aw/reference/cost-management/), and outcomes into one place. You start by monitoring from a local dashboard; you do not need a cloud deployment or new credentials.
+
+You can optionally explore [Central Agentic Ops](https://github.github.com/gh-aw/cracktro/#central-agentic-ops) in the interactive presentation (cracktro).
 
 > [!NOTE]
 > Pronounce CAO like "cow," the animal. CAO is a GitHub Next research prototype. Commands and dashboard views may change between releases.

@@ -157,7 +157,7 @@ gh aw compile repo-orchestrator
 
 ### Review the `dispatch-workflow` safe-output
 
-After the skill or your manual edit creates the file, confirm the frontmatter contains:
+After the skill or your manual edit creates the file, confirm the [frontmatter](https://github.github.com/gh-aw/reference/frontmatter/#frontmatter-elements) contains:
 
 ```markdown .github/workflows/repo-orchestrator.md
 safe-outputs:

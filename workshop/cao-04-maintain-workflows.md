@@ -6,9 +6,11 @@
 
 ## :dart: What You'll Do
 
-Use the **Updates** pages in your local Central Agentic Ops dashboard to inspect maintenance status and optionally run an upgrade. If there are changes, you review the resulting pull request; otherwise, the command reports that nothing needed to change.
+Use the **Updates** pages in your local Central Agentic Ops dashboard to inspect maintenance status and optionally run an [upgrade](https://github.github.com/gh-aw/reference/releases/#upgrade-vs-update). If there are changes, you review the resulting pull request; otherwise, the command reports that nothing needed to change.
 
 The dashboard runs the same `gh aw upgrade` and `gh aw update` commands you could type yourself. It adds evidence about what is out of date, an exact target for each command, and a confirmation step before anything runs.
+
+You can optionally explore [Workflow Maintenance](https://github.github.com/gh-aw/cracktro/#workflow-maintenance) in the interactive presentation (cracktro).
 
 ## :clipboard: Before You Start
 
@@ -43,7 +45,7 @@ A navigation indicator appears next to a page when the dashboard has evidence th
 
 ### Read the upgrade status of your repository
 
-Open **Repositories** and find your practice repository. Its card shows the installed gh-aw version, the compiler update state, and a short reason.
+Open **Repositories** and find your practice repository. Its card shows the installed gh-aw version, the [compiler](https://github.github.com/gh-aw/reference/compilation-process/) update state, and a short reason.
 
 - **Upgrade recommended** — known evidence shows at least one compiled workflow is older than the latest stable gh-aw release.
 - **Upgrade status unavailable** — the dashboard could not confirm the installed version or the latest release. The reason tells you which evidence is missing.
@@ -81,7 +83,7 @@ Maintenance from the local dashboard is narrow by design:
 - It runs only after you confirm, never because the dashboard started. Retries need a fresh confirmation.
 - It targets one exact repository or workflow per command, using your own `gh` identity.
 - Upgrades and updates always go through a pull request.
-- It does not dispatch workflows, rerun failed runs, or change CAO rollout policy.
+- It does not [dispatch](https://github.github.com/gh-aw/reference/triggers/#dispatch-triggers-workflowdispatch) workflows, rerun failed runs, or change CAO rollout policy.
 
 > [!TIP]
 > The same pages also offer **Disable** and **Enable**. **Disable** cancels in-progress runs and stops future runs without a pull request, so use it only when you need to pause a misbehaving workflow.

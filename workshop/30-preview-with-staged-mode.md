@@ -88,14 +88,14 @@
 
 ## :dart: What You'll Do
 
-You'll turn on [staged mode](https://github.github.com/gh-aw/reference/staged-mode/) for one of your workflows, run it, read the 🎭 preview in the Actions run summary, and then promote the output to real writes. When you finish, you'll have a safe way to trial any new or changed write operation.
+You'll turn on [staged mode](https://github.github.com/gh-aw/reference/staged-mode/) for one of your workflows, run it, read the 🎭 [preview](https://github.github.com/gh-aw/reference/staged-mode/#what-the-preview-looks-like) in the Actions run summary, and then promote the output to real writes. When you finish, you'll have a safe way to trial any new or changed write operation.
 
 Why this matters: a prompt change can quietly change what your agent posts, labels, or opens. Staged mode lets the agent do its full analysis while you check the proposed [safe outputs](https://github.github.com/gh-aw/reference/safe-outputs/) first, so mistakes never reach your issues or pull requests.
 
 ## :clipboard: Before You Start
 
 - You completed [Teach Your Agent Domain Knowledge with Skills](29-skills-and-domain-knowledge.md), or you have any workflow with a `safe-outputs:` block.
-- You can compile workflows with `gh aw compile`.
+- You can [compile](https://github.github.com/gh-aw/reference/compilation-process/) workflows with `gh aw compile`.
 
 ## Steps
 

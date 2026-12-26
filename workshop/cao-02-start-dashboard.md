@@ -83,8 +83,8 @@ Open **Overview** and check the data-status indicator in the header. Collection 
 
 While the command runs, the dashboard:
 
-- Reads workflow runs and artifacts from approved repositories with your `gh` identity. It never sees more than you can read.
-- Includes only agentic workflows, that is, workflows compiled to `.lock.yml` files. Ordinary Actions workflows are skipped.
+- Reads workflow runs and [artifacts](https://github.github.com/gh-aw/reference/artifacts/) from approved repositories with your `gh` identity. It never sees more than you can read.
+- Includes only agentic workflows, that is, workflows [compiled](https://github.github.com/gh-aw/reference/compilation-process/) to `.lock.yml` files. Ordinary Actions workflows are skipped.
 - Looks back over a recent window (seven days by default) and refreshes about every five minutes.
 - Stores evidence in a private cache under `.github/cao/dashboard/`, which the command adds to `.gitignore`. Protect this cache because it can contain private repository evidence.
 
