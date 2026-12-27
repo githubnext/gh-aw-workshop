@@ -192,6 +192,8 @@ Optional while your agent edits: run `gh aw compile --watch` in a separate termi
 
 ## Test the Ready-for-Review Trigger
 
+You can optionally explore [Pull Request Review²](https://github.github.com/gh-aw/cracktro/#pull-request-review-squared) in the interactive presentation (cracktro) to see how marking a pull request ready starts agentic reviewers.
+
 1. Create a branch with a small code change that has an obvious, non-security bug.
 2. Open a **draft** pull request against your default branch.
 3. Select **Ready for review**.
