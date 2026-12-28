@@ -116,6 +116,8 @@ For a full glossary, see [Side Quest: Agentic Workflows Deep Dive](side-quest-05
 
 Before studying the diagram, write your prediction: what two files are involved, and which one does GitHub Actions actually run?
 
+Your prediction: _______________________________________
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/05-workflow-lifecycle-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="images/05-workflow-lifecycle-light.svg">
@@ -134,7 +136,23 @@ You can optionally explore [Anatomy of a workflow](https://github.github.com/gh-
 # Find the "on:" key — that is your compiled trigger.
 ```
 
+- [ ] You found the `on:` key in a `.lock.yml` file
+
+<details>
+<summary>Reveal what the on: key contains</summary>
+
+The `on:` key lists the triggers compiled from your frontmatter, such as `schedule` for a daily run or `workflow_dispatch` for a manual run.
+
+</details>
+
 Now check your prediction: did you name both files and identify which one Actions runs (`.lock.yml`)?
+
+<details>
+<summary>Reveal the two files</summary>
+
+The two files are the `.md` source you author and the `.lock.yml` compiled file. GitHub Actions runs the `.lock.yml`.
+
+</details>
 
 ## Activity 2 — agentic or standard?
 
@@ -173,7 +191,14 @@ Write a one- or two-sentence task brief for this goal before revealing the examp
 > Post a daily issue digest that summarizes newly opened issues and flags anything urgent.
 
 ```
-Write your brief here before revealing the example.
+Goal: Post a daily issue digest that summarizes newly opened issues and flags anything urgent.
+
+Time window: ______________________
+Output format: ____________________
+Priority signal: __________________
+
+Your brief:
+______________________________________________
 ```
 
 <details>
