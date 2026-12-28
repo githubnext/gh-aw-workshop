@@ -61,7 +61,7 @@ access the extension marketplace. `gh extension install github/gh-aw` will fail 
 in this environment. The main step now recommends the curl script as the primary install path
 for this reason.
 
-If you arrived here after a 403, run the install script:
+If you arrived here after a 403, run the [install script](https://github.github.com/gh-aw/setup/cli/#alternative-standalone-installer):
 
 ```bash
 curl -sL https://raw.githubusercontent.com/github/gh-aw/main/install-gh-aw.sh | bash

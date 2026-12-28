@@ -23,7 +23,7 @@ Knowing which name maps to which role helps you follow workshop instructions wit
 | **Visual Studio Code (VS Code)** | The editor experience inside Codespaces (and optionally on your local machine). | Editing workflow files and reading output | [Visual Studio Code docs](https://code.visualstudio.com/docs) |
 | **Terminal (command line)** | The shell where you run workshop commands (`gh`, `gh aw`, `git`, and more). | Any step that shows a `bash` code block | [GitHub CLI manual](https://cli.github.com/manual/) |
 | **GitHub CLI (`gh`)** | GitHub's official CLI, required for this workshop. Install it on your computer or use the Codespaces appendix. | Starting at Step 6 (install the extension) | [GitHub CLI docs](https://cli.github.com/manual/) |
-| **`gh-aw` CLI extension** | The GitHub Agentic Workflows extension you install and use in the terminal to compile workflow files. | Step 6 onward | [Install `gh-aw`](https://github.com/github/gh-aw#readme) |
+| **`gh-aw` CLI extension** | The [GitHub Agentic Workflows](https://github.github.com/gh-aw/introduction/overview/) extension you install and use in the terminal to [compile](https://github.github.com/gh-aw/setup/cli/#compile) workflow files. | Step 6 onward | [Install `gh-aw`](https://github.com/github/gh-aw#readme) |
 | **GitHub Copilot CLI** | An optional terminal-based Copilot experience. The main workshop uses the Copilot app instead. | Optional; see the [Copilot CLI docs](https://docs.github.com/en/copilot/concepts/agents/copilot-cli/about-copilot-cli) | [GitHub Copilot CLI docs](https://docs.github.com/en/copilot/concepts/agents/copilot-cli/about-copilot-cli) |
 
 <details>
@@ -31,8 +31,8 @@ Knowing which name maps to which role helps you follow workshop instructions wit
 
 | Term | What it means in this workshop | When you use it | Official documentation |
 |------|------|------|------|
-| **Claude** | Anthropic's AI model family available in some GitHub Copilot and agentic workflow contexts. | Steps that use a non-default model | [Claude documentation](https://docs.anthropic.com/) |
-| **OpenAI Codex** | OpenAI coding model family that can be used in coding and agent workflows. | Steps that use a non-default model | [OpenAI Codex CLI repository](https://github.com/openai/codex#readme) |
+| **[Claude](https://github.github.com/gh-aw/engines/claude/)** | Anthropic's AI model family available in some GitHub Copilot and agentic workflow contexts. | Steps that use a non-default model | [Claude documentation](https://docs.anthropic.com/) |
+| **[OpenAI Codex](https://github.github.com/gh-aw/engines/codex/)** | OpenAI coding model family that can be used in coding and agent workflows. | Steps that use a non-default model | [OpenAI Codex CLI repository](https://github.com/openai/codex#readme) |
 
 </details>
 

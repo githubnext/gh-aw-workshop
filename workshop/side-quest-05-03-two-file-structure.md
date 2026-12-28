@@ -27,6 +27,8 @@ The diagram below shows how they relate:
    <img alt="Diagram showing how an agentic workflow .md source file is compiled by gh aw compile into a .lock.yml file that GitHub Actions runs" src="images/05b-two-file-structure-light.svg">
 </picture>
 
+You can optionally explore [Your Markdown is rewritten into a hardened workflow](https://github.github.com/gh-aw/cracktro/#supply-chain-hardening) in the interactive presentation (cracktro).
+
 ## Read a sample `.md` source file
 
 Here is a complete `.md` source file:
@@ -55,7 +57,7 @@ The frontmatter is Actions YAML. The body below it is your agent prompt.
 </details>
 
 > [!NOTE]
-> `schedule: daily` is fuzzy shorthand. `gh aw compile` converts it into a standard Actions cron expression — you never write raw cron syntax in an agentic workflow `.md` file.
+> `schedule: daily` is [fuzzy](https://github.github.com/gh-aw/reference/schedule-syntax/#fuzzy-schedules) shorthand. `gh aw compile` converts it into a standard Actions [cron](https://github.github.com/gh-aw/reference/glossary/#cron-schedule) expression — you never write raw cron syntax in an agentic workflow `.md` file.
 
 ## What `gh aw compile` generates
 
