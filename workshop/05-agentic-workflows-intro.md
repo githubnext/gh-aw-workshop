@@ -127,12 +127,11 @@ Before studying the diagram, write your prediction: what two files are involved,
 
 You can optionally explore [Anatomy of a workflow](https://github.github.com/gh-aw/cracktro/#anatomy-of-a-workflow) in the interactive presentation (cracktro) to see how frontmatter settings and the agent prompt fit together.
 
-**Activity 1 — identify the parts:** Open any `.lock.yml` file in your repo and find the `on:` key. That is the compiled trigger that came from your [frontmatter](https://github.github.com/gh-aw/reference/frontmatter/).
+**Activity 1 — identify the parts:** You don't need `gh-aw` installed yet. Open [`docs-linker.lock.yml`](https://github.com/githubnext/gh-aw-workshop/blob/main/.github/workflows/docs-linker.lock.yml) on GitHub, then open its source, [`docs-linker.md`](https://github.com/githubnext/gh-aw-workshop/blob/main/.github/workflows/docs-linker.md), in a second tab.
 
-```
-# Example: open .github/workflows/my-workflow.lock.yml
-# Find the "on:" key — that is your compiled trigger.
-```
+- [ ] I found the `on:` key in `docs-linker.lock.yml`
+- [ ] I listed the triggers under `on:` (`schedule` and `workflow_dispatch`)
+- [ ] I found `schedule: daily` in `docs-linker.md` and the cron value that `gh aw compile` generated from it in the lock file
 
 Now check your prediction: did you name both files and identify which one Actions runs (`.lock.yml`)?
 
@@ -150,6 +149,8 @@ Read each task and decide before revealing the answer.
 
 **Task A:** Run lint and unit tests on every pull request, fail if any check exits non-zero.
 
+**Your answer:** Standard or agentic? Decide before you reveal.
+
 <details>
 <summary>Reveal Task A answer</summary>
 
@@ -158,6 +159,8 @@ Read each task and decide before revealing the answer.
 </details>
 
 **Task B:** Each morning, read all open issues, decide which look most urgent, and post a short triage summary.
+
+**Your answer:** Standard or agentic? Decide before you reveal.
 
 <details>
 <summary>Reveal Task B answer</summary>
@@ -172,9 +175,7 @@ Write a one- or two-sentence task brief for this goal before revealing the examp
 
 > Post a daily issue digest that summarizes newly opened issues and flags anything urgent.
 
-```
-Write your brief here before revealing the example.
-```
+**Your answer:** Draft your brief in your own words, then reveal the example.
 
 <details>
 <summary>Reveal one possible brief</summary>
