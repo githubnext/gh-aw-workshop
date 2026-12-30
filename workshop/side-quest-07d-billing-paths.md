@@ -4,11 +4,13 @@
 
 Choose exactly one [billing](https://github.github.com/gh-aw/reference/billing/) path for your first workflow, configure it, and commit the updated [lock file](https://github.github.com/gh-aw/reference/glossary/#workflow-lock-file-lockyml).
 
+You can optionally explore [Bring your own key](https://github.github.com/gh-aw/cracktro/#bring-your-own-key) in the interactive presentation (cracktro).
+
 ## Quick reference
 
 | Situation | Path | Key setting |
 |---|---|---|
-| Organization provides centralized Copilot billing for Actions | **Organization centralized billing** | Keep `copilot-requests: write`; no secret needed |
+| Organization provides centralized Copilot billing for Actions | **Organization centralized billing** | Keep `copilot-requests: write`; no [secret](https://github.github.com/gh-aw/reference/auth/#adding-secrets-using-the-github-ui) needed |
 | Personal repo, or org does not provide centralized billing | **Personal billing** | Remove `copilot-requests: write`; add `COPILOT_GITHUB_TOKEN` secret |
 
 If you are not sure which applies, ask: "Is centralized Copilot billing for GitHub Actions enabled for this repository?" If the answer is "no" or "I don't know," follow **Personal billing**.
@@ -55,7 +57,7 @@ Use this path for a personal repository, or when the owning organization does no
 > When `copilot-requests: write` is present, the workflow ignores `COPILOT_GITHUB_TOKEN`. Remove that [permission](https://github.github.com/gh-aw/reference/permissions/#special-permission-copilot-requests-write) line before adding the secret.
 
 1. Open `daily-report-status.md` and remove `copilot-requests: write`.
-2. Generate a fine-grained PAT with **Copilot requests: Read-only** at [github.com/settings/tokens](https://github.com/settings/tokens).
+2. Generate a [fine-grained PAT](https://github.github.com/gh-aw/reference/glossary/#fine-grained-personal-access-token) with **Copilot requests: Read-only** at [github.com/settings/tokens](https://github.com/settings/tokens).
 3. In your repository go to **Settings** → **Secrets and variables** → **Actions**.
 4. Add a repository secret named `COPILOT_GITHUB_TOKEN` and paste the PAT.
 5. Recompile and commit:
@@ -70,7 +72,7 @@ For a browser-only walkthrough, see [Method 2 (UI-only): COPILOT_GITHUB_TOKEN](s
 
 ## Confirm [engine](https://github.github.com/gh-aw/reference/engines/)
 
-Open `daily-report-status.md` and verify there is no `engine:` line. The workflow defaults to GitHub Copilot — no Anthropic or OpenAI key is needed for this first run.
+Open `daily-report-status.md` and verify there is no `engine:` line. The workflow defaults to [GitHub Copilot](https://github.github.com/gh-aw/engines/copilot/) — no Anthropic or OpenAI key is needed for this first run.
 
 To switch engines later, see:
 - [Side Quest: Configure an Anthropic API Key](side-quest-11-06-anthropic-key.md)

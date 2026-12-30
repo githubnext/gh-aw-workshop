@@ -6,7 +6,7 @@
 
 ## :dart: What You'll Do
 
-You will diagnose five common output patterns one at a time. Each micro-step includes a short explanation, a realistic log snippet, and an identify-before-reveal exercise.
+You will [diagnose](https://github.github.com/gh-aw/troubleshooting/debugging/) five common output patterns one at a time. Each micro-step includes a short explanation, a realistic log snippet, and an identify-before-reveal exercise.
 
 ## :clipboard: Before You Start
 

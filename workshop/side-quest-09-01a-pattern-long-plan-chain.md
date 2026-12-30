@@ -4,7 +4,7 @@
 
 ## :dart: What You'll Do
 
-You will learn how to spot a planning loop and rewrite your workflow brief so the agent starts with an explicit first [tool](https://github.github.com/gh-aw/reference/tools/) call.
+You will learn how to spot a planning loop and rewrite your workflow brief so the [agent](https://github.github.com/gh-aw/reference/glossary/#ai-agent) starts with an explicit first [tool](https://github.github.com/gh-aw/reference/tools/) call.
 
 ## :clipboard: Before You Start
 
@@ -19,6 +19,8 @@ Use this structure in your brief:
 - Output rule: "Post one comment that includes the selected issue URL and reason."
 
 If you need help tightening wording, ask the `agentic-workflows` skill to rewrite your brief or run [`gh aw compile --watch`](https://github.github.com/gh-aw/setup/cli/#compile).
+
+You can optionally explore [An Agent Is a Loop](https://github.github.com/gh-aw/cracktro/#agent-is-a-loop) in the interactive presentation (cracktro).
 
 ## Hands-On Exercise
 

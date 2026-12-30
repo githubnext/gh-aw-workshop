@@ -2,7 +2,7 @@
 <!-- page-adventure: side-quest -->
 # Side Quest: Install `gh-aw` in a Local Terminal
 
-> _Optional: install `gh-aw` on your own machine instead of in the recommended Codespace._
+> _Optional: [install](https://github.github.com/gh-aw/setup/cli/#installation) `gh-aw` on your own machine instead of in the recommended Codespace._
 
 Using a Codespace instead? Return to [Install the gh-aw CLI Extension](06-install-gh-aw.md).
 

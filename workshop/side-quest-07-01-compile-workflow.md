@@ -10,7 +10,7 @@ You'll use `gh aw compile` as a fast feedback loop while you edit workflow files
 
 ## What `gh aw compile` does
 
-`gh aw compile` checks your workflow source file, validates the [frontmatter](https://github.github.com/gh-aw/reference/frontmatter/) and Markdown body structure, and generates the compiled [lock file](https://github.github.com/gh-aw/reference/glossary/#workflow-lock-file-lockyml) GitHub Actions runs. It catches formatting and schema mistakes before you commit or trigger a workflow.
+`gh aw compile` checks your workflow source file, validates the [frontmatter](https://github.github.com/gh-aw/reference/frontmatter/) and [Markdown](https://github.github.com/gh-aw/reference/markdown/) body structure, and generates the compiled [lock file](https://github.github.com/gh-aw/reference/glossary/#workflow-lock-file-lockyml) GitHub Actions runs. It catches formatting and schema mistakes before you commit or [trigger](https://github.github.com/gh-aw/reference/triggers/) a workflow.
 
 Run it any time you edit a workflow file:
 
@@ -19,6 +19,8 @@ gh aw compile
 ```
 
 If it succeeds, you should see a green success message and an updated `.lock.yml` file beside your source file.
+
+You can optionally explore [The compiler corrects the agent](https://github.github.com/gh-aw/cracktro/#authoring-loop) in the interactive presentation (cracktro).
 
 > [!NOTE]
 > `gh aw compile` checks file structure, not whether the agent's reasoning or final output is good. You still test the workflow separately after it compiles cleanly.
