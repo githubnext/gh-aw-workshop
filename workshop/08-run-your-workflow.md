@@ -16,29 +16,10 @@ You'll trigger the `daily-report-status` workflow from Step 7, watch it start in
 
 ## Pre-flight check
 
-A stale or missing [lock file](https://github.github.com/gh-aw/reference/glossary/#workflow-lock-file-lockyml) is the leading cause of `model-access-not-configured` failures at this step. Run these checks before triggering the workflow — each takes less than a minute.
+A stale lock file or a billing mismatch is the leading cause of `model-access-not-configured` failures at this step. Confirm that both workflow files are on `main`, and that the `permissions:` block matches the billing path you chose in [Step 7d](07d-confirm-model-access.md). If it doesn't, return to Step 7d, fix the configuration, and recompile.
 
-**Lock file is present and current.** Open `.github/workflows/` in your repository on GitHub and confirm both files are there:
-
-- `daily-report-status.md` (source)
-- `daily-report-status.lock.yml` (compiled lock file)
-
-If either file is missing, return to [Step 7](07-your-first-workflow.md) to complete the workflow creation steps. If the lock file is present but you are unsure it is current, recompile and push before continuing:
-
-```bash
-gh aw compile
-git add .
-git commit -m "chore: sync lock file" && git push
-```
-
-**Billing configuration matches the lock file.** Open `daily-report-status.lock.yml` (or `daily-report-status.md`) and confirm the `permissions:` block matches the billing path you chose in Step 7d:
-
-| Billing path | `copilot-requests: write` present |
-|---|---|
-| Organization centralized billing | Yes |
-| Personal billing | No — and `COPILOT_GITHUB_TOKEN` is set in **Settings → Secrets → Actions** |
-
-Any mismatch means returning to [Configure Copilot Access for Agentic Workflows](07d-confirm-model-access.md) to fix the configuration and recompile.
+> [!TIP]
+> **Optional Side Quest:** Want the full pre-flight walkthrough, including how to recompile a stale lock file and check the `permissions:` block line by line? Work through [Side Quest: Pre-Flight Checks Before Your First Run](side-quest-08-02-pre-flight-checks.md), then come back here.
 
 <!-- cracktro:scene {
   "v": 1,
