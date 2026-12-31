@@ -127,12 +127,7 @@ Before studying the diagram, write your prediction: what two files are involved,
 
 You can optionally explore [Anatomy of a workflow](https://github.github.com/gh-aw/cracktro/#anatomy-of-a-workflow) in the interactive presentation (cracktro) to see how frontmatter settings and the agent prompt fit together.
 
-**Activity 1 — identify the parts:** Open any `.lock.yml` file in your repo and find the `on:` key. That is the compiled trigger that came from your [frontmatter](https://github.github.com/gh-aw/reference/frontmatter/).
-
-```
-# Example: open .github/workflows/my-workflow.lock.yml
-# Find the "on:" key — that is your compiled trigger.
-```
+**Activity 1 — identify the parts:** In one sentence each, write what the `.md` source file contains and what GitHub Actions runs. Use the two bullets above to check your answers.
 
 Now check your prediction: did you name both files and identify which one Actions runs (`.lock.yml`)?
 
@@ -200,7 +195,7 @@ If any answer is no, revise your brief before continuing.
 - [ ] You can explain one difference between an agentic and a standard Actions workflow
 - [ ] You know the three key terms: trigger, task brief, [safe outputs](https://github.github.com/gh-aw/reference/safe-outputs/)
 - [ ] You know that `gh aw compile` generates `.lock.yml` from the `.md` source
-- [ ] You identified the `on:` key in a compiled `.lock.yml` file
+- [ ] You can name the `.md` source file and the `.lock.yml` file that Actions runs
 - [ ] Your task brief includes a time window, output format, and priority signal
 
 <details>
