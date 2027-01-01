@@ -12,6 +12,8 @@ Open the draft workflow file you started in [Step 11](07-your-first-workflow.md)
 
 An [agentic workflow](https://github.github.com/gh-aw/introduction/overview/) file opens with a YAML **[frontmatter](https://github.github.com/gh-aw/reference/frontmatter/)** block between `---` separators. This block configures when the workflow runs and what it is allowed to do.
 
+You can optionally explore [Anatomy of a workflow](https://github.github.com/gh-aw/cracktro/#anatomy-of-a-workflow) in the interactive presentation (cracktro).
+
 ---
 
 ## Opening fence and `description`
@@ -133,13 +135,13 @@ permissions:
 ---
 ```
 
-**:white_check_mark: Check:** Run `gh aw compile` — the compile should complete with no permission errors.
+**:white_check_mark: Check:** Run `gh aw compile` — the [compile](https://github.github.com/gh-aw/setup/cli/#compile) should complete with no permission errors.
 
 ---
 
 ## Mini-challenge
 
-Write the `on:` block for schedule + push to main + manual trigger from memory, then validate with `gh aw compile`.
+Write the `on:` block for [schedule](https://github.github.com/gh-aw/reference/triggers/#scheduled-triggers-schedule) + push to main + manual trigger from memory, then validate with `gh aw compile`.
 
 ```markdown
 ---

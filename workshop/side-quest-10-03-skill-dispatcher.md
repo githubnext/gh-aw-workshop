@@ -2,7 +2,7 @@
 <!-- page-adventure: side-quest -->
 # Side Quest: How the `agentic-workflows` Skill Dispatcher Works
 
-> _One skill, three jobs — knowing which trigger phrase to use saves you from writing prompts from scratch every time._
+> _One [skill](https://github.github.com/gh-aw/reference/custom-agent-for-aw/), three jobs — knowing which trigger phrase to use saves you from writing prompts from scratch every time._
 
 ## :dart: What You'll Do
 
@@ -18,6 +18,8 @@ Learn how the `agentic-workflows` Copilot skill routes your plain-English reques
 ### Understand the dispatcher model
 
 The `agentic-workflows` skill acts as a dispatcher: when you describe a workflow task in plain English and mention the skill by name, it routes your request to the right editing, debugging, or optimizing prompt and makes changes directly in your repository.
+
+You can optionally explore [Ask once. The agent picks the guide.](https://github.github.com/gh-aw/cracktro/#agentic-workflows-router) in the interactive presentation (cracktro).
 
 In your GitHub Copilot app session for the practice repository, ask:
 

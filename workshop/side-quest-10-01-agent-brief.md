@@ -8,6 +8,8 @@
 
 Build your brief in a scratch file in five steps. By the end, you'll have a daily status brief you can paste into your workflow and reuse.
 
+You can optionally explore [Anatomy of a workflow](https://github.github.com/gh-aw/cracktro/#anatomy-of-a-workflow) in the interactive presentation (cracktro).
+
 ## :clipboard: Before You Start
 
 - You've completed [Reading Workflow Output](08b-interpret-your-run.md)
@@ -96,7 +98,7 @@ A literal skeleton gives the agent fewer format decisions to make. Consistent ou
 
 ## Write the Guardrails
 
-Add short rules that limit write operations, such as posting comments, and tell the agent what to do when data is missing.
+Add short rules that limit [write operations](https://github.github.com/gh-aw/reference/safe-outputs/), such as posting comments, and tell the agent what to do when data is missing.
 
 ```md
 - Do not [undesired action].
@@ -159,7 +161,7 @@ Guardrails:
 ```
 
 > [!TIP]
-> Once your brief is clear, you can ask Copilot to turn it into a workflow with the `agentic-workflows` skill, which handles [frontmatter](https://github.github.com/gh-aw/reference/frontmatter/) syntax and [permission scopes](https://github.github.com/gh-aw/reference/permissions/) for you.
+> Once your brief is clear, you can ask Copilot to turn it into a workflow with the `agentic-workflows` [skill](https://github.github.com/gh-aw/reference/custom-agent-for-aw/), which handles [frontmatter](https://github.github.com/gh-aw/reference/frontmatter/) syntax and [permission scopes](https://github.github.com/gh-aw/reference/permissions/) for you.
 
 ---
 

@@ -4,7 +4,7 @@
 
 ## :dart: What You'll Do
 
-You will diagnose empty [tool](https://github.github.com/gh-aw/reference/tools/) responses and decide whether the root cause is missing read scope, over-filtering, or truly empty repository data.
+You will diagnose empty [tool](https://github.github.com/gh-aw/reference/tools/) responses and decide whether the root cause is missing [read scope](https://github.github.com/gh-aw/reference/permissions/), over-filtering, or truly empty repository data.
 
 ## :clipboard: Before You Start
 
@@ -18,7 +18,7 @@ Use this sequence:
 2. Re-run with broader filters (or no optional filters).
 3. Compare with repository reality in the GitHub UI.
 
-If the call still returns empty and data exists, ask the `agentic-workflows` skill to review your tool arguments, or keep [`gh aw compile --watch`](https://github.github.com/gh-aw/setup/cli/#compile) running while you adjust inputs.
+If the call still returns empty and data exists, ask the `agentic-workflows` [skill](https://github.github.com/gh-aw/reference/custom-agent-for-aw/) to review your tool arguments, or keep [`gh aw compile --watch`](https://github.github.com/gh-aw/setup/cli/#compile) running while you adjust inputs.
 
 ## Hands-On Exercise
 
