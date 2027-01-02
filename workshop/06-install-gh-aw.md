@@ -1,6 +1,5 @@
 <!-- page-journey: all -->
 <!-- page-adventure: core -->
-<!-- learning:false -->
 # Install the gh-aw CLI Extension
 
 `gh-aw` is the CLI extension that compiles your [agentic workflow](https://github.github.com/gh-aw/introduction/overview/) Markdown files and triggers runs from your terminal.
@@ -123,6 +122,13 @@ Which one sub-command do you expect to use in Step 7 when you create and run you
 
 Want to understand how Copilot authenticates with your workflow?
 :arrow_right: **[Side Quest: Configure GitHub Copilot for Agentic Workflows](side-quest-06-03-copilot-token.md)**
+
+## :white_check_mark: Checkpoint
+
+- [ ] `gh aw --version` prints a version number
+- [ ] `gh aw doctor` reports a successful GitHub CLI authentication check
+- [ ] The `gh aw init` skill files are committed and pushed to your practice repository
+- [ ] You can find `.github/skills/agentic-workflows/SKILL.md` in your practice repository on GitHub.com
 
 <!-- journey: all -->
 **Next:** [Write Your First Agentic Workflow](07-your-first-workflow.md)
